@@ -35,7 +35,7 @@ Each step ends with its tests passing, lint clean and one commit of the shown ty
 - [x] Step 3: Database schema and migrations
 - [x] Step 4: Seed data
 - [x] Step 5: Business rules and clock
-- [ ] Step 6: Sign-in, security and errors
+- [x] Step 6: Sign-in, security and errors
 - [ ] Step 7: Leave types and balances
 - [ ] Step 8: Leave requests
 - [ ] Step 9: Approval
