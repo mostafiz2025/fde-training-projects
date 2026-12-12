@@ -1,6 +1,8 @@
 import { Module } from '@nestjs/common';
 import { APP_FILTER, APP_GUARD } from '@nestjs/core';
 import { JwtModule } from '@nestjs/jwt';
+import { ApprovalController } from './approval/approval.controller';
+import { ApprovalService } from './approval/approval.service';
 import { AuthController } from './auth/auth.controller';
 import { AuthService } from './auth/auth.service';
 import { SessionGuard } from './auth/session.guard';
@@ -25,7 +27,7 @@ import { PrismaService } from './prisma.service';
       },
     }),
   ],
-  controllers: [AuthController, LeaveTypesController, BalancesController, LeaveRequestsController],
+  controllers: [AuthController, LeaveTypesController, BalancesController, LeaveRequestsController, ApprovalController],
   providers: [
     { provide: CONFIG, useFactory: () => loadConfig(process.env) },
     { provide: APP_GUARD, useClass: SessionGuard },
@@ -37,6 +39,7 @@ import { PrismaService } from './prisma.service';
     RequestAccessService,
     LeaveRequestsService,
     RequestListService,
+    ApprovalService,
   ],
 })
 export class AppModule {}
