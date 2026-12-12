@@ -12,6 +12,9 @@ export interface SeedUser {
   name: string;
   role: Role;
   manager: string | null;
+  department: string;
+  /** YYYY-MM-DD */
+  joined: string;
 }
 
 export const DESIGNATED_MANAGER = 'karim.manager@acme.test';
@@ -19,13 +22,13 @@ const SECOND_MANAGER = 'farhana.manager@acme.test';
 
 /** Managers come first so that their team members can point at them. */
 export const USERS: SeedUser[] = [
-  { email: DESIGNATED_MANAGER, name: 'Karim Uddin', role: 'LINE_MANAGER', manager: null },
-  { email: SECOND_MANAGER, name: 'ফারহানা ইসলাম', role: 'LINE_MANAGER', manager: null },
-  { email: 'nasrin.hr@acme.test', name: 'Nasrin Akter', role: 'HR_OFFICER', manager: DESIGNATED_MANAGER },
-  { email: 'rahima@acme.test', name: 'Rahima Begum', role: 'EMPLOYEE', manager: DESIGNATED_MANAGER },
-  { email: 'saiful@acme.test', name: 'মোঃ সাইফুল ইসলাম', role: 'EMPLOYEE', manager: DESIGNATED_MANAGER },
-  { email: 'jamal@acme.test', name: 'Jamal Hossain', role: 'EMPLOYEE', manager: SECOND_MANAGER },
-  { email: 'shirin@acme.test', name: 'শিরিন আক্তার', role: 'EMPLOYEE', manager: SECOND_MANAGER },
+  { email: DESIGNATED_MANAGER, name: 'Karim Uddin', role: 'LINE_MANAGER', manager: null, department: 'Sewing', joined: '2019-02-03' },
+  { email: SECOND_MANAGER, name: 'ফারহানা ইসলাম', role: 'LINE_MANAGER', manager: null, department: 'Finishing', joined: '2020-07-12' },
+  { email: 'nasrin.hr@acme.test', name: 'Nasrin Akter', role: 'HR_OFFICER', manager: DESIGNATED_MANAGER, department: 'Human Resources', joined: '2021-01-17' },
+  { email: 'rahima@acme.test', name: 'Rahima Begum', role: 'EMPLOYEE', manager: DESIGNATED_MANAGER, department: 'Sewing', joined: '2022-05-08' },
+  { email: 'saiful@acme.test', name: 'মোঃ সাইফুল ইসলাম', role: 'EMPLOYEE', manager: DESIGNATED_MANAGER, department: 'Sewing', joined: '2023-03-19' },
+  { email: 'jamal@acme.test', name: 'Jamal Hossain', role: 'EMPLOYEE', manager: SECOND_MANAGER, department: 'Finishing', joined: '2022-11-06' },
+  { email: 'shirin@acme.test', name: 'শিরিন আক্তার', role: 'EMPLOYEE', manager: SECOND_MANAGER, department: 'Finishing', joined: '2024-09-01' },
 ];
 
 export interface SeedRequest {

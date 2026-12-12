@@ -449,6 +449,93 @@ paths:
       summary: Approval letter as a PDF
       tags:
         - Letters
+  /profile:
+    get:
+      operationId: read
+      parameters: []
+      responses:
+        "200":
+          description: Success
+        "401":
+          description: Not signed in, or wrong sign-in details
+      security:
+        - session: []
+      summary: My profile
+      tags:
+        - Profile
+    post:
+      operationId: savePhone
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - phone
+              properties:
+                phone:
+                  type: string
+                  description: Empty removes the number
+      responses:
+        "200":
+          description: Success
+        "401":
+          description: Not signed in, or wrong sign-in details
+        "403":
+          description: Not allowed
+        "422":
+          description: A field is missing or invalid
+      security:
+        - session: []
+      summary: Change my phone number
+      tags:
+        - Profile
+  /profile/photo:
+    get:
+      operationId: readPhoto
+      parameters: []
+      responses:
+        "200":
+          description: Success
+        "401":
+          description: Not signed in, or wrong sign-in details
+        "404":
+          description: Not found, or not visible to this user
+      security:
+        - session: []
+      summary: My photo
+      tags:
+        - Profile
+    post:
+      operationId: savePhoto
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          image/png:
+            schema:
+              type: string
+              format: binary
+          image/jpeg:
+            schema:
+              type: string
+              format: binary
+      responses:
+        "204":
+          description: Done, no content
+        "401":
+          description: Not signed in, or wrong sign-in details
+        "403":
+          description: Not allowed
+        "422":
+          description: A field is missing or invalid
+      security:
+        - session: []
+      summary: "Change my photo: PNG or JPEG, at most 1 MB"
+      tags:
+        - Profile
 info:
   title: Acme Textiles Leave Management API
   description: JSON in and out, except the letter, which is a PDF. Errors hold a

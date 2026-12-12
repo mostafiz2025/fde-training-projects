@@ -20,6 +20,8 @@ import { LettersController } from './letters/letters.controller';
 import { LettersService } from './letters/letters.service';
 import { PdfService } from './letters/pdf.service';
 import { PrismaService } from './prisma.service';
+import { ProfileController } from './profile/profile.controller';
+import { ProfileService } from './profile/profile.service';
 
 @Module({
   imports: [
@@ -30,7 +32,7 @@ import { PrismaService } from './prisma.service';
       },
     }),
   ],
-  controllers: [AuthController, LeaveTypesController, BalancesController, LeaveRequestsController, ApprovalController, LettersController],
+  controllers: [AuthController, LeaveTypesController, BalancesController, LeaveRequestsController, ApprovalController, LettersController, ProfileController],
   providers: [
     { provide: CONFIG, useFactory: () => loadConfig(process.env) },
     { provide: APP_GUARD, useClass: SessionGuard },
@@ -45,6 +47,7 @@ import { PrismaService } from './prisma.service';
     ApprovalService,
     LettersService,
     PdfService,
+    ProfileService,
   ],
 })
 export class AppModule {}

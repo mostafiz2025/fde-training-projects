@@ -9,7 +9,7 @@ import { LEAVE_TYPES, REQUESTS, SeedRequest, USERS } from './seed-data';
 
 async function seedUsers(prisma: PrismaClient, password: string): Promise<Map<string, string>> {
   const ids = new Map<string, string>();
-  for (const { manager, ...user } of USERS) {
+  for (const { manager, joined, ...user } of USERS) {
     const found = await prisma.user.findUnique({ where: { email: user.email } });
     const row =
       found ??
@@ -17,6 +17,7 @@ async function seedUsers(prisma: PrismaClient, password: string): Promise<Map<st
         data: {
           ...user,
           name: user.name.normalize('NFC'),
+          joiningDate: fromDateText(joined),
           managerId: manager ? ids.get(manager) : null,
           passwordHash: await bcrypt.hash(password, 10),
         },

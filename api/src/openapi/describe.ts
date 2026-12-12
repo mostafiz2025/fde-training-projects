@@ -1,5 +1,5 @@
 import { applyDecorators } from '@nestjs/common';
-import { ApiBody, ApiCookieAuth, ApiOperation, ApiParam, ApiQuery, ApiResponse } from '@nestjs/swagger';
+import { ApiBody, ApiConsumes, ApiCookieAuth, ApiOperation, ApiParam, ApiQuery, ApiResponse } from '@nestjs/swagger';
 
 const MEANING: Record<number, string> = {
   200: 'Success',
@@ -28,6 +28,7 @@ export const FIELDS = {
   end_date: { type: 'string', format: 'date' },
   reason: { type: 'string' },
   comment: { type: 'string' },
+  phone: { type: 'string', description: 'Empty removes the number' },
   email: { type: 'string' },
   password: { type: 'string', format: 'password' },
   current_password: { type: 'string', format: 'password' },
@@ -42,7 +43,10 @@ interface Endpoint {
   query?: (keyof typeof QUERY)[];
   id?: boolean;
   public?: boolean;
+  picture?: boolean;
 }
+
+const picture = () => [ApiConsumes('image/png', 'image/jpeg'), ApiBody({ schema: { type: 'string', format: 'binary' } })];
 
 /** Describes one route for the OpenAPI file. */
 export function Describe(endpoint: Endpoint) {
@@ -55,6 +59,7 @@ export function Describe(endpoint: Endpoint) {
     ...(body
       ? [ApiBody({ schema: { type: 'object', required: body, properties: Object.fromEntries(body.map((f) => [f, FIELDS[f]])) } })]
       : []),
+    ...(endpoint.picture ? picture() : []),
     ...(endpoint.public ? [] : [ApiCookieAuth('session')]),
   );
 }

@@ -25,6 +25,16 @@ export async function api<T>(path: string, body?: unknown, method = body === und
     headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
+  return read<T>(response);
+}
+
+/** Sends a file as it is, with its own content type. */
+export async function upload(path: string, file: Blob): Promise<void> {
+  const response = await fetch(`/api${path}`, { method: 'POST', headers: { 'Content-Type': file.type }, body: file });
+  await read(response);
+}
+
+async function read<T>(response: Response): Promise<T> {
   const data = response.status === 204 ? undefined : await response.json().catch(() => undefined);
   if (!response.ok) throw new ApiError(response.status, data?.message ?? 'Something went wrong.', data?.errors);
   return data as T;

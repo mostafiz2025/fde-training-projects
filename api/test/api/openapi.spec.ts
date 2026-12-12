@@ -13,7 +13,7 @@ describe('OpenAPI file', () => {
 
     const committed = parse(readFileSync(resolve(process.cwd(), '../docs/api/openapi.yaml'), 'utf8'));
     const operations = Object.values(committed.paths as Record<string, object>).flatMap(Object.keys);
-    expect(operations).toHaveLength(14);
+    expect(operations).toHaveLength(18);
     expect(committed).toEqual(built);
   });
 });

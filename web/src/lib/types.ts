@@ -7,6 +7,17 @@ export interface User {
   role: Role;
 }
 
+export interface Profile {
+  name: string;
+  email: string;
+  role: Role;
+  manager: string | null;
+  department: string | null;
+  joining_date: string | null;
+  phone: string | null;
+  has_photo: boolean;
+}
+
 export interface LeaveType {
   id: string;
   name: string;

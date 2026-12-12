@@ -36,6 +36,27 @@ describe('endpoints', () => {
     await world.as.outsider.post('/auth/password').send({}).expect(422);
   });
 
+  it('QA-76 GET /profile good and bad input', async () => {
+    await world.as.hr.get('/profile').expect(200);
+    await world.anonymous().get('/profile').expect(401);
+  });
+
+  it('QA-77 POST /profile good and bad input', async () => {
+    await world.as.hr.post('/profile').send({ phone: '01712345678' }).expect(200);
+    await world.as.hr.post('/profile').send({ phone: 'none' }).expect(422);
+  });
+
+  it('QA-79 POST /profile/photo good and bad input', async () => {
+    const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+    await world.as.hr.post('/profile/photo').set('Content-Type', 'image/png').send(png).expect(204);
+    await world.as.hr.post('/profile/photo').send({ photo: 'no' }).expect(422);
+  });
+
+  it('QA-78 GET /profile/photo good and bad input', async () => {
+    await world.as.hr.get('/profile/photo').expect(200);
+    await world.as.bangla.get('/profile/photo').expect(404);
+  });
+
   it('QA-54 GET /auth/me good and bad input', async () => {
     await world.as.hr.get('/auth/me').expect(200);
     await world.anonymous().get('/auth/me').set('Cookie', 'session=not-a-token').expect(401);

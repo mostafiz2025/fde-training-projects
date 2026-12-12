@@ -39,7 +39,11 @@ model User {
   role         UserRole
   managerId    String?  @map("manager_id") @db.Uuid
   createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  phone        String?
+  department   String?
+  joiningDate  DateTime? @map("joining_date") @db.Date
 
+  photo     UserPhoto?
   manager   User?          @relation("Team", fields: [managerId], references: [id], onDelete: Restrict)
   team      User[]         @relation("Team")
   balances  LeaveBalance[]
@@ -48,6 +52,17 @@ model User {
 
   @@index([managerId], map: "user_manager_idx")
   @@map("app_user")
+}
+
+/** Kept apart from the user, so that lists of people never read the pictures. */
+model UserPhoto {
+  userId      String @id @map("user_id") @db.Uuid
+  contentType String @map("content_type")
+  data        Bytes
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_photo")
 }
 
 model LeaveType {
