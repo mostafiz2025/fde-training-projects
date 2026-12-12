@@ -7,6 +7,8 @@ test('QA-40 shows the HR officer every record without editing', async ({ page })
   const seeded = card(page, 'Family visit');
   await expect(seeded).toContainText('Rahima Begum');
   await expect(seeded.getByRole('button')).toHaveCount(0);
+  // Nasrin may decide this one, but not from the records.
+  await expect(card(page, 'বাড়ি যাওয়া').getByRole('button')).toHaveCount(0);
   await expect(card(page, 'Fever')).toContainText('Jamal Hossain');
 });
 

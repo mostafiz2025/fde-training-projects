@@ -9,12 +9,13 @@ import { Field } from './Field';
 interface Props {
   request: LeaveRequest;
   showName: boolean;
+  readOnly?: boolean;
   onChanged: () => void;
 }
 
 const STATUS_LABEL = { PENDING: 'Pending', APPROVED: 'Approved', REJECTED: 'Rejected', CANCELLED: 'Cancelled' };
 
-export function RequestCard({ request, showName, onChanged }: Props) {
+export function RequestCard({ request, showName, readOnly = false, onChanged }: Props) {
   const [comment, setComment] = useState('');
   const [error, setError] = useState<ApiError>();
   const [busy, setBusy] = useState(false);
@@ -49,7 +50,7 @@ export function RequestCard({ request, showName, onChanged }: Props) {
           {decision.decided_by} on {showTime(decision.decided_at)}: {decision.comment}
         </p>
       )}
-      {request.can_decide && (
+      {!readOnly && request.can_decide && (
         <>
           <Field label="Comment" id={`comment-${id}`} error={error?.field('comment')}>
             <textarea rows={2} value={comment} onChange={(event) => setComment(event.target.value)} />
@@ -64,7 +65,7 @@ export function RequestCard({ request, showName, onChanged }: Props) {
           </div>
         </>
       )}
-      {request.can_cancel && (
+      {!readOnly && request.can_cancel && (
         <button type="button" className="secondary" disabled={busy} onClick={() => act('cancel')}>
           Cancel request
         </button>

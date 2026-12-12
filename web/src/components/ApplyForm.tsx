@@ -90,7 +90,7 @@ export function ApplyForm({ types, onSent }: { types: LeaveType[]; onSent: () =>
       <Field label="End date" id="end_date" error={message('end_date')}>
         <input type="date" {...bind('end_date')} />
       </Field>
-      <PreviewLine preview={preview} />
+      {!error?.field('end_date') && <PreviewLine preview={preview} />}
       <Field label="Reason" id="reason" error={message('reason')}>
         <textarea rows={3} {...bind('reason')} />
       </Field>

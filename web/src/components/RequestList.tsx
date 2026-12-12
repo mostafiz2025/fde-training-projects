@@ -50,7 +50,7 @@ export function RequestList({ scope, empty }: Props) {
         <>
           <ul className="cards">
             {data.items.map((request) => (
-              <RequestCard key={request.id} request={request} showName={scope !== 'mine'} onChanged={reload} />
+              <RequestCard key={request.id} request={request} showName={scope !== 'mine'} readOnly={scope === 'team' || scope === 'all'} onChanged={reload} />
             ))}
           </ul>
           <Pager page={data.page} pageSize={data.page_size} total={data.total} onPage={(page) => change({ page })} />
