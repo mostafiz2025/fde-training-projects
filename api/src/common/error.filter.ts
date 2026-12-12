@@ -16,14 +16,23 @@ function dateError(message: string): AppError {
   return new AppError(422, message, [{ field: 'end_date', message }]);
 }
 
+const unreadable = () => new AppError(422, 'The request could not be read.');
+
+/** The body reader's errors, such as a body over the size limit, are not Nest exceptions. */
+function isBodyError(error: unknown): boolean {
+  const { type, status } = (error ?? {}) as { type?: unknown; status?: unknown };
+  return typeof type === 'string' && typeof status === 'number' && status >= 400 && status < 500;
+}
+
 export function toHttpError(error: unknown): HttpException {
   if (error instanceof AppError) return error;
   if (error instanceof HttpException) {
     // A body that cannot be read is bad input like any other.
     const status = error.getStatus();
-    if (status === 400 || status === 413) return new AppError(422, 'The request could not be read.');
+    if (status === 400 || status === 413) return unreadable();
     return new AppError(status, status === 404 ? 'Not found.' : 'The request was refused.');
   }
+  if (isBodyError(error)) return unreadable();
   const details = error instanceof Error ? `${error.message} ${JSON.stringify((error as { meta?: unknown }).meta ?? '')}` : '';
   const match = CONSTRAINTS.find(([name]) => details.includes(name));
   return match ? match[1]() : new AppError(500, 'Something went wrong.');

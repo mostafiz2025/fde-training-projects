@@ -12,11 +12,15 @@ export function isUuid(value: unknown): value is string {
   return typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
 }
 
+/** The database cannot store a NUL character or half of a surrogate pair. */
+function isStorable(value: string): boolean {
+  return !value.includes('\u0000') && !/\p{Surrogate}/u.test(value);
+}
+
 /** A non-blank string, or an error against the field. */
 export function requireText(fields: Fields, field: string, message: string, errors: FieldError[]): string {
   const value = fields[field];
-  // A NUL character cannot be stored by the database.
-  if (typeof value === 'string' && value.trim() !== '' && !value.includes('\u0000')) return value.trim();
+  if (typeof value === 'string' && value.trim() !== '' && isStorable(value)) return value.trim();
   errors.push({ field, message });
   return '';
 }
@@ -71,7 +75,7 @@ export function readPage(query: Fields, errors: FieldError[]): Page {
 /** The name search text, normalised the same way as stored names. */
 export function readSearch(query: Fields, errors: FieldError[]): string {
   const value = query.search ?? '';
-  if (typeof value === 'string' && !value.includes('\u0000')) return value.trim().normalize('NFC');
+  if (typeof value === 'string' && isStorable(value)) return value.trim().normalize('NFC');
   errors.push({ field: 'search', message: 'Enter one name to search for.' });
   return '';
 }
