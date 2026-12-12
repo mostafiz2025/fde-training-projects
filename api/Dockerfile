@@ -6,6 +6,8 @@ ENV CHROMIUM_PATH=/usr/bin/chromium
 WORKDIR /app
 
 FROM base AS build
+# pdffonts and pdftotext, used by the letter tests only
+RUN apt-get update && apt-get install -y --no-install-recommends poppler-utils && apt-get clean
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .

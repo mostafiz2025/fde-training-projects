@@ -16,6 +16,9 @@ import { LeaveRequestsService } from './leave-requests/leave-requests.service';
 import { RequestAccessService } from './leave-requests/request-access.service';
 import { RequestListService } from './leave-requests/request-list.service';
 import { LeaveTypesController } from './leave-types/leave-types.controller';
+import { LettersController } from './letters/letters.controller';
+import { LettersService } from './letters/letters.service';
+import { PdfService } from './letters/pdf.service';
 import { PrismaService } from './prisma.service';
 
 @Module({
@@ -27,7 +30,7 @@ import { PrismaService } from './prisma.service';
       },
     }),
   ],
-  controllers: [AuthController, LeaveTypesController, BalancesController, LeaveRequestsController, ApprovalController],
+  controllers: [AuthController, LeaveTypesController, BalancesController, LeaveRequestsController, ApprovalController, LettersController],
   providers: [
     { provide: CONFIG, useFactory: () => loadConfig(process.env) },
     { provide: APP_GUARD, useClass: SessionGuard },
@@ -40,6 +43,8 @@ import { PrismaService } from './prisma.service';
     LeaveRequestsService,
     RequestListService,
     ApprovalService,
+    LettersService,
+    PdfService,
   ],
 })
 export class AppModule {}

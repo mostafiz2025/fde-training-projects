@@ -39,7 +39,7 @@ Each step ends with its tests passing, lint clean and one commit of the shown ty
 - [x] Step 7: Leave types and balances
 - [x] Step 8: Leave requests
 - [x] Step 9: Approval
-- [ ] Step 10: Approval letter
+- [x] Step 10: Approval letter
 - [ ] Step 11: OpenAPI and list completion
 - [ ] Step 12: Web: shell, sign-in, balances
 - [ ] Step 13: Web: apply and my requests
