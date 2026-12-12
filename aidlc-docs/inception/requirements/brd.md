@@ -6,6 +6,8 @@ Status: Approved
 
 Change 1 (12 December 2026, approved by the learner): profile, notifications and changing the password were added.
 
+Change 2 (13 December 2026, approved by the learner): the profile gained department, joining date, line manager, phone number, photo and a leave summary.
+
 Basis: `requirements.md`, approved. IDs beginning FR, UX and NFR refer to that document.
 
 ## 1. Background
@@ -67,6 +69,7 @@ The HR officer's own request is decided by the designated line manager. Full per
 | BN-07 | Each person signs in and sees only what their role allows | FR-01, FR-13, FR-15 |
 | BN-08 | People can find records in long lists, with names in Bangla or English | FR-14, FR-18 |
 | BN-09 | Each person can see their account, be told of decisions and waiting requests, and change their own password | FR-19, FR-20, FR-21 |
+| BN-10 | Each person sees their work details and keeps their phone number and photo | FR-22, FR-23 |
 
 ## 7. Business rules
 
@@ -85,6 +88,8 @@ The HR officer's own request is decided by the designated line manager. Full per
 | BR-11 | A comment is required to approve or to reject | FR-10 |
 | BR-12 | Only an employee can cancel their own request, and only while it is pending | FR-11 |
 | BR-13 | A password is changed only with the current one; the new one has at least 8 characters, is at most 72 bytes and differs from it | FR-21 |
+| BR-14 | A phone number is optional: 6 to 20 English or Bangla digits, spaces or hyphens, with an optional leading plus | FR-23 |
+| BR-15 | A photo is a PNG or JPEG of at most 1 MB, judged by its content, and is shown only to its owner | FR-23 |
 
 ## 8. Scope
 

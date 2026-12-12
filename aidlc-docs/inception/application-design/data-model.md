@@ -9,6 +9,7 @@ Basis: section 10 of `srs.md`. The database is PostgreSQL, managed with Prisma m
 ```mermaid
 erDiagram
     USER |o--o{ USER : "manages"
+    USER ||--o| USER_PHOTO : "has"
     USER ||--o{ LEAVE_BALANCE : "has"
     USER ||--o{ LEAVE_REQUEST : "sends"
     USER ||--o{ DECISION : "makes"
@@ -24,6 +25,14 @@ erDiagram
         user_role role "not null"
         uuid manager_id FK "null only for line managers"
         timestamptz created_at "not null"
+        text phone "null"
+        text department "null"
+        date joining_date "null"
+    }
+    USER_PHOTO {
+        uuid user_id PK, FK "not null"
+        text content_type "not null"
+        bytea data "not null"
     }
     LEAVE_TYPE {
         uuid id PK "not null"
@@ -67,6 +76,7 @@ erDiagram
 | LeaveBalance | Days left for one user, one type and one year | Starts at the yearly allowance; created when first needed |
 | LeaveRequest | One request | Dates are calendar dates without a time |
 | Decision | The approval or rejection of one request | `decided_at` gives the approval date on the letter |
+| UserPhoto | The photo of one user | Kept apart, so that lists of people never read pictures; deleted with its user |
 
 A cancelled or pending request has no Decision. An approved or rejected request has exactly one, saved in the same transaction as the status.
 
@@ -88,7 +98,7 @@ A cancelled or pending request has no Decision. An approved or rejected request 
 
 ## 5. Nullability and constraints
 
-`manager_id` is the only column that may be null, and only for a line manager.
+`manager_id`, `phone`, `department` and `joining_date` may be null; `manager_id` is null only for a line manager.
 
 | Constraint name | Rule | Definition | Reference |
 |---|---|---|---|
@@ -104,7 +114,7 @@ A cancelled or pending request has no Decision. An approved or rejected request 
 | decision_request_key | At most one decision per request | Unique (request_id) | FR-10 |
 | decision_comment_present | A comment is not blank | Check (length(btrim(comment)) > 0) | BR-11 |
 
-Foreign keys restrict deletion; the application deletes none of these rows.
+Foreign keys restrict deletion, except that a photo goes with its user; the application deletes none of these rows.
 
 ## 6. Hand-written SQL migration
 

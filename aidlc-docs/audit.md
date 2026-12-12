@@ -1178,3 +1178,17 @@ but ahula toh lagbe tai na,,karon amr password cchange korte parbo
 **Context**: Scope change approved by the user. Local commits only, no push.
 
 ---
+
+## Change 2 - Fuller profile page
+**Timestamp**: 2026-12-12T18:23:42.342Z
+**User Input** (in order, after a screenshot of the profile page):
+```
+profile r kichu thkbe na?
+```
+```
+Phone number, chhobi, department, joining date dewa jabe na. Egulo database e nei; jog korte database, ERD ar onek document bodlate hobe. koro
+```
+**AI Response**: Added the department, joining date, phone number, a photo table, and the line manager, balance and request numbers to the profile. Database model, ERD, requirements, BRD, PRD, SRS, epics, stories, QA checkpoints, design and API file were updated.
+**Context**: Scope and database change approved by the user. Local commits only, no push.
+
+---

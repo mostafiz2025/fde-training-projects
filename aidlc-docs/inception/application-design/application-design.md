@@ -78,6 +78,7 @@ Main flow: the browser talks only to the Next.js application, which forwards `/a
 | Leave requests | Preview, send, list, read one, cancel | FR-02 to FR-04, FR-06 to FR-08, FR-11, FR-14, FR-16, FR-17, FR-18 |
 | Approval | Approve and reject, with the balance change | FR-05, FR-10 |
 | Letters | Checks values, fills the template and produces the PDF | FR-12, NFR-06 |
+| Profile | Own work details, phone number and photo | FR-19, FR-22, FR-23 |
 | Business rules | Working days, date checks, who may see, decide, cancel or download | BR-01 to BR-12 |
 | Clock | The one place that says what "today" is in Dhaka | NFR-05 |
 | Error filter | Turns every failure, including database constraint errors, into the agreed answer | NFR-07 |
@@ -97,6 +98,8 @@ Main flow: the browser talks only to the Next.js application, which forwards `/a
 | AuthService | signIn | email, password | user and session |
 | AuthService | signOut | current session | cleared cookie |
 | AuthService | currentUser | session | name and role |
+| AuthService | changePassword | user, current and new password | new hash |
+| ProfileService | read, savePhone, savePhoto | own user, number or picture | profile |
 | LeaveTypeService | list | none | the three leave types |
 | BalanceService | list | user, scope, year, search, sort, page | one page of balances |
 | BalanceService | ensureYearRow | user, leave type, year | the balance row |

@@ -58,7 +58,7 @@ Open <http://localhost:3000> and sign in with one of the seeded accounts and you
 
 The API is described in `docs/api/openapi.yaml` and listens on <http://localhost:3001>. It uses a session cookie, and every request other than GET needs an `Origin` header equal to `WEB_ORIGIN`.
 
-Every signed-in person also has Notifications, Profile and Settings (change the password) in the side menu.
+Every signed-in person also has Notifications, Profile (work details, phone number, photo, leave summary) and Settings (change the password) in the side menu.
 
 ## Test
 

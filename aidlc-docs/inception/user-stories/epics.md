@@ -6,6 +6,8 @@ Status: Approved
 
 Change 1 (12 December 2026, approved by the learner): profile, notifications and changing the password were added.
 
+Change 2 (13 December 2026, approved by the learner): the profile gained department, joining date, line manager, phone number, photo and a leave summary.
+
 Basis: `requirements.md`, `brd.md`, `prd.md` and `srs.md`, all approved. FR IDs refer to `requirements.md`, F IDs to `prd.md`, AC IDs to `srs.md`, and P IDs to `personas.md`.
 
 ## 1. Epic summary
@@ -30,7 +32,7 @@ Basis: `requirements.md`, `brd.md`, `prd.md` and `srs.md`, all approved. FR IDs 
 | E-04 | FR-05, FR-10, FR-17 | F-06 | AC-11, AC-21 to AC-28, AC-39 to AC-41 | I-3 |
 | E-05 | FR-12 | F-09 | AC-32 to AC-34, AC-42 | I-4 |
 | E-06 | FR-13, FR-14, FR-18 | F-04, F-07, F-08 | AC-35 to AC-38 | None |
-| E-07 | FR-19, FR-20, FR-21 | F-10, F-11, F-12 | AC-43 to AC-47 | None |
+| E-07 | FR-19 to FR-23 | F-10, F-11, F-12 | AC-43 to AC-52 | None |
 
 ## 3. Epic scope
 

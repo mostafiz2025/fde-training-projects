@@ -6,6 +6,8 @@ Status: Approved
 
 Change 1 (12 December 2026, approved by the learner): profile, notifications and changing the password were added.
 
+Change 2 (13 December 2026, approved by the learner): the profile gained department, joining date, line manager, phone number, photo and a leave summary.
+
 Basis: `stories.md` and `srs.md`, both approved. Every acceptance criterion has a checkpoint. Together the checkpoints form the regression suite, run by one command before each push.
 
 ## 1. How to read this
@@ -142,3 +144,12 @@ Basis: `stories.md` and `srs.md`, both approved. Every acceptance criterion has 
 | QA-68 | AC-46 | US-18 | UI | shows the decisions on my requests as notifications | Given: A decided request of the user. When: They open notifications | The decision, who made it and the comment are shown | Seeded approved request with a Bangla comment |
 | QA-69 | AC-47 | US-18 | UI | shows what waits for me as notifications | Given: A pending request the user may decide. When: They open notifications | The number of waiting requests is shown | Line manager with a pending team request |
 | QA-70 | POST /auth/password | US-17 | API | POST /auth/password good and bad input | Right current password, then nothing | 204, then 422 | A seeded account |
+| QA-71 | AC-48 | US-19 | UI | shows my work details and leave summary | Given: A signed-in user. When: They open their profile | Department, joining date, line manager, balance and request numbers are shown | Seeded employee: Sewing, Karim Uddin, balance and counts |
+| QA-72 | AC-49 | US-19 | API, UI | saves my own phone number | Given: A signed-in user. When: They save a phone number | It is shown on their profile | English, international and Bangla digits |
+| QA-73 | AC-50 | US-19 | API | refuses a phone number that is not one | Given: A signed-in user. When: They save a value that is not a phone number | The answer is 422 naming phone | Letters, too short, too long, not text |
+| QA-74 | AC-51 | US-19 | API, UI | keeps my photo and shows it only to me | Given: A signed-in user. When: They choose a PNG or JPEG picture | It is kept and shown only to them | A PNG, then a JPEG; another user sees none |
+| QA-75 | AC-52 | US-19 | API | refuses a file that is not a small picture | Given: A signed-in user. When: They send a file that is not a small picture | The answer is 422 and nothing changes | A text file, an empty file, over 1 MB |
+| QA-76 | GET /profile | US-19 | API | GET /profile good and bad input | Signed in | 200, then 401 | A seeded account |
+| QA-77 | POST /profile | US-19 | API | POST /profile good and bad input | A number, then a word | 200, then 422 | A seeded account |
+| QA-78 | GET /profile/photo | US-19 | API | GET /profile/photo good and bad input | With and without a photo | 200, then 404 | A seeded account |
+| QA-79 | POST /profile/photo | US-19 | API | POST /profile/photo good and bad input | A picture, then JSON | 204, then 422 | A seeded account |

@@ -6,6 +6,8 @@ Status: Approved
 
 Change 1 (12 December 2026, approved by the learner): profile, notifications and changing the password were added.
 
+Change 2 (13 December 2026, approved by the learner): the profile gained department, joining date, line manager, phone number, photo and a leave summary.
+
 ## 1. Intent analysis
 
 | Item | Finding |
@@ -117,6 +119,8 @@ The HR officer's view of every record is the one exception to the common rule th
 | FR-19 | A signed-in user can see their own name, email and role on a profile page. | Change 1 |
 | FR-20 | A notifications page shows the decisions on the user's own requests, and tells a decision maker how many requests wait. It is read from the requests; nothing extra is stored, and no email is sent. | Change 1 |
 | FR-21 | A signed-in user can change their own password by giving the current one. The new password has at least 8 characters, is at most 72 bytes and differs from the current one. | Change 1 |
+| FR-22 | The profile also shows the department, joining date, line manager, leave balance and the number of pending, approved and rejected requests. Department and joining date come from seed data. | Change 2 |
+| FR-23 | A user can save or remove their own phone number, and choose their own photo: PNG or JPEG, at most 1 MB. Only they can see the photo. | Change 2 |
 
 ## 5. User experience requirements
 

@@ -6,6 +6,8 @@ Status: Approved
 
 Change 1 (12 December 2026, approved by the learner): profile, notifications and changing the password were added.
 
+Change 2 (13 December 2026, approved by the learner): the profile gained department, joining date, line manager, phone number, photo and a leave summary.
+
 Basis: `requirements.md` and `srs.md`, both approved, and the approved story generation plan. P IDs refer to `personas.md` and E IDs to `epics.md`. Acceptance criteria AC-01 to AC-42 keep their SRS IDs and wording; each appears in exactly one story. Criteria beginning AC-F are taken from the PRD feature named in their ID.
 
 ## 1. Story summary
@@ -30,6 +32,7 @@ Basis: `requirements.md` and `srs.md`, both approved, and the approved story gen
 | US-16 | See my profile | E-07 | P-1, P-2, P-3 | FR-19 | AC-43 |
 | US-17 | Change my password | E-07 | P-1, P-2, P-3 | FR-21 | AC-44, AC-45 |
 | US-18 | See my notifications | E-07 | P-1, P-2, P-3 | FR-20 | AC-46, AC-47 |
+| US-19 | Keep my profile up to date | E-07 | P-1, P-2, P-3 | FR-22, FR-23 | AC-48 to AC-52 |
 
 ## 2. E-01 Sign-in and access
 
@@ -258,6 +261,20 @@ Personas: P-1, P-2, P-3. Requirements: FR-20.
 | AC-46 | FR-20 | A decided request of the user | They open notifications | The decision, who made it and the comment are shown |
 | AC-47 | FR-20 | A pending request the user may decide | They open notifications | The number of waiting requests is shown |
 
+### US-19: Keep my profile up to date
+
+As a user, I want to see my work details and keep my phone number and photo, so that my account is complete.
+
+Personas: P-1, P-2, P-3. Requirements: FR-22, FR-23.
+
+| AC | Requirement | Given | When | Then |
+|---|---|---|---|---|
+| AC-48 | FR-22 | A signed-in user | They open their profile | Department, joining date, line manager, balance and request numbers are shown |
+| AC-49 | FR-23 | A signed-in user | They save a phone number | It is shown on their profile |
+| AC-50 | FR-23 | A signed-in user | They save a value that is not a phone number | The answer is 422 naming phone |
+| AC-51 | FR-23 | A signed-in user | They choose a PNG or JPEG picture | It is kept and shown only to them |
+| AC-52 | FR-23 | A signed-in user | They send a file that is not a small picture | The answer is 422 and nothing changes |
+
 ## 8. Requirement traceability
 
 | Requirement | Stories |
@@ -283,6 +300,8 @@ Personas: P-1, P-2, P-3. Requirements: FR-20.
 | FR-19 | US-16 |
 | FR-20 | US-18 |
 | FR-21 | US-17 |
+| FR-22 | US-19 |
+| FR-23 | US-19 |
 
 ## 9. Incident coverage
 
@@ -306,6 +325,6 @@ Personas: P-1, P-2, P-3. Requirements: FR-20.
 | F-07 Team records | US-02, US-15 | AC-F07-01, AC-05, AC-37, AC-38 |
 | F-08 All records | US-13, US-15 | AC-35, AC-37 |
 | F-09 Approval letter | US-12 | AC-32 to AC-34, AC-42 |
-| F-10 Profile | US-16 | AC-43 |
+| F-10 Profile | US-16, US-19 | AC-43, AC-48 to AC-52 |
 | F-11 Notifications | US-18 | AC-46, AC-47 |
 | F-12 Change password | US-17 | AC-44, AC-45 |

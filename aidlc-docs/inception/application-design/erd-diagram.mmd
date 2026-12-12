@@ -1,5 +1,6 @@
 erDiagram
     USER |o--o{ USER : "manages"
+    USER ||--o| USER_PHOTO : "has"
     USER ||--o{ LEAVE_BALANCE : "has"
     USER ||--o{ LEAVE_REQUEST : "sends"
     USER ||--o{ DECISION : "makes"
@@ -15,6 +16,14 @@ erDiagram
         user_role role "not null"
         uuid manager_id FK "null only for line managers"
         timestamptz created_at "not null"
+        text phone "null"
+        text department "null"
+        date joining_date "null"
+    }
+    USER_PHOTO {
+        uuid user_id PK, FK "not null"
+        text content_type "not null"
+        bytea data "not null"
     }
     LEAVE_TYPE {
         uuid id PK "not null"

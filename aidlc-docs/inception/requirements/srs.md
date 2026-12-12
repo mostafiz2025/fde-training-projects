@@ -6,6 +6,8 @@ Status: Approved
 
 Change 1 (12 December 2026, approved by the learner): profile, notifications and changing the password were added.
 
+Change 2 (13 December 2026, approved by the learner): the profile gained department, joining date, line manager, phone number, photo and a leave summary.
+
 Basis: `requirements.md`, `brd.md` and `prd.md`, all approved. IDs beginning FR, UX, NFR and DR refer to `requirements.md`; BR and BO to `brd.md`; F and J to `prd.md`.
 
 ## 1. Purpose and scope
@@ -82,6 +84,8 @@ The HR officer is a member of the designated line manager's team.
 | BR-11 | A comment is required to approve or to reject | FR-10 |
 | BR-12 | Only an employee can cancel their own request, and only while it is pending | FR-11 |
 | BR-13 | A password is changed only with the current one; the new one has at least 8 characters, is at most 72 bytes and differs from it | FR-21 |
+| BR-14 | A phone number is optional: 6 to 20 English or Bangla digits, spaces or hyphens, with an optional leading plus | FR-23 |
+| BR-15 | A photo is a PNG or JPEG of at most 1 MB, judged by its content, and is shown only to its owner | FR-23 |
 
 Status changes allowed:
 
@@ -112,6 +116,8 @@ No other status change is possible.
 | FR-19 | Show profile | None | Return the signed-in user | Name, email and role |
 | FR-20 | Show notifications | None | Read the user's own decided requests and, for a decision maker, the number of pending ones | Notifications |
 | FR-21 | Change password | Current and new password | Apply BR-13, then store the new hash | Done, or the field that is wrong |
+| FR-22 | Show work details | None | Return the own department, joining date, line manager, phone and whether a photo exists | Profile |
+| FR-23 | Keep phone and photo | A number, or a picture file | Apply BR-14 or BR-15, then save | The profile, or the field that is wrong |
 
 ## 7. API behaviour
 
@@ -123,6 +129,10 @@ All endpoints except sign-in need a signed-in user. Requests and responses are J
 | POST /auth/logout | Sign out | Signed in | 204 | 401 |
 | GET /auth/me | Current user and role | Signed in | 200 | 401 |
 | POST /auth/password | Change the own password | Signed in | 204 | 401, 403, 422 |
+| GET /profile | Own profile | Signed in | 200 | 401 |
+| POST /profile | Save or remove the own phone number | Signed in | 200 | 401, 403, 422 |
+| GET /profile/photo | Own photo | Signed in | 200 | 401, 404 |
+| POST /profile/photo | Replace the own photo | Signed in | 204 | 401, 403, 422 |
 | GET /leave-types | Leave types | Signed in | 200 | 401 |
 | GET /balances | Balances the user may see; paged, sorted, searched by name | Signed in | 200 | 401, 422 |
 | POST /leave-requests/preview | Working days and balance left | Signed in | 200 | 401, 422 |
@@ -152,6 +162,8 @@ Every check runs on the server. The web form shows the same message beside the f
 | comment | Required to approve or reject; not blank | 422 | Enter a comment. |
 | current_password | Required; the user's present password | 422 | Enter your current password. / The current password is wrong. |
 | new_password | Required; 8 characters or more, 72 bytes or less, different from the current one | 422 | Enter a new password. / Use at least 8 characters. / Use a shorter password. / Choose a password different from the current one. |
+| phone | Empty, or as BR-14 | 422 | Enter a phone number of 6 to 20 digits. |
+| photo | As BR-15; a file over 1 MB is refused as an unreadable body | 422 | Choose a PNG or JPEG picture. |
 
 No approved rule refuses a range that has no working days; it counts as 0 days.
 
@@ -183,11 +195,12 @@ This lists what must be stored. Tables, keys and links are drawn in the ERD duri
 
 | Data | Holds | Rules |
 |---|---|---|
-| User | Name, sign-in identifier, password hash, role, line manager | Name may be Bangla or English; the HR officer's line manager is the designated line manager |
+| User | Name, sign-in identifier, password hash, role, line manager, department, joining date, phone number | Name may be Bangla or English; the HR officer's line manager is the designated line manager |
 | Leave type | Name, yearly allowance | Casual, Sick, Annual |
 | Balance | User, leave type, year, days left | One per user, type and year; starts at the yearly allowance; never below zero |
 | Leave request | Requester, leave type, start date, end date, working days, reason, status, time sent | Dates are calendar dates; times are stored in UTC |
 | Decision | Request, decision maker, comment, time decided | At most one per request |
+| Photo | User, file type, the picture | At most one per user; seen only by that user |
 
 Migrations create the schema. Invented seed data includes all three roles, the designated line manager, balances and sample requests.
 
@@ -284,6 +297,11 @@ Migrations create the schema. Invented seed data includes all three roles, the d
 | AC-45 | FR-21 | A signed-in user | The current password is wrong, or the new one breaks BR-13 | The answer is 422 naming the field, and the password is unchanged |
 | AC-46 | FR-20 | A decided request of the user | They open notifications | The decision, who made it and the comment are shown |
 | AC-47 | FR-20 | A pending request the user may decide | They open notifications | The number of waiting requests is shown |
+| AC-48 | FR-22 | A signed-in user | They open their profile | Department, joining date, line manager, balance and request numbers are shown |
+| AC-49 | FR-23 | A signed-in user | They save a phone number | It is shown on their profile |
+| AC-50 | FR-23 | A signed-in user | They save a value that is not a phone number | The answer is 422 naming phone |
+| AC-51 | FR-23 | A signed-in user | They choose a PNG or JPEG picture | It is kept and shown only to them |
+| AC-52 | FR-23 | A signed-in user | They send a file that is not a small picture | The answer is 422 and nothing changes |
 
 ## 16. Traceability of the incidents
 
