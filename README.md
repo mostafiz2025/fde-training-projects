@@ -73,6 +73,12 @@ make install     # or: docker compose build
 make lint        # or: sh scripts/lint.sh
 ```
 
+The browser tests can also be run on their own. Playwright starts its own copy of the application on port 3200 with temporary passwords, and removes it afterwards:
+
+```sh
+cd e2e && npm ci && npx playwright install chromium && npx playwright test
+```
+
 The linters check for warnings, complexity above 15 and duplication above 5%. Packages are checked with `npm audit --audit-level=high` in `api/`, `web/` and `e2e/`.
 
 ## Known limitations
