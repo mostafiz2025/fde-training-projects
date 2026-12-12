@@ -8,7 +8,8 @@
     "lint": "eslint . --max-warnings 0 && tsc -p tsconfig.json --noEmit && jscpd src prisma",
     "test": "jest --runInBand --passWithNoTests",
     "test:unit": "jest --selectProjects unit --passWithNoTests",
-    "test:cov": "jest --runInBand --coverage --passWithNoTests"
+    "test:cov": "jest --runInBand --coverage --passWithNoTests",
+    "openapi": "tsc -p tsconfig.build.json && node dist/scripts/openapi.js"
   },
   "dependencies": {
     "@nestjs/common": "^11.2.12",

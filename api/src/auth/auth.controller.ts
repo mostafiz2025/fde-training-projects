@@ -3,6 +3,7 @@ import type { CookieOptions, Response } from 'express';
 import { AppConfig, CONFIG } from '../config';
 import { AuthService } from './auth.service';
 import { CurrentUser, Public, SESSION_COOKIE, SessionUser } from './session.guard';
+import { Describe } from '../openapi/describe';
 
 @Controller('auth')
 export class AuthController {
@@ -14,6 +15,7 @@ export class AuthController {
   @Public()
   @Post('login')
   @HttpCode(200)
+  @Describe({ summary: 'Sign in', success: 200, errors: [401, 403, 422], body: ['email', 'password'], public: true })
   async login(@Body() body: unknown, @Res({ passthrough: true }) response: Response) {
     const { token, user } = await this.auth.signIn(body);
     response.cookie(SESSION_COOKIE, token, { ...this.cookie(), maxAge: this.config.sessionHours * 3600 * 1000 });
@@ -23,11 +25,13 @@ export class AuthController {
   /** Deletes the cookie. A token copied earlier stays valid until it expires. */
   @Post('logout')
   @HttpCode(204)
+  @Describe({ summary: 'Sign out', success: 204, errors: [401, 403] })
   logout(@Res({ passthrough: true }) response: Response): void {
     response.clearCookie(SESSION_COOKIE, this.cookie());
   }
 
   @Get('me')
+  @Describe({ summary: 'Current user and role', success: 200, errors: [401] })
   me(@CurrentUser() { id, name, email, role }: SessionUser) {
     return { id, name, email, role };
   }

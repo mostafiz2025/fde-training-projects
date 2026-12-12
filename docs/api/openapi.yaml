@@ -1,0 +1,432 @@
+openapi: 3.0.0
+paths:
+  /auth/login:
+    post:
+      operationId: login
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+                  format: password
+      responses:
+        "200":
+          description: Success
+        "401":
+          description: Not signed in, or wrong sign-in details
+        "403":
+          description: Not allowed
+        "422":
+          description: A field is missing or invalid
+      summary: Sign in
+      tags:
+        - Auth
+  /auth/logout:
+    post:
+      operationId: logout
+      parameters: []
+      responses:
+        "204":
+          description: Done, no content
+        "401":
+          description: Not signed in, or wrong sign-in details
+        "403":
+          description: Not allowed
+      security:
+        - session: []
+      summary: Sign out
+      tags:
+        - Auth
+  /auth/me:
+    get:
+      operationId: me
+      parameters: []
+      responses:
+        "200":
+          description: Success
+        "401":
+          description: Not signed in, or wrong sign-in details
+      security:
+        - session: []
+      summary: Current user and role
+      tags:
+        - Auth
+  /leave-types:
+    get:
+      operationId: list
+      parameters: []
+      responses:
+        "200":
+          description: Success
+        "401":
+          description: Not signed in, or wrong sign-in details
+      security:
+        - session: []
+      summary: Leave types
+      tags:
+        - LeaveTypes
+  /balances:
+    get:
+      operationId: list
+      parameters:
+        - name: scope
+          required: false
+          in: query
+          description: mine (default), to-decide, team or all. Balances have no to-decide.
+          schema:
+            type: string
+        - name: year
+          required: false
+          in: query
+          description: Four digits; the current year in Dhaka by default
+          schema:
+            type: string
+        - name: search
+          required: false
+          in: query
+          description: Part of an employee name, Bangla or English
+          schema:
+            type: string
+        - name: sort
+          required: false
+          in: query
+          description: "Requests: -created_at, created_at, start_date, -start_date.
+            Balances: name, -name."
+          schema:
+            type: string
+        - name: page
+          required: false
+          in: query
+          description: From 1
+          schema:
+            type: string
+        - name: page_size
+          required: false
+          in: query
+          description: From 1 to 100; 20 by default
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "401":
+          description: Not signed in, or wrong sign-in details
+        "403":
+          description: Not allowed
+        "422":
+          description: A field is missing or invalid
+      security:
+        - session: []
+      summary: Balances the user may see
+      tags:
+        - Balances
+  /leave-requests/preview:
+    post:
+      operationId: preview
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - leave_type
+                - start_date
+                - end_date
+              properties:
+                leave_type:
+                  type: string
+                  format: uuid
+                  description: id from GET /leave-types
+                start_date:
+                  type: string
+                  format: date
+                end_date:
+                  type: string
+                  format: date
+      responses:
+        "200":
+          description: Success
+        "401":
+          description: Not signed in, or wrong sign-in details
+        "403":
+          description: Not allowed
+        "422":
+          description: A field is missing or invalid
+      security:
+        - session: []
+      summary: Working days and balance left
+      tags:
+        - LeaveRequests
+  /leave-requests:
+    post:
+      operationId: create
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - leave_type
+                - start_date
+                - end_date
+                - reason
+              properties:
+                leave_type:
+                  type: string
+                  format: uuid
+                  description: id from GET /leave-types
+                start_date:
+                  type: string
+                  format: date
+                end_date:
+                  type: string
+                  format: date
+                reason:
+                  type: string
+      responses:
+        "201":
+          description: Created
+        "401":
+          description: Not signed in, or wrong sign-in details
+        "403":
+          description: Not allowed
+        "409":
+          description: Conflicts with the current state
+        "422":
+          description: A field is missing or invalid
+      security:
+        - session: []
+      summary: Send a request
+      tags:
+        - LeaveRequests
+    get:
+      operationId: list
+      parameters:
+        - name: scope
+          required: false
+          in: query
+          description: mine (default), to-decide, team or all. Balances have no to-decide.
+          schema:
+            type: string
+        - name: status
+          required: false
+          in: query
+          description: PENDING, APPROVED, REJECTED or CANCELLED
+          schema:
+            type: string
+        - name: search
+          required: false
+          in: query
+          description: Part of an employee name, Bangla or English
+          schema:
+            type: string
+        - name: sort
+          required: false
+          in: query
+          description: "Requests: -created_at, created_at, start_date, -start_date.
+            Balances: name, -name."
+          schema:
+            type: string
+        - name: page
+          required: false
+          in: query
+          description: From 1
+          schema:
+            type: string
+        - name: page_size
+          required: false
+          in: query
+          description: From 1 to 100; 20 by default
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "401":
+          description: Not signed in, or wrong sign-in details
+        "403":
+          description: Not allowed
+        "422":
+          description: A field is missing or invalid
+      security:
+        - session: []
+      summary: Requests the user may see
+      tags:
+        - LeaveRequests
+  /leave-requests/{id}:
+    get:
+      operationId: getOne
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "401":
+          description: Not signed in, or wrong sign-in details
+        "404":
+          description: Not found, or not visible to this user
+      security:
+        - session: []
+      summary: One request
+      tags:
+        - LeaveRequests
+  /leave-requests/{id}/cancel:
+    post:
+      operationId: cancel
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "401":
+          description: Not signed in, or wrong sign-in details
+        "403":
+          description: Not allowed
+        "404":
+          description: Not found, or not visible to this user
+        "409":
+          description: Conflicts with the current state
+      security:
+        - session: []
+      summary: Cancel own pending request
+      tags:
+        - LeaveRequests
+  /leave-requests/{id}/approve:
+    post:
+      operationId: approve
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - comment
+              properties:
+                comment:
+                  type: string
+      responses:
+        "200":
+          description: Success
+        "401":
+          description: Not signed in, or wrong sign-in details
+        "403":
+          description: Not allowed
+        "404":
+          description: Not found, or not visible to this user
+        "409":
+          description: Conflicts with the current state
+        "422":
+          description: A field is missing or invalid
+      security:
+        - session: []
+      summary: Approve with a comment
+      tags:
+        - Approval
+  /leave-requests/{id}/reject:
+    post:
+      operationId: reject
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - comment
+              properties:
+                comment:
+                  type: string
+      responses:
+        "200":
+          description: Success
+        "401":
+          description: Not signed in, or wrong sign-in details
+        "403":
+          description: Not allowed
+        "404":
+          description: Not found, or not visible to this user
+        "409":
+          description: Conflicts with the current state
+        "422":
+          description: A field is missing or invalid
+      security:
+        - session: []
+      summary: Reject with a comment
+      tags:
+        - Approval
+  /leave-requests/{id}/letter:
+    get:
+      operationId: download
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+        "401":
+          description: Not signed in, or wrong sign-in details
+        "403":
+          description: Not allowed
+        "404":
+          description: Not found, or not visible to this user
+        "409":
+          description: Conflicts with the current state
+      security:
+        - session: []
+      summary: Approval letter as a PDF
+      tags:
+        - Letters
+info:
+  title: Acme Textiles Leave Management API
+  description: JSON in and out, except the letter, which is a PDF. Errors hold a
+    message and, for fields, an errors list. Every request other than GET and
+    HEAD needs an Origin header equal to WEB_ORIGIN.
+  version: 1.0.0
+  contact: {}
+tags: []
+servers: []
+components:
+  securitySchemes:
+    session:
+      type: apiKey
+      in: cookie
+      name: session
+  schemas: {}
