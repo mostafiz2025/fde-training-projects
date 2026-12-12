@@ -61,6 +61,41 @@ paths:
       summary: Current user and role
       tags:
         - Auth
+  /auth/password:
+    post:
+      operationId: changePassword
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - current_password
+                - new_password
+              properties:
+                current_password:
+                  type: string
+                  format: password
+                new_password:
+                  type: string
+                  format: password
+                  description: At least 8 characters
+      responses:
+        "204":
+          description: Done, no content
+        "401":
+          description: Not signed in, or wrong sign-in details
+        "403":
+          description: Not allowed
+        "422":
+          description: A field is missing or invalid
+      security:
+        - session: []
+      summary: Change my password
+      tags:
+        - Auth
   /leave-types:
     get:
       operationId: list

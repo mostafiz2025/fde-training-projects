@@ -30,6 +30,8 @@ export const FIELDS = {
   comment: { type: 'string' },
   email: { type: 'string' },
   password: { type: 'string', format: 'password' },
+  current_password: { type: 'string', format: 'password' },
+  new_password: { type: 'string', format: 'password', description: 'At least 8 characters' },
 };
 
 interface Endpoint {

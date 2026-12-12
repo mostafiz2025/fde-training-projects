@@ -36,6 +36,13 @@ export class AuthController {
     return { id, name, email, role };
   }
 
+  @Post('password')
+  @HttpCode(204)
+  @Describe({ summary: 'Change my password', success: 204, errors: [401, 403, 422], body: ['current_password', 'new_password'] })
+  async changePassword(@CurrentUser() user: SessionUser, @Body() body: unknown): Promise<void> {
+    await this.auth.changePassword(user.id, body);
+  }
+
   private cookie(): CookieOptions {
     return { httpOnly: true, sameSite: 'strict', path: '/', secure: this.config.webOrigin.startsWith('https:') };
   }

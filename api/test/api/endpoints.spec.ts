@@ -30,6 +30,12 @@ describe('endpoints', () => {
     await agent.post('/auth/logout').expect(204);
   });
 
+  it('QA-70 POST /auth/password good and bad input', async () => {
+    const same = { current_password: PASSWORD, new_password: `x-${PASSWORD}` };
+    await world.as.outsider.post('/auth/password').send(same).expect(204);
+    await world.as.outsider.post('/auth/password').send({}).expect(422);
+  });
+
   it('QA-54 GET /auth/me good and bad input', async () => {
     await world.as.hr.get('/auth/me').expect(200);
     await world.anonymous().get('/auth/me').set('Cookie', 'session=not-a-token').expect(401);
