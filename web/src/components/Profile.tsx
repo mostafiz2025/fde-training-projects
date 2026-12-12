@@ -3,18 +3,17 @@
 import Link from 'next/link';
 import { showDate } from '@/lib/format';
 import { useLoad } from '@/lib/use-load';
-import type { Profile as Details, Role } from '@/lib/types';
-import { BalanceList } from './BalanceList';
+import { ROLE_NAME } from '@/lib/types';
+import type { Profile as Details } from '@/lib/types';
+import { MyBalances } from './MyBalances';
 import { PhoneForm } from './PhoneForm';
 import { PhotoForm } from './PhotoForm';
 import { RequestCounts } from './RequestCounts';
 
-const ROLE: Record<Role, string> = { EMPLOYEE: 'Employee', LINE_MANAGER: 'Line manager', HR_OFFICER: 'HR officer' };
-
 function rows(user: Details): [string, string][] {
   return [
     ['Email', user.email],
-    ['Role', ROLE[user.role]],
+    ['Role', ROLE_NAME[user.role]],
     ['Department', user.department ?? 'Not set'],
     ['Joining date', user.joining_date ? showDate(user.joining_date) : 'Not set'],
     ['Line manager', user.manager ?? 'None'],
@@ -43,8 +42,7 @@ export function Profile() {
             </dl>
           </div>
           <PhoneForm saved={user.phone ?? ''} />
-          <h2>My leave balance</h2>
-          <BalanceList scope="mine" />
+          <MyBalances />
           <h2>My requests</h2>
           <RequestCounts />
           <Link className="button" href="/settings">

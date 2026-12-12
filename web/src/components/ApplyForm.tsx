@@ -84,12 +84,14 @@ export function ApplyForm({ types, onSent }: { types: LeaveType[]; onSent: () =>
           ))}
         </select>
       </Field>
-      <Field label="Start date" id="start_date" error={message('start_date')}>
-        <input type="date" {...bind('start_date')} />
-      </Field>
-      <Field label="End date" id="end_date" error={message('end_date')}>
-        <input type="date" {...bind('end_date')} />
-      </Field>
+      <div className="pair">
+        <Field label="Start date" id="start_date" error={message('start_date')}>
+          <input type="date" {...bind('start_date')} />
+        </Field>
+        <Field label="End date" id="end_date" error={message('end_date')}>
+          <input type="date" {...bind('end_date')} />
+        </Field>
+      </div>
       {!error?.field('end_date') && <PreviewLine preview={preview} />}
       <Field label="Reason" id="reason" error={message('reason')}>
         <textarea rows={3} {...bind('reason')} />

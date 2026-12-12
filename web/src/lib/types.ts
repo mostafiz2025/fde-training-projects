@@ -18,9 +18,17 @@ export interface Profile {
   has_photo: boolean;
 }
 
+export const ROLE_NAME: Record<Role, string> = {
+  EMPLOYEE: 'Employee',
+  LINE_MANAGER: 'Line manager',
+  HR_OFFICER: 'HR officer',
+};
+
 export interface LeaveType {
   id: string;
   name: string;
+  /** Only in the list of leave types. */
+  yearly_allowance?: number;
 }
 
 export interface LeaveRequest {

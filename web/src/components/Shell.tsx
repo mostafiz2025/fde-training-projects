@@ -6,18 +6,20 @@ import type { ReactNode } from 'react';
 import { useEffect } from 'react';
 import { api } from '@/lib/api';
 import { useLoad } from '@/lib/use-load';
+import { ROLE_NAME } from '@/lib/types';
 import type { LeaveRequest, Page, Role, User } from '@/lib/types';
+import { Icon, IconName } from './Icon';
 
-const PAGES: { href: string; label: string; roles?: Role[] }[] = [
-  { href: '/', label: 'My balances' },
-  { href: '/apply', label: 'Apply for leave' },
-  { href: '/requests', label: 'My requests' },
-  { href: '/decide', label: 'Requests to decide', roles: ['LINE_MANAGER', 'HR_OFFICER'] },
-  { href: '/team', label: 'Team records', roles: ['LINE_MANAGER'] },
-  { href: '/all', label: 'All records', roles: ['HR_OFFICER'] },
-  { href: '/notifications', label: 'Notifications' },
-  { href: '/profile', label: 'Profile' },
-  { href: '/settings', label: 'Settings' },
+const PAGES: { href: string; label: string; icon: IconName; roles?: Role[] }[] = [
+  { href: '/', label: 'My balances', icon: 'balance' },
+  { href: '/apply', label: 'Apply for leave', icon: 'apply' },
+  { href: '/requests', label: 'My requests', icon: 'requests' },
+  { href: '/decide', label: 'Requests to decide', icon: 'decide', roles: ['LINE_MANAGER', 'HR_OFFICER'] },
+  { href: '/team', label: 'Team records', icon: 'records', roles: ['LINE_MANAGER'] },
+  { href: '/all', label: 'All records', icon: 'records', roles: ['HR_OFFICER'] },
+  { href: '/notifications', label: 'Notifications', icon: 'bell' },
+  { href: '/profile', label: 'Profile', icon: 'person' },
+  { href: '/settings', label: 'Settings', icon: 'settings' },
 ];
 
 const allowed = (role: Role, roles?: Role[]) => !roles || roles.includes(role);
@@ -58,17 +60,24 @@ function SignedIn({ children, path }: { children: ReactNode; path: string }) {
       <header>
         <div className="topbar">
           <p className="brand">Acme Textiles leave</p>
-          <p className="who">
-            {user.name}
+          <div className="who">
+            <span className="initial" aria-hidden="true">
+              {[...user.name][0]}
+            </span>
+            <p>
+              <span>{user.name}</span>
+              <small>{ROLE_NAME[user.role]}</small>
+            </p>
             <button type="button" className="secondary" onClick={signOut}>
               Sign out
             </button>
-          </p>
+          </div>
         </div>
         <nav aria-label="Main">
           {PAGES.filter((item) => allowed(user.role, item.roles)).map((item) => (
             <Link key={item.href} href={item.href} aria-current={item.href === path ? 'page' : undefined}>
-              {item.label}
+              <Icon name={item.icon} />
+              <span>{item.label}</span>
               {item.href === '/notifications' && user.role !== 'EMPLOYEE' && <WaitingCount />}
             </Link>
           ))}

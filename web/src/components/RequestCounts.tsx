@@ -15,12 +15,10 @@ function Count({ status, label }: { status: string; label: string }) {
 
 export function RequestCounts() {
   return (
-    <div className="card">
-      <dl className="balances">
-        <Count status="PENDING" label="Pending" />
-        <Count status="APPROVED" label="Approved" />
-        <Count status="REJECTED" label="Rejected" />
-      </dl>
-    </div>
+    <dl className="balances">
+      <Count status="PENDING" label="Pending" />
+      <Count status="APPROVED" label="Approved" />
+      <Count status="REJECTED" label="Rejected" />
+    </dl>
   );
 }

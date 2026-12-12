@@ -1192,3 +1192,14 @@ Phone number, chhobi, department, joining date dewa jabe na. Egulo database e ne
 **Context**: Scope and database change approved by the user. Local commits only, no push.
 
 ---
+
+## Visual design refinement
+**Timestamp**: 2026-12-12T20:17:44.830Z
+**User Input**:
+```
+r aktu preium design kore daw ,,simple lagse
+```
+**AI Response**: Restyled the web application: one self-hosted font for Bangla and English (Hind Siliguri, OFL), menu icons, a colour for each leave type, balances drawn against the yearly allowance, the latest three requests on My balances and the balances beside the apply form. No API, database or business rule changed.
+**Context**: Local commit only, no push.
+
+---

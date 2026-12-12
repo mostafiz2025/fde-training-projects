@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { showDate, showTime } from '@/lib/format';
 import { useLoad } from '@/lib/use-load';
 import type { LeaveRequest, Page, User } from '@/lib/types';
+import { StatusTag } from './StatusTag';
 
 function Waiting() {
   const { data } = useLoad<Page<LeaveRequest>>('/leave-requests?scope=to-decide&status=PENDING&page_size=1');
@@ -32,9 +33,7 @@ function Decisions() {
       {decided.map((request) => (
         <li className="card" key={request.id}>
           <p>
-            <span className={`status status-${request.status.toLowerCase()}`}>
-              {request.status === 'APPROVED' ? 'Approved' : 'Rejected'}
-            </span>{' '}
+            <StatusTag status={request.status} />{' '}
             Your {request.leave_type.name} leave, {showDate(request.start_date)} to {showDate(request.end_date)}.
           </p>
           <p>

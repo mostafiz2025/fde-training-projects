@@ -5,6 +5,8 @@ import { api, ApiError, toApiError } from '@/lib/api';
 import { days, showDate, showTime } from '@/lib/format';
 import type { LeaveRequest } from '@/lib/types';
 import { Field } from './Field';
+import { Icon } from './Icon';
+import { StatusTag } from './StatusTag';
 
 interface Props {
   request: LeaveRequest;
@@ -12,8 +14,6 @@ interface Props {
   readOnly?: boolean;
   onChanged: () => void;
 }
-
-const STATUS_LABEL = { PENDING: 'Pending', APPROVED: 'Approved', REJECTED: 'Rejected', CANCELLED: 'Cancelled' };
 
 export function RequestCard({ request, showName, readOnly = false, onChanged }: Props) {
   const [comment, setComment] = useState('');
@@ -36,17 +36,20 @@ export function RequestCard({ request, showName, readOnly = false, onChanged }: 
 
   return (
     <li className="card">
-      <h2>
-        {showName && <span>{request.requester.name}: </span>}
-        {request.leave_type.name}, {showDate(request.start_date)} to {showDate(request.end_date)}
-      </h2>
-      <p>
-        <span className={`status status-${request.status.toLowerCase()}`}>{STATUS_LABEL[request.status]}</span>{' '}
-        {days(request.working_days)}. Sent {showTime(request.created_at)}.
+      <div className="card-head">
+        <h2>
+          {showName && <span>{request.requester.name}: </span>}
+          {request.leave_type.name}, {days(request.working_days)}
+        </h2>
+        <StatusTag status={request.status} />
+      </div>
+      <p className="dates">
+        <Icon name="calendar" /> {showDate(request.start_date)} to {showDate(request.end_date)}
       </p>
       <p>Reason: {request.reason}</p>
+      <p className="meta">Sent {showTime(request.created_at)}</p>
       {decision && (
-        <p>
+        <p className="decision">
           {decision.decided_by} on {showTime(decision.decided_at)}: {decision.comment}
         </p>
       )}
@@ -59,7 +62,7 @@ export function RequestCard({ request, showName, readOnly = false, onChanged }: 
             <button type="button" disabled={busy} onClick={() => act('approve')}>
               Approve
             </button>
-            <button type="button" className="secondary" disabled={busy} onClick={() => act('reject')}>
+            <button type="button" className="secondary danger" disabled={busy} onClick={() => act('reject')}>
               Reject
             </button>
           </div>
@@ -72,7 +75,7 @@ export function RequestCard({ request, showName, readOnly = false, onChanged }: 
       )}
       {request.can_download_letter && (
         <a className="button" href={`/api/leave-requests/${id}/letter`} download="leave-letter.pdf">
-          Download letter
+          <Icon name="download" /> Download letter
         </a>
       )}
       {error && !error.field('comment') && (
