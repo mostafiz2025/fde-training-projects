@@ -4,6 +4,8 @@ BMAD agent: Product Manager
 
 Status: Approved
 
+Change 1 (12 December 2026, approved by the learner): profile, notifications and changing the password were added.
+
 Basis: `requirements.md` and `srs.md`, both approved, and the approved story generation plan. P IDs refer to `personas.md` and E IDs to `epics.md`. Acceptance criteria AC-01 to AC-42 keep their SRS IDs and wording; each appears in exactly one story. Criteria beginning AC-F are taken from the PRD feature named in their ID.
 
 ## 1. Story summary
@@ -25,6 +27,9 @@ Basis: `requirements.md` and `srs.md`, both approved, and the approved story gen
 | US-13 | View everyone's records | E-06 | P-3 | FR-13 | AC-35 |
 | US-14 | Page through and filter long lists | E-06 | P-1, P-2, P-3 | FR-14 | AC-F04-01, AC-F04-02, AC-36 |
 | US-15 | Search records by name | E-06 | P-2, P-3 | FR-18 | AC-F07-01, AC-37, AC-38 |
+| US-16 | See my profile | E-07 | P-1, P-2, P-3 | FR-19 | AC-43 |
+| US-17 | Change my password | E-07 | P-1, P-2, P-3 | FR-21 | AC-44, AC-45 |
+| US-18 | See my notifications | E-07 | P-1, P-2, P-3 | FR-20 | AC-46, AC-47 |
 
 ## 2. E-01 Sign-in and access
 
@@ -219,6 +224,40 @@ Personas: P-2, P-3. Requirements: FR-18.
 | AC-37 | FR-18 | An employee with a Bangla name | A user who may see them searches that name | Their records are found |
 | AC-38 | FR-18 | A line manager | They search for a person outside their team | No records are returned |
 
+## E-07 Account and notifications
+
+### US-16: See my profile
+
+As a user, I want to see my name, email and role, so that I know which account I am using.
+
+Personas: P-1, P-2, P-3. Requirements: FR-19.
+
+| AC | Requirement | Given | When | Then |
+|---|---|---|---|---|
+| AC-43 | FR-19 | A signed-in user | They open their profile | Their name, email and role are shown |
+
+### US-17: Change my password
+
+As a user, I want to change my password, so that only I know it.
+
+Personas: P-1, P-2, P-3. Requirements: FR-21.
+
+| AC | Requirement | Given | When | Then |
+|---|---|---|---|---|
+| AC-44 | FR-21 | A signed-in user | They change the password with the current one | Only the new password signs them in |
+| AC-45 | FR-21 | A signed-in user | The current password is wrong, or the new one breaks BR-13 | The answer is 422 naming the field, and the password is unchanged |
+
+### US-18: See my notifications
+
+As a user, I want to see decisions and waiting requests in one place, so that I do not miss them.
+
+Personas: P-1, P-2, P-3. Requirements: FR-20.
+
+| AC | Requirement | Given | When | Then |
+|---|---|---|---|---|
+| AC-46 | FR-20 | A decided request of the user | They open notifications | The decision, who made it and the comment are shown |
+| AC-47 | FR-20 | A pending request the user may decide | They open notifications | The number of waiting requests is shown |
+
 ## 8. Requirement traceability
 
 | Requirement | Stories |
@@ -241,6 +280,9 @@ Personas: P-2, P-3. Requirements: FR-18.
 | FR-16 | US-07 |
 | FR-17 | US-09 |
 | FR-18 | US-15 |
+| FR-19 | US-16 |
+| FR-20 | US-18 |
+| FR-21 | US-17 |
 
 ## 9. Incident coverage
 
@@ -264,3 +306,6 @@ Personas: P-2, P-3. Requirements: FR-18.
 | F-07 Team records | US-02, US-15 | AC-F07-01, AC-05, AC-37, AC-38 |
 | F-08 All records | US-13, US-15 | AC-35, AC-37 |
 | F-09 Approval letter | US-12 | AC-32 to AC-34, AC-42 |
+| F-10 Profile | US-16 | AC-43 |
+| F-11 Notifications | US-18 | AC-46, AC-47 |
+| F-12 Change password | US-17 | AC-44, AC-45 |

@@ -70,7 +70,7 @@ Main flow: the browser talks only to the Next.js application, which forwards `/a
 
 | Component | Responsibility | Requirements |
 |---|---|---|
-| Web pages | Sign in, sign out, My balances, Apply, My requests, Requests to decide, Team records, All records; errors beside fields, empty states, phone and keyboard use | FR-03, FR-17, UX-01 to UX-04, NFR-02 |
+| Web pages | Sign in, sign out, My balances, Apply, My requests, Requests to decide, Team records, All records, Notifications, Profile, Settings; errors beside fields, empty states, phone and keyboard use | FR-03, FR-17, UX-01 to UX-04, FR-19 to FR-21, NFR-02 |
 | Auth | Sign in, sign out, current user, session cookie | FR-01 |
 | Access guard | Session, Origin and role checks | FR-15, NFR-07 |
 | Leave types | Lists Casual, Sick and Annual | FR-09 |

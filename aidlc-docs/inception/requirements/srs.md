@@ -4,6 +4,8 @@ BMAD agent: Analyst
 
 Status: Approved
 
+Change 1 (12 December 2026, approved by the learner): profile, notifications and changing the password were added.
+
 Basis: `requirements.md`, `brd.md` and `prd.md`, all approved. IDs beginning FR, UX, NFR and DR refer to `requirements.md`; BR and BO to `brd.md`; F and J to `prd.md`.
 
 ## 1. Purpose and scope
@@ -79,6 +81,7 @@ The HR officer is a member of the designated line manager's team.
 | BR-10 | Each request has the decision maker shown in section 4 | FR-10 |
 | BR-11 | A comment is required to approve or to reject | FR-10 |
 | BR-12 | Only an employee can cancel their own request, and only while it is pending | FR-11 |
+| BR-13 | A password is changed only with the current one; the new one has at least 8 characters, is at most 72 bytes and differs from it | FR-21 |
 
 Status changes allowed:
 
@@ -106,6 +109,9 @@ No other status change is possible.
 | FR-12 | Download letter | Approved request | Fill the template with the employee name, leave type, start date, end date, number of working days and approval date; produce no letter containing an unfilled placeholder | PDF file |
 | FR-13, FR-17 | List requests | Scope, status, name search, sort, page | Return only records the user may see; for a decision maker, pending ones first | One page of requests |
 | FR-13, FR-18 | List balances | Name search, sort, page | Return only the balances the user may see | One page of balances |
+| FR-19 | Show profile | None | Return the signed-in user | Name, email and role |
+| FR-20 | Show notifications | None | Read the user's own decided requests and, for a decision maker, the number of pending ones | Notifications |
+| FR-21 | Change password | Current and new password | Apply BR-13, then store the new hash | Done, or the field that is wrong |
 
 ## 7. API behaviour
 
@@ -116,6 +122,7 @@ All endpoints except sign-in need a signed-in user. Requests and responses are J
 | POST /auth/login | Sign in | Anyone | 200 | 401, 422 |
 | POST /auth/logout | Sign out | Signed in | 204 | 401 |
 | GET /auth/me | Current user and role | Signed in | 200 | 401 |
+| POST /auth/password | Change the own password | Signed in | 204 | 401, 403, 422 |
 | GET /leave-types | Leave types | Signed in | 200 | 401 |
 | GET /balances | Balances the user may see; paged, sorted, searched by name | Signed in | 200 | 401, 422 |
 | POST /leave-requests/preview | Working days and balance left | Signed in | 200 | 401, 422 |
@@ -143,6 +150,8 @@ Every check runs on the server. The web form shows the same message beside the f
 | start_date | No date shared with a pending or approved request | 409 | You already have a request on these dates. |
 | reason | Required; not blank | 422 | Enter a reason. |
 | comment | Required to approve or reject; not blank | 422 | Enter a comment. |
+| current_password | Required; the user's present password | 422 | Enter your current password. / The current password is wrong. |
+| new_password | Required; 8 characters or more, 72 bytes or less, different from the current one | 422 | Enter a new password. / Use at least 8 characters. / Use a shorter password. / Choose a password different from the current one. |
 
 No approved rule refuses a range that has no working days; it counts as 0 days.
 
@@ -270,6 +279,11 @@ Migrations create the schema. Invented seed data includes all three roles, the d
 | AC-40 | FR-05 | A pending request whose start date has passed, without enough balance | The decision maker approves it | The answer is 409, and the request and balance are unchanged |
 | AC-41 | FR-10 | A pending request whose start date has passed | The decision maker rejects it with a comment | It is rejected and the balance is unchanged |
 | AC-42 | FR-12 | An approved request | The requester downloads the letter | It shows the employee name, leave type, start date, end date, number of working days and approval date |
+| AC-43 | FR-19 | A signed-in user | They open their profile | Their name, email and role are shown |
+| AC-44 | FR-21 | A signed-in user | They change the password with the current one | Only the new password signs them in |
+| AC-45 | FR-21 | A signed-in user | The current password is wrong, or the new one breaks BR-13 | The answer is 422 naming the field, and the password is unchanged |
+| AC-46 | FR-20 | A decided request of the user | They open notifications | The decision, who made it and the comment are shown |
+| AC-47 | FR-20 | A pending request the user may decide | They open notifications | The number of waiting requests is shown |
 
 ## 16. Traceability of the incidents
 

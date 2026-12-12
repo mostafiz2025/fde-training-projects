@@ -58,6 +58,8 @@ Open <http://localhost:3000> and sign in with one of the seeded accounts and you
 
 The API is described in `docs/api/openapi.yaml` and listens on <http://localhost:3001>. It uses a session cookie, and every request other than GET needs an `Origin` header equal to `WEB_ORIGIN`.
 
+Every signed-in person also has Notifications, Profile and Settings (change the password) in the side menu.
+
 ## Test
 
 Run every test with one command. It needs only Docker and no `.env` file; temporary passwords are made for each run.
@@ -83,5 +85,7 @@ The linters check for warnings, complexity above 15 and duplication above 5%. Pa
 
 ## Known limitations
 
+- Changing the password does not end sessions already open elsewhere; they end when they expire.
+- Notifications are read from the requests themselves: there is no unread mark and no email.
 - Signing out deletes the cookie but does not revoke a token that was already copied; it expires within 8 hours.
 - The browser tests expect a freshly seeded database, which `scripts/test.sh` creates.

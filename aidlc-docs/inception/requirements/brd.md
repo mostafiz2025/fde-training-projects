@@ -4,6 +4,8 @@ BMAD agent: Analyst
 
 Status: Approved
 
+Change 1 (12 December 2026, approved by the learner): profile, notifications and changing the password were added.
+
 Basis: `requirements.md`, approved. IDs beginning FR, UX and NFR refer to that document.
 
 ## 1. Background
@@ -64,6 +66,7 @@ The HR officer's own request is decided by the designated line manager. Full per
 | BN-06 | An approved request becomes a letter made from a template, ready to download | FR-12 |
 | BN-07 | Each person signs in and sees only what their role allows | FR-01, FR-13, FR-15 |
 | BN-08 | People can find records in long lists, with names in Bangla or English | FR-14, FR-18 |
+| BN-09 | Each person can see their account, be told of decisions and waiting requests, and change their own password | FR-19, FR-20, FR-21 |
 
 ## 7. Business rules
 
@@ -81,6 +84,7 @@ The HR officer's own request is decided by the designated line manager. Full per
 | BR-10 | An employee's request is decided by their line manager, a line manager's by the HR officer, and the HR officer's by the designated line manager | FR-10 |
 | BR-11 | A comment is required to approve or to reject | FR-10 |
 | BR-12 | Only an employee can cancel their own request, and only while it is pending | FR-11 |
+| BR-13 | A password is changed only with the current one; the new one has at least 8 characters, is at most 72 bytes and differs from it | FR-21 |
 
 ## 8. Scope
 
@@ -93,6 +97,7 @@ The HR officer's own request is decided by the designated line manager. Full per
 - PDF approval letter that supports Bangla
 - HR view of every balance and request
 - A REST API with a database, and a web application that works on a phone and by keyboard
+- Own profile, notifications inside the application and changing the own password
 
 ### Out of scope
 

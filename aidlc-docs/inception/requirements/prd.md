@@ -4,6 +4,8 @@ BMAD agent: Product Manager
 
 Status: Approved
 
+Change 1 (12 December 2026, approved by the learner): profile, notifications and changing the password were added.
+
 Basis: `requirements.md` and `brd.md`, both approved. IDs beginning FR, UX and NFR refer to `requirements.md`; IDs beginning BO and BR refer to `brd.md`.
 
 ## 1. Product overview
@@ -49,6 +51,9 @@ Every feature below is needed for the first release.
 | F-07 | Team records | A manager sees their team's requests and balances, with search by name | Line manager | FR-14, FR-15, FR-18 |
 | F-08 | All records | The HR officer views every employee's balances and requests, with search by name | HR officer | FR-13, FR-14, FR-18 |
 | F-09 | Approval letter | Download a PDF letter for an own approved request | All | FR-12 |
+| F-10 | Profile | Own name, email and role | All | FR-19 |
+| F-11 | Notifications | Decisions on own requests; how many requests wait for a decision maker | All | FR-20 |
+| F-12 | Change password | Change the own password with the current one | All | FR-21 |
 
 ## 6. Key user journeys
 

@@ -4,6 +4,8 @@ BMAD agent: Analyst
 
 Status: Approved
 
+Change 1 (12 December 2026, approved by the learner): profile, notifications and changing the password were added.
+
 Basis: `stories.md` and `srs.md`, both approved. Every acceptance criterion has a checkpoint. Together the checkpoints form the regression suite, run by one command before each push.
 
 ## 1. How to read this
@@ -129,3 +131,14 @@ Basis: `stories.md` and `srs.md`, both approved. Every acceptance criterion has 
 | I-2 Overlapping approvals | AC-12, AC-13 | QA-14, QA-15 |
 | I-3 More days approved than left | AC-08, AC-11 | QA-11, QA-32 |
 | I-4 Letter showing a placeholder | AC-32, AC-33 | QA-36, QA-37 |
+
+## 11. E-07 Account and notifications
+
+| QA | Criterion | Story | Level | Test name | Given and when | Expected result | Test data |
+|---|---|---|---|---|---|---|---|
+| QA-65 | AC-43 | US-16 | UI | shows my profile | Given: A signed-in user. When: They open their profile | Their name, email and role are shown | Seeded employee: own email and Employee |
+| QA-66 | AC-44 | US-17 | API, UI | changes my password only with the current one | Given: A signed-in user. When: They change the password with the current one | Only the new password signs them in | Change, sign in with both, then change back |
+| QA-67 | AC-45 | US-17 | API | refuses a wrong or weak password change | Given: A signed-in user. When: The current password is wrong, or the new one breaks BR-13 | The answer is 422 naming the field, and the password is unchanged | Nothing, wrong, short, over 72 bytes, same as before |
+| QA-68 | AC-46 | US-18 | UI | shows the decisions on my requests as notifications | Given: A decided request of the user. When: They open notifications | The decision, who made it and the comment are shown | Seeded approved request with a Bangla comment |
+| QA-69 | AC-47 | US-18 | UI | shows what waits for me as notifications | Given: A pending request the user may decide. When: They open notifications | The number of waiting requests is shown | Line manager with a pending team request |
+| QA-70 | POST /auth/password | US-17 | API | POST /auth/password good and bad input | Right current password, then nothing | 204, then 422 | A seeded account |

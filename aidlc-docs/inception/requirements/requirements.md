@@ -4,6 +4,8 @@ BMAD agent: Analyst
 
 Status: Approved
 
+Change 1 (12 December 2026, approved by the learner): profile, notifications and changing the password were added.
+
 ## 1. Intent analysis
 
 | Item | Finding |
@@ -107,6 +109,14 @@ The HR officer's view of every record is the one exception to the common rule th
 | FR-13 | The HR officer can see every employee's balances and requests. Allowances and balances cannot be edited in the application. | Brief, Q7, C1 |
 | FR-14 | Lists that can grow are paged and can be sorted and filtered, for example by status. | Common |
 | FR-18 | Lists that show other people's requests or balances can be searched by employee name, in Bangla or English. | Common |
+
+### Account and notifications
+
+| ID | Requirement | Source |
+|---|---|---|
+| FR-19 | A signed-in user can see their own name, email and role on a profile page. | Change 1 |
+| FR-20 | A notifications page shows the decisions on the user's own requests, and tells a decision maker how many requests wait. It is read from the requests; nothing extra is stored, and no email is sent. | Change 1 |
+| FR-21 | A signed-in user can change their own password by giving the current one. The new password has at least 8 characters, is at most 72 bytes and differs from the current one. | Change 1 |
 
 ## 5. User experience requirements
 

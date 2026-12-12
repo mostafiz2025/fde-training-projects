@@ -1127,3 +1127,54 @@ Create one or more appropriately prefixed local commits after successful verific
 **Build and test instructions**: README.md, section Test (make install, make test, make lint).
 
 ---
+
+## Change 1 - Design review, side menu, profile, notifications and password change
+**Timestamp**: 2026-12-12T17:08:50.106Z
+**User Input** (in order):
+```
+Before pushing to GitHub, I want to review the frontend design visually.
+
+Please start the application locally and open the frontend in a browser. Do not change any code yet.
+
+Show me screenshots of all important screens:
+1. Sign-in page
+2. Employee dashboard and leave balance
+3. Apply Leave form
+4. My Leave Requests page
+5. Line Manager's Requests to Decide page
+6. Request details with Approve/Reject actions
+7. HR Officer's all-records view
+8. Approval letter/PDF preview
+
+For each screen, check:
+- Professional and clean visual design
+- Consistent spacing, alignment, typography and colors
+- Clear labels, buttons and navigation
+- No clipping, overflow, broken layout or unnecessary blank space
+- Mobile responsiveness
+- Keyboard accessibility and visible focus states
+- Bangla and English text rendering correctly
+
+Use seeded demo accounts to inspect each role's actual view.
+
+Do not modify files, create commits, or push anything during this review. First show me the screenshots and list any visual issues you find. Wait for my approval before making changes.
+```
+```
+but desgin toh akdom normal hoise ,,kono kichu nai
+```
+```
+side menu thkbe,,r notification,,setting profile e sob nai kno
+```
+```
+ami bollam ki sidebar nai kno?
+```
+```
+profile ,setting notification nai
+```
+```
+but ahula toh lagbe tai na,,karon amr password cchange korte parbo
+```
+**AI Response**: Reviewed the screens with screenshots, previewed a new design in a copy outside the repository, then added the side menu and design, Profile, Notifications and Settings (change password), removed decision controls from the records pages (AC-35) and showed one error instead of two on the apply form. Requirements, BRD, PRD, SRS, epics, stories, QA checkpoints, design and API file were updated; the database model did not change.
+**Context**: Scope change approved by the user. Local commits only, no push.
+
+---
