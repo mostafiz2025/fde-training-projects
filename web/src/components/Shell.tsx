@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';
 import { useEffect } from 'react';
 import { api } from '@/lib/api';
 import { useLoad } from '@/lib/use-load';
-import type { Role, User } from '@/lib/types';
+import type { LeaveRequest, Page, Role, User } from '@/lib/types';
 
 const PAGES: { href: string; label: string; roles?: Role[] }[] = [
   { href: '/', label: 'My balances' },
@@ -15,9 +15,23 @@ const PAGES: { href: string; label: string; roles?: Role[] }[] = [
   { href: '/decide', label: 'Requests to decide', roles: ['LINE_MANAGER', 'HR_OFFICER'] },
   { href: '/team', label: 'Team records', roles: ['LINE_MANAGER'] },
   { href: '/all', label: 'All records', roles: ['HR_OFFICER'] },
+  { href: '/notifications', label: 'Notifications' },
+  { href: '/profile', label: 'Profile' },
+  { href: '/settings', label: 'Settings' },
 ];
 
 const allowed = (role: Role, roles?: Role[]) => !roles || roles.includes(role);
+
+/** How many requests wait for this person, shown beside Notifications. */
+function WaitingCount() {
+  const { data } = useLoad<Page<LeaveRequest>>('/leave-requests?scope=to-decide&status=PENDING&page_size=1');
+  if (!data?.total) return null;
+  return (
+    <span className="badge" aria-label={`${data.total} waiting`}>
+      {data.total}
+    </span>
+  );
+}
 
 /** The header and navigation of a signed-in page. The server still checks every call. */
 function SignedIn({ children, path }: { children: ReactNode; path: string }) {
@@ -42,17 +56,20 @@ function SignedIn({ children, path }: { children: ReactNode; path: string }) {
   return (
     <>
       <header>
-        <p className="brand">Acme Textiles leave</p>
-        <p>
-          {user.name}{' '}
-          <button type="button" className="secondary" onClick={signOut}>
-            Sign out
-          </button>
-        </p>
+        <div className="topbar">
+          <p className="brand">Acme Textiles leave</p>
+          <p className="who">
+            {user.name}
+            <button type="button" className="secondary" onClick={signOut}>
+              Sign out
+            </button>
+          </p>
+        </div>
         <nav aria-label="Main">
           {PAGES.filter((item) => allowed(user.role, item.roles)).map((item) => (
             <Link key={item.href} href={item.href} aria-current={item.href === path ? 'page' : undefined}>
               {item.label}
+              {item.href === '/notifications' && user.role !== 'EMPLOYEE' && <WaitingCount />}
             </Link>
           ))}
         </nav>
@@ -64,7 +81,7 @@ function SignedIn({ children, path }: { children: ReactNode; path: string }) {
 
 export function Shell({ children }: { children: ReactNode }) {
   const path = usePathname();
-  if (path === '/login') return <main>{children}</main>;
+  if (path === '/login') return <main className="auth">{children}</main>;
   return (
     <SignedIn key={path} path={path}>
       {children}

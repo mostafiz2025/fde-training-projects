@@ -3,6 +3,7 @@ export type Role = 'EMPLOYEE' | 'LINE_MANAGER' | 'HR_OFFICER';
 export interface User {
   id: string;
   name: string;
+  email: string;
   role: Role;
 }
 

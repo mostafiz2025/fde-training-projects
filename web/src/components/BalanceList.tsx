@@ -25,7 +25,7 @@ export function BalanceList({ scope }: { scope: 'mine' | 'team' | 'all' }) {
             {data.items.map((person) => (
               <li className="card" key={person.user.id}>
                 <h3>
-                  {others ? `${person.user.name}, ` : ''}days left in {person.year}
+                  {others ? `${person.user.name}, days` : 'Days'} left in {person.year}
                 </h3>
                 <dl className="balances">
                   {person.balances.map((balance) => (
