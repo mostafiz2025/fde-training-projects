@@ -44,7 +44,7 @@ Each step ends with its tests passing, lint clean and one commit of the shown ty
 - [x] Step 12: Web: shell, sign-in, balances
 - [x] Step 13: Web: apply and my requests
 - [x] Step 14: Web: decisions and records
-- [ ] Step 15: Browser and experience tests
+- [x] Step 15: Browser and experience tests
 - [ ] Step 16: Documentation and hand-in files
 
 | Step | Work | Depends on | Done when | Commit | Main paths |
