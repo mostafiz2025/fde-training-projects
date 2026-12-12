@@ -4,7 +4,7 @@
 - **Project**: Leave Management for Acme Textiles (project-1)
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-11T09:10:43Z
-- **Current Stage**: CONSTRUCTION - Code Generation Part 2 (Step 6 done)
+- **Current Stage**: CONSTRUCTION - Code Generation Part 2 (Step 7 done)
 - **AI-DLC Rules Version**: 1.0.1
 
 ## Workspace State
