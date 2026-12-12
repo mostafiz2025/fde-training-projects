@@ -1,9 +1,16 @@
+import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { Shell } from '@/components/Shell';
+import './globals.css';
+
+export const metadata: Metadata = { title: 'Acme Textiles leave', description: 'Apply for and decide leave' };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <Shell>{children}</Shell>
+      </body>
     </html>
   );
 }

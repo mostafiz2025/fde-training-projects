@@ -1,3 +1,10 @@
-export default function Home() {
-  return <h1>Acme Textiles leave</h1>;
+import { BalanceList } from '@/components/BalanceList';
+
+export default function MyBalances() {
+  return (
+    <>
+      <h1>My balances</h1>
+      <BalanceList scope="mine" />
+    </>
+  );
 }

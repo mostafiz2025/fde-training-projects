@@ -41,7 +41,7 @@ Each step ends with its tests passing, lint clean and one commit of the shown ty
 - [x] Step 9: Approval
 - [x] Step 10: Approval letter
 - [x] Step 11: OpenAPI and list completion
-- [ ] Step 12: Web: shell, sign-in, balances
+- [x] Step 12: Web: shell, sign-in, balances
 - [ ] Step 13: Web: apply and my requests
 - [ ] Step 14: Web: decisions and records
 - [ ] Step 15: Browser and experience tests
