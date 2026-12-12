@@ -4,7 +4,7 @@ const base = {
   moduleFileExtensions: ['ts', 'js', 'json'],
 };
 
-module.exports = {
+export default {
   projects: [
     { ...base, displayName: 'unit', testMatch: ['<rootDir>/test/unit/**/*.spec.ts'] },
     { ...base, displayName: 'api', testMatch: ['<rootDir>/test/api/**/*.spec.ts'] },

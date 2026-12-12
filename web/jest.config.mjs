@@ -1,6 +1,6 @@
-const nextJest = require('next/jest');
+import nextJest from 'next/jest.js';
 
-module.exports = nextJest({ dir: './' })({
+export default nextJest({ dir: './' })({
   testEnvironment: 'jsdom',
   setupFilesAfterEnv: ['<rootDir>/test/setup.ts'],
   moduleNameMapper: { '^@/(.*)$': '<rootDir>/src/$1' },
