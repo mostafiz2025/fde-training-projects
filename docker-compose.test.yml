@@ -1,0 +1,77 @@
+# Used only by scripts/test.sh, which generates every password for one run.
+x-db: &db
+  image: postgres:17-alpine
+  environment:
+    POSTGRES_USER: leave
+    POSTGRES_PASSWORD: ${TEST_DB_PASSWORD:-}
+    POSTGRES_DB: leave
+  tmpfs:
+    - /var/lib/postgresql/data
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U leave -d leave"]
+    interval: 2s
+    retries: 60
+
+x-api-env: &api-env
+  JWT_SECRET: ${TEST_JWT_SECRET:-}
+  SESSION_HOURS: "8"
+  WEB_ORIGIN: http://web:3000
+  SEED_PASSWORD: ${TEST_SEED_PASSWORD:-}
+
+services:
+  test-db: *db
+  e2e-db: *db
+
+  api-test:
+    build:
+      context: ./api
+      target: build
+    environment:
+      <<: *api-env
+      DATABASE_URL: postgresql://leave:${TEST_DB_PASSWORD:-}@test-db:5432/leave
+    command: sh -c "npx prisma migrate deploy && npm run test:cov"
+    volumes:
+      - ./api/coverage:/app/coverage
+    depends_on:
+      test-db:
+        condition: service_healthy
+
+  web-test:
+    build:
+      context: ./web
+      target: build
+    command: npm run test:cov
+    volumes:
+      - ./web/coverage:/app/coverage
+
+  api:
+    build: ./api
+    environment:
+      <<: *api-env
+      DATABASE_URL: postgresql://leave:${TEST_DB_PASSWORD:-}@e2e-db:5432/leave
+    depends_on:
+      e2e-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/auth/me').then(()=>process.exit(0),()=>process.exit(1))"]
+      interval: 2s
+      retries: 60
+
+  web:
+    build: ./web
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(()=>process.exit(0),()=>process.exit(1))"]
+      interval: 2s
+      retries: 60
+
+  e2e:
+    build: ./e2e
+    environment:
+      BASE_URL: http://web:3000
+      SEED_PASSWORD: ${TEST_SEED_PASSWORD:-}
+    depends_on:
+      web:
+        condition: service_healthy

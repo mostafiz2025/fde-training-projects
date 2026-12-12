@@ -3,9 +3,10 @@ all: install test
 install:
 	docker compose build
 
-lint:
-	npm --prefix api ci && npm --prefix api run lint
-	npm --prefix web ci && npm --prefix web run lint
-	npm --prefix e2e ci && npm --prefix e2e run lint
+test:
+	sh scripts/test.sh
 
-.PHONY: all install lint
+lint:
+	sh scripts/lint.sh
+
+.PHONY: all install test lint
