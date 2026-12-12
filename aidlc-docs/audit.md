@@ -1020,3 +1020,110 @@ Before the deadline:
 **Context**: Waiting for permission to push.
 
 ---
+
+## Build and Test - Strict compliance audit request
+**Timestamp**: 2026-12-12T16:06:05.774Z
+**User Input**:
+```
+Perform a strict final compliance audit against my official uploaded document: "HR Module – Instructions for every project".
+
+Do not rely on previous completion reports. Verify the actual project files, Git history, tests and submission files.
+
+Check these items:
+
+1. Verify all required BMAD documents, Excel files, BMAD agent names and absence of template placeholders.
+2. Verify Architecture Diagram and ERD are in the required application-design folder.
+3. Verify the OpenAPI file is within four folders of the repository root.
+4. Verify `.env.example` contains every required setting.
+5. Verify the original `.gitignore` requirements are preserved.
+6. Verify `.dockerignore` exists beside every Dockerfile.
+7. Resolve whether `.aidlc/` is an AI tool folder prohibited from Git commits under the assessment rules. Explain using the exact instruction and folder contents.
+8. Check whether the Build and Test result document is an extra document prohibited by the instructions.
+9. Verify README has at least 150 words and exact Setup, Usage/Run and Test commands.
+10. Verify SUBMISSION.md YAML: name, repo, correct project number, track, and all parts including API, web and E2E.
+11. Verify all 64 QA checkpoints and explain how QA-51 is handled.
+12. Run `make install` and `make test` from a fresh Linux clone. Confirm one test command runs the complete regression suite and produces coverage reports for every part.
+13. Verify all tests pass and lint has no errors.
+14. Verify Git history for secrets and prohibited files.
+15. Verify the final commit can be pushed before the deadline.
+
+Return a detailed PASS / FAIL / NOT VERIFIED compliance table. For every failure, show the exact file or command and proposed correction.
+
+Do not push anything, do not make unapproved changes, and do not create unnecessary documents. Wait for my approval after reporting the audit.
+```
+**AI Response**: Audited the repository and reported six corrections (F1-F6) and two cleanup items. No change was made before approval.
+**Context**: Audit of commit c95af60.
+
+---
+
+## Build and Test - Approval of corrections F1-F6
+**Timestamp**: 2026-12-12T16:06:05.775Z
+**User Input**:
+```
+I approve the proposed corrections F1–F6 and the two minor cleanup items, with the following conditions.
+
+### Approved corrections
+
+1. **F1 – `.env.example`:** Add all missing required environment variables, including `DATABASE_URL`, `CHROMIUM_PATH`, `API_URL`, and test `BASE_URL`. Include safe example values and comments. Never include real secrets.
+
+2. **F2 – Extra documents:** Remove these two files from the repository:
+   - `aidlc-docs/construction/build-and-test/build-and-test-summary.md`
+   - `aidlc-docs/construction/leave-management/code/code-summary.md`
+
+   Record the necessary workflow deviation in the existing `audit.md`. Preserve all approved assessment documents and design files.
+
+3. **F3 – QA tests:** Add the missing QA-37 API test and correct QA-28 and QA-36 test names to match their checkpoints. Verify QA traceability.
+
+4. **F4 – Playwright:** Configure `playwright.config.ts` so its configuration starts the application it tests using a reliable test environment. Do not hardcode real or reusable passwords. Verify the browser tests work from a fresh environment.
+
+5. **F5 – Input errors:** Fix both cases that currently return HTTP 500:
+   - Oversized request body (200 KB).
+   - Invalid Unicode containing a lone surrogate.
+
+   Return a clear, safe client error consistent with the approved API error contract. Add regression tests for both. Do not expose stack traces.
+
+6. **F6 – Unit tests:** Add isolated unit tests for:
+   - BR-02: initial leave allowances (10/14/15).
+   - BR-11: approval/rejection comments are mandatory.
+
+### Minor cleanup
+- Remove `api/assets/fonts/.gitkeep` only if it is genuinely unnecessary and the required font file remains committed.
+- Do not disable or weaken lint rules. Keep `jest.config.js` excluded only if there is a documented technical reason.
+
+### Final verification
+After corrections:
+
+1. Run `make install`.
+2. Run `make test`.
+3. Run `make lint`.
+4. Verify all QA checkpoints and regression tests.
+5. Verify API, web and Playwright tests.
+6. Verify coverage reports.
+7. Review `git diff` and the complete staged file list.
+8. Confirm no secrets, personal settings, unrelated files or prohibited documents are included.
+
+Create one or more appropriately prefixed local commits after successful verification. Report the commit hashes, exact changed-file lists and test results.
+
+**Do not push to GitHub. Do not change approved business requirements, SRS, architecture or ERD. Do not add extra documents. If any correction requires changing approved scope, stop and ask me first.**
+```
+**AI Response**: Applied F1-F6 and both cleanup items. Removed build-and-test-summary.md and code-summary.md, as the assignment allows no documents beyond those it lists.
+**Context**: Local commits only, no push.
+
+---
+
+## Workflow deviation - no summary documents
+**Timestamp**: 2026-12-12T16:06:05.775Z
+**Deviation**: AI-DLC asks for a code summary and a build and test summary. The assignment allows only the listed documents, so both files were removed (approved by the user) and their lasting content is kept here. Earlier entries that name code-summary.md refer to this record.
+**Differences from the code generation plan**:
+- The letter is printed by Chromium's own print-to-PDF instead of Puppeteer, which had high-severity advisories.
+- Step 5 was committed before step 4, because the seed uses the working-day rule.
+- Steps 2-9 and 12-14 were written together and committed step by step. Steps 2-9 were each built and tested on their own; 12-14 were not.
+**Choices made while building**:
+- A preview may show a negative balance left.
+- GET /balances returns one row per person and has no to-decide scope (422).
+- Fields are snake_case and leave_type carries the id.
+- page and page_size default to 1 and 20; page_size is at most 100.
+- npm overrides pin effect and deepmerge-ts to versions without known advisories.
+**Build and test instructions**: README.md, section Test (make install, make test, make lint).
+
+---
