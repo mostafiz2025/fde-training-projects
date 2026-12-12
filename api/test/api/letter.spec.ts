@@ -37,21 +37,47 @@ async function approvedRequest(who: Who, start: string, end: string): Promise<st
 }
 
 describe('approval letter', () => {
-  it('QA-36 prints a Bangla name, with the font inside the PDF, and QA-39 the six items', async () => {
+  let letter: { text: string; fonts: string };
+
+  beforeAll(async () => {
     const id = await approvedRequest('bangla', '2026-07-05', '2026-07-07');
     const response = await download('bangla', id).expect(200);
     expect(response.headers['content-type']).toContain('application/pdf');
 
     const file = save(response.body);
-    const fonts = execFileSync('pdffonts', [file], { encoding: 'utf8' });
-    expect(fonts).toContain('NotoSansBengali');
-    const text = execFileSync('pdftotext', ['-layout', file, '-'], { encoding: 'utf8' });
+    letter = {
+      fonts: execFileSync('pdffonts', [file], { encoding: 'utf8' }),
+      text: execFileSync('pdftotext', ['-layout', file, '-'], { encoding: 'utf8' }),
+    };
+  });
+
+  it('QA-36 prints a Bangla name correctly in the letter', () => {
+    expect(letter.fonts).toContain('NotoSansBengali');
+    expect(letter.text).toMatch(/[ঀ-৿]/);
+  });
+
+  it('QA-39 shows the six approved items in the letter', () => {
+    const { text } = letter;
+    expect(text).toMatch(/Employee name\s+\S/);
     const approvalDate = /Approval date: (\d{4}-\d{2}-\d{2})/.exec(text)?.[1];
     expect(approvalDate).toBeDefined();
     for (const value of ['Casual', '2026-07-05', '2026-07-07']) expect(text).toContain(value);
     expect(text).toMatch(/Working days\s+3/);
-    expect(text).toMatch(/[ঀ-৿]/);
-    expect(text).not.toContain('{{');
+  });
+
+  it('QA-37 never leaves a placeholder in the letter', async () => {
+    expect(letter.text).not.toContain('{{');
+    // A value that looks like a placeholder must stop the letter, not appear in it.
+    const id = await approvedRequest('bangla', '2026-07-19', '2026-07-19');
+    const where = { id: world.ids.bangla };
+    const { name } = await world.prisma.user.findUniqueOrThrow({ where });
+    await world.prisma.user.update({ where, data: { name: '{{name}}' } });
+    try {
+      const response = await world.as.bangla.get(`/leave-requests/${id}/letter`).expect(409);
+      expect(response.body.message).toBe('The letter cannot be produced.');
+    } finally {
+      await world.prisma.user.update({ where, data: { name } });
+    }
   });
 
   it('QA-38 refuses a letter for a request that is not approved', async () => {

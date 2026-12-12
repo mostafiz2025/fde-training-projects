@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { card, PEOPLE, signIn } from './helpers';
 
 // The text and fonts of the PDF are checked by the API tests.
-test('QA-36 downloads the letter of a person with a Bangla name', async ({ page }) => {
+test('QA-36 prints a Bangla name correctly in the letter', async ({ page }) => {
   await signIn(page, PEOPLE.saiful);
   await page.getByRole('link', { name: 'My requests' }).click();
   const download = page.waitForEvent('download');
