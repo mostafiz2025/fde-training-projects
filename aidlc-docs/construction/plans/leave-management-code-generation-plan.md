@@ -30,7 +30,7 @@ Basis: the approved `requirements.md`, `srs.md`, `stories.md`, `qa-checkpoints.m
 Each step ends with its tests passing, lint clean and one commit of the shown type. No commit names an AI tool as co-author. Committing and pushing need the learner's permission.
 
 - [x] Step 0: commit the approved planning and design documents (`docs: add requirements and design`), so the history shows the plan before the code
-- [ ] Step 1: Repository and tooling
+- [x] Step 1: Repository and tooling
 - [ ] Step 2: Docker and test environment
 - [ ] Step 3: Database schema and migrations
 - [ ] Step 4: Seed data
