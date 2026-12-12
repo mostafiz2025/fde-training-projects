@@ -1,0 +1,55 @@
+flowchart TB
+    User(["Browser<br/>employee, line manager, HR officer"])
+
+    subgraph Compose["Docker Compose"]
+        subgraph Web["web: Next.js"]
+            Pages["Pages and forms<br/>show data, keep typed input"]
+            Proxy["/api proxy<br/>same origin"]
+        end
+
+        subgraph Api["api: NestJS REST API"]
+            Security["Authentication and authorization<br/>session cookie, Origin check, role, record, action"]
+            Controllers["Controllers<br/>input validation, NFC names"]
+            subgraph Leave["Leave management services"]
+                Types["Leave types"]
+                Requests["Leave requests<br/>preview, send, list, read, cancel"]
+                Balances["Leave balances<br/>read, create yearly row"]
+                Approval["Approval<br/>approve, reject"]
+                Letters["Letters<br/>fill and check template"]
+            end
+            Rules["Business rules<br/>plain functions and Dhaka clock"]
+            Prisma["Prisma ORM"]
+            Cross["Error filter and safe logging"]
+            subgraph Pdf["Bangla PDF generation"]
+                Chromium["Headless Chromium"]
+                Font["Noto Sans Bengali<br/>local file, @font-face"]
+            end
+        end
+
+        DB[("PostgreSQL<br/>constraints and indexes")]
+    end
+
+    User -->|"HTTP"| Pages
+    Pages -->|"JSON"| Proxy
+    Proxy -->|"REST with cookie"| Security
+    Security -->|"allowed calls"| Controllers
+    Controllers --> Types
+    Controllers --> Requests
+    Controllers --> Balances
+    Controllers --> Approval
+    Controllers --> Letters
+    Requests --> Rules
+    Approval --> Rules
+    Approval --> Balances
+    Requests --> Balances
+    Types --> Prisma
+    Requests --> Prisma
+    Balances --> Prisma
+    Approval --> Prisma
+    Letters --> Prisma
+    Security --> Prisma
+    Prisma -->|"SQL, transactions"| DB
+    Letters -->|"escaped HTML"| Chromium
+    Font --> Chromium
+    Chromium -->|"PDF"| Letters
+    Controllers -.->|"failures"| Cross
