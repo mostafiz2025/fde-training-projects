@@ -37,7 +37,7 @@ Each step ends with its tests passing, lint clean and one commit of the shown ty
 - [x] Step 5: Business rules and clock
 - [x] Step 6: Sign-in, security and errors
 - [x] Step 7: Leave types and balances
-- [ ] Step 8: Leave requests
+- [x] Step 8: Leave requests
 - [ ] Step 9: Approval
 - [ ] Step 10: Approval letter
 - [ ] Step 11: OpenAPI and list completion

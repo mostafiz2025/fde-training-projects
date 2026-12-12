@@ -9,6 +9,10 @@ import { BalancesService } from './balances/balances.service';
 import { ErrorFilter } from './common/error.filter';
 import { CONFIG, loadConfig } from './config';
 import { Clock } from './domain/clock';
+import { LeaveRequestsController } from './leave-requests/leave-requests.controller';
+import { LeaveRequestsService } from './leave-requests/leave-requests.service';
+import { RequestAccessService } from './leave-requests/request-access.service';
+import { RequestListService } from './leave-requests/request-list.service';
 import { LeaveTypesController } from './leave-types/leave-types.controller';
 import { PrismaService } from './prisma.service';
 
@@ -21,7 +25,7 @@ import { PrismaService } from './prisma.service';
       },
     }),
   ],
-  controllers: [AuthController, LeaveTypesController, BalancesController],
+  controllers: [AuthController, LeaveTypesController, BalancesController, LeaveRequestsController],
   providers: [
     { provide: CONFIG, useFactory: () => loadConfig(process.env) },
     { provide: APP_GUARD, useClass: SessionGuard },
@@ -30,6 +34,9 @@ import { PrismaService } from './prisma.service';
     PrismaService,
     AuthService,
     BalancesService,
+    RequestAccessService,
+    LeaveRequestsService,
+    RequestListService,
   ],
 })
 export class AppModule {}
