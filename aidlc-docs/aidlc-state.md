@@ -4,7 +4,7 @@
 - **Project**: Leave Management for Acme Textiles (project-1)
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-11T09:10:43Z
-- **Current Stage**: CONSTRUCTION - Code Generation Part 2 (Step 16 done)
+- **Current Stage**: CONSTRUCTION - Build and Test done; push waiting for permission
 - **AI-DLC Rules Version**: 1.0.1
 
 ## Workspace State
@@ -46,10 +46,10 @@
 - [x] NFR Requirements - SKIP (approved)
 - [x] NFR Design - SKIP (approved)
 - [x] Infrastructure Design - SKIP (approved)
-- [ ] Code Generation - EXECUTE
+- [x] Code Generation - EXECUTE
   - [x] Part 1: code plan (approved)
-  - [ ] Part 2: generation
-- [ ] Build and Test - EXECUTE
+  - [x] Part 2: generation
+- [x] Build and Test - EXECUTE
 
 ## Extension Configuration
 | Extension | Enabled | Decided At |
