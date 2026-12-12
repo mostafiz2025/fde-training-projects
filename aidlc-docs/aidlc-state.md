@@ -62,3 +62,9 @@
 | Correction | Source | Status |
 |---|---|---|
 | Only an employee can cancel their own pending request; line managers and the HR officer cannot (requirements.md section 3 and FR-11) | Project 1 brief item 05, clarification C1, learner's instruction | Approved with requirements.md |
+
+## Scope Changes
+| Change | Requirements | Source | Status |
+|---|---|---|---|
+| Change 1: side menu, profile, notifications and changing the password | FR-19 to FR-21 | Learner's request (audit.md, Change 1) | Approved and built |
+| Change 2: work details, phone number, photo and leave summary on the profile | FR-22 and FR-23 | Learner's request (audit.md, Change 2) | Approved and built |
