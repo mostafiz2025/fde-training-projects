@@ -3,6 +3,7 @@
 ## Sources
 
 - Initial description: build the Acme Blooms Leads and Pipeline CRM. [desc]
+- `requirements.md` (FR1 to FR17 and NFR1 to NFR10), traced through the stories. [scope]
 - `components.md` and `decisions.md` (Domain Design); `stories.md`; `mockups.md`. [scope]
 - [Q1] feature grouping into five units; [Q3] one api image, one web image and a database, started together.
 
