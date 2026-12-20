@@ -13,7 +13,7 @@ rules:
     category: authorization
     applies_to: login
     trigger: login request
-    logic: "IF the email exists AND the password matches the stored hash THEN return the token and the user (id, name, email, role)"
+    logic: "IF the email (compared without regard to letter case and surrounding spaces) exists AND the password matches the stored hash THEN return the token and the user (id, name, email, role)"
     violation: not applicable
     source: FR1
   - id: BR1.2
@@ -37,7 +37,7 @@ rules:
     category: authorization
     applies_to: user list
     trigger: user list request
-    logic: "IF the role is SALESPERSON THEN answer 403; ELSE return id, name, email and role only"
+    logic: "IF the route is owner-only and the role is SALESPERSON THEN answer 403; ELSE return id, name, email and role only"
     violation: 403
     source: FR14
   - id: BR1.5
