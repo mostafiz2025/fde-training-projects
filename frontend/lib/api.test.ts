@@ -100,6 +100,54 @@ describe('request', () => {
     await expect(request('/leads', {}, fetcher)).rejects.toThrow(/Cannot reach the server/);
   });
 
+  it('expired_token_returns_to_login: a 401 with a token clears the session and opens login', async () => {
+    const assign = vi.fn();
+    const removeItem = vi.fn();
+    vi.stubGlobal('window', { location: { assign } });
+    vi.stubGlobal('localStorage', { removeItem });
+    try {
+      const fetcher = vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({ success: false, error: { statusCode: 401, message: 'Unauthorized' } }),
+          {
+            status: 401,
+          },
+        ),
+      ) as unknown as typeof fetch;
+      await expect(request('/leads', { token: 'old' }, fetcher)).rejects.toMatchObject({
+        statusCode: 401,
+      });
+      expect(assign).toHaveBeenCalledWith('/login');
+      expect(removeItem).toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('wrong_login_does_not_redirect: a 401 without a token only shows the message', async () => {
+    const assign = vi.fn();
+    vi.stubGlobal('window', { location: { assign } });
+    try {
+      const fetcher = vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            success: false,
+            error: { statusCode: 401, message: 'Invalid email or password' },
+          }),
+          {
+            status: 401,
+          },
+        ),
+      ) as unknown as typeof fetch;
+      await expect(request('/auth/login', { method: 'POST' }, fetcher)).rejects.toThrow(
+        'Invalid email or password',
+      );
+      expect(assign).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('copes with a body that is not JSON', async () => {
     const fetcher = vi.fn().mockResolvedValue({
       ok: false,

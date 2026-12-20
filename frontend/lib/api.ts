@@ -54,6 +54,13 @@ export function clearSession(storage: Storage = localStorage): void {
 
 type FetchLike = typeof fetch;
 
+/** An expired or rejected token: forget it and send the person to the login screen. */
+export function endExpiredSession(): void {
+  if (typeof window === 'undefined') return;
+  clearSession();
+  window.location.assign('/login');
+}
+
 /** Call the API and unwrap { success, data }. Throws ApiError with the API's message. */
 export async function request<T>(
   path: string,
@@ -84,6 +91,8 @@ export async function request<T>(
   } catch {
     // an empty or non-JSON body keeps the defaults
   }
+
+  if (response.status === 401 && options.token) endExpiredSession();
 
   if (!response.ok || payload.success === false) {
     const raw = payload.error?.message;
