@@ -13,7 +13,7 @@ A. Seven components: Auth (login, token, roles), Users (user list), Leads (creat
 B. Three components only: Api, Web, Database.
 X. Other (please specify)
 
-[Answer]: 
+[Answer]: A
 
 ## Question 2
 
@@ -23,7 +23,7 @@ A. Users owns User; Leads owns Lead; LeadHistory owns LeadHistory (status rows) 
 B. Leads owns every entity, including history rows.
 X. Other (please specify)
 
-[Answer]: 
+[Answer]: A
 
 ## Question 3
 
@@ -32,4 +32,4 @@ How do the components interact?
 A. Web calls Auth, Leads, Users and Dashboard over REST (sync). Leads calls LeadHistory in the same database transaction as every status change and edit. Dashboard reads Lead, LeadHistory and LeadChange. Auth is applied to every call by a global guard.
 X. Other (please specify)
 
-[Answer]: 
+[Answer]: A
