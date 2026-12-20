@@ -60,6 +60,11 @@
 
 
 
+
+
+
+- **Construction Verification Command**: make test
+
 ## Phase Progress
 <!-- Status values: Pending, Active, Verified, Skipped -->
 
@@ -120,7 +125,9 @@
 - **Current Stage**: functional-design
 - **Next Stage**: nfr-requirements
 - **Status**: Running
-- **Last Updated**: 2026-12-20T17:21:28Z
+- **Last Updated**: 2026-12-20T17:34:51Z
+
+- **Construction Autonomy Mode**: autonomous
 
 ## Session Resume Point
 - **Last Completed Stage**: delivery-planning
