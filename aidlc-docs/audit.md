@@ -1,0 +1,25 @@
+# Audit Log: Acme Blooms Leads and Pipeline CRM
+
+Every entry is a real step from the git history or a real command run. Times are 2026-12-20.
+
+| Step | What happened | Evidence |
+| --- | --- | --- |
+| 1 | Read the HR review checklist and the project brief; agreed rules: small typed commits, no co-author line, no course material in the repo | conversation |
+| 2 | Installed GNU Make, AI-DLC 2.12.0 and BMAD 7.2.1; `aidlc doctor` reported 0 problems | tool output |
+| 3 | AI-DLC workspace added, `.gitignore` set | commit `chore: add AI-DLC workspace and project gitignore` |
+| 4 | AI-DLC classic plan created (17 stages); practices discovery drafted, 6 questions written, then paused for time | `aidlc/spaces/default/intents/...` |
+| 5 | BRD by Mary, PRD and personas by John, SRS, architecture and ERD by Winston, epics and stories by Sofia | commits `docs: add business requirements document` to `docs: add user stories with Given/When/Then criteria` |
+| 6 | Backend: Prisma schema, migration, seed; login and roles; leads, pipeline rules, history, dashboard | commits `feat: add Prisma schema...`, `feat: add login...`, `feat: add leads...` |
+| 7 | Backend tests named after business rules: 108 tests, about 99% coverage | commit `test: add backend unit tests named after the business rules` |
+| 8 | Frontend: setup, API client, screens, 18 tests; lint clean; `next build` OK | frontend commits |
+| 9 | Docker Compose first run failed: stray Prisma banner text in `migration.sql`; removed it | commit `fix: remove stray Prisma banner text from the initial migration` |
+| 10 | Docker Compose second run: db, api and web healthy; login, create lead, duplicate phone 409, invalid step 400, dashboard totals checked | command output |
+| 11 | Fresh clone: `make install && make test && make lint` passed | command output |
+| 12 | OpenAPI file, README, SUBMISSION.md, QA checkpoints, execution plan, build-and-test summary, Excel copies of the business documents | later `docs:` commits |
+
+## Decisions
+
+- NestJS 11 and Prisma 6 were pinned because NestJS 12 is ESM-only and broke Jest.
+- Status change and history row are saved in one `prisma.$transaction`.
+- Waiting is computed when a lead is read, not stored.
+- Money is `Decimal(12,2)`, returned as a string.
