@@ -1,0 +1,80 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u1-foundation",
+  "upstream_ids": [
+    "NFR4.2",
+    "NFR4.3",
+    "NFR2.1",
+    "NFR1.3",
+    "NFR1.1",
+    "NFR1.2",
+    "NFR3.1",
+    "NFR5.1",
+    "NFR4.1",
+    "NFR7.2",
+    "NFR7.1",
+    "NFR7.3"
+  ],
+  "coverage": [
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "monitoring-design: p95 SLO"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "N/A",
+      "target": "no infrastructure needed; a hashing setting in the api"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "N/A",
+      "target": "code-level guard, no infrastructure"
+    },
+    {
+      "id": "NFR1.3",
+      "status": "OK",
+      "target": "infrastructure-specification: environment variable for the signing secret and token lifetime"
+    },
+    {
+      "id": "NFR1.1",
+      "status": "N/A",
+      "target": "code-level, no infrastructure"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "N/A",
+      "target": "code-level, no infrastructure"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "N/A",
+      "target": "code-level, no infrastructure"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "infrastructure-specification: environment variables, only .env.example committed"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "N/A",
+      "target": "code-level, no infrastructure"
+    },
+    {
+      "id": "NFR7.2",
+      "status": "OK",
+      "target": "infrastructure-specification: one api container and one database"
+    },
+    {
+      "id": "NFR7.1",
+      "status": "OK",
+      "target": "infrastructure-specification: database health check, api waits, migrates, seeds"
+    },
+    {
+      "id": "NFR7.3",
+      "status": "OK",
+      "target": "monitoring-design: logs from the container output"
+    }
+  ]
+}
