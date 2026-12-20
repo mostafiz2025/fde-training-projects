@@ -33,7 +33,7 @@ async function upsertLead(data: {
   return prisma.lead.upsert({
     where: { phone: fields.phone },
     update: {},
-    create: { ...fields, createdAt: when, updatedAt: when },
+    create: { ...fields, createdAt: when, updatedAt: when, statusChangedAt: when },
   });
 }
 
