@@ -1,0 +1,38 @@
+{
+  "stage": "functional-design",
+  "unit": "u1-foundation",
+  "upstream_ids": [
+    "AC1.1.1",
+    "AC1.1.2",
+    "AC1.2.1",
+    "AC1.2.2",
+    "AC7.5.1"
+  ],
+  "coverage": [
+    {
+      "id": "AC1.1.1",
+      "status": "OK",
+      "target": "BR1.1"
+    },
+    {
+      "id": "AC1.1.2",
+      "status": "OK",
+      "target": "BR1.2"
+    },
+    {
+      "id": "AC1.2.1",
+      "status": "OK",
+      "target": "BR1.4"
+    },
+    {
+      "id": "AC1.2.2",
+      "status": "OK",
+      "target": "BR1.4"
+    },
+    {
+      "id": "AC7.5.1",
+      "status": "OK",
+      "target": "BR1.5"
+    }
+  ]
+}
