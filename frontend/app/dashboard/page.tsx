@@ -1,71 +1,151 @@
 'use client';
 
+import { ArrowRight, CheckCircle2, CircleDot, Send, XCircle } from 'lucide-react';
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import Shell from '@/components/Shell';
 import StatusBadge from '@/components/StatusBadge';
 import { api } from '@/lib/api';
-import { formatBdt } from '@/lib/leads';
-import type { StageStats } from '@/lib/types';
+import { formatBdt, formatDate, SOURCE_LABELS, STATUS_LABELS } from '@/lib/leads';
+import type { Lead, LeadStatus, StageStats } from '@/lib/types';
 
-function Stats({ token }: { token: string }) {
+const ICONS = { NEW: CircleDot, PROPOSAL_SENT: Send, WON: CheckCircle2, LOST: XCircle };
+const TINT: Record<LeadStatus, string> = {
+  NEW: 'var(--color-st-new)',
+  PROPOSAL_SENT: 'var(--color-st-proposal)',
+  WON: 'var(--color-st-won)',
+  LOST: 'var(--color-st-lost)',
+};
+
+function Overview({ token, name }: { token: string; name: string }) {
   const [stats, setStats] = useState<StageStats[] | null>(null);
+  const [leads, setLeads] = useState<Lead[] | null>(null);
   const [error, setError] = useState('');
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    api
-      .stats(token)
-      .then(setStats)
+    setError('');
+    Promise.all([api.stats(token), api.leads(token)])
+      .then(([statRows, leadRows]) => {
+        setStats(statRows);
+        setLeads(leadRows);
+      })
       .catch((caught: Error) => setError(caught.message));
-  }, [token]);
-
-  if (error)
-    return (
-      <p role="alert" className="error">
-        {error}
-      </p>
-    );
-  if (!stats) return <p className="muted">Loading…</p>;
+  }, [token, attempt]);
 
   return (
-    <div className="table-wrap">
-      <table className="table">
-        <thead>
-          <tr>
-            <th>Status</th>
-            <th className="num">Lead count</th>
-            <th className="num">Total expected amount</th>
-          </tr>
-        </thead>
-        <tbody>
-          {stats.map((row) => (
-            <tr key={row.status}>
-              <td>
-                <StatusBadge status={row.status} />
-              </td>
-              <td className="num">{row.count}</td>
-              <td className="num">{formatBdt(row.totalExpectedAmount)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <>
+      <section className="banner">
+        <h1>Welcome, {name}</h1>
+        <p className="muted">Track your leads and grow your business with Acme Blooms.</p>
+      </section>
+      {error ? (
+        <p role="alert" className="error">
+          {error}{' '}
+          <button
+            type="button"
+            className="button button-ghost"
+            onClick={() => setAttempt((n) => n + 1)}
+          >
+            Retry
+          </button>
+        </p>
+      ) : null}
+      {!stats && !error ? <p className="muted">Loading…</p> : null}
+      {stats ? (
+        <>
+          <div className="kpis">
+            {stats.map((row) => {
+              const Icon = ICONS[row.status];
+              return (
+                <div key={row.status} className="kpi">
+                  <div className="kpi-label">
+                    <span className="kpi-icon" style={{ background: TINT[row.status] }}>
+                      <Icon aria-hidden size={16} />
+                    </span>
+                    {STATUS_LABELS[row.status]}
+                  </div>
+                  <div className="kpi-count">{row.count}</div>
+                  <div className="muted">{formatBdt(row.totalExpectedAmount)}</div>
+                </div>
+              );
+            })}
+          </div>
+          <h2>Pipeline overview</h2>
+          <div className="flow">
+            {stats.slice(0, 2).map((row) => (
+              <FlowStep key={row.status} row={row} arrow />
+            ))}
+            {stats.slice(2).map((row, index) => (
+              <FlowStep key={row.status} row={row} arrow={index === 0} slash />
+            ))}
+          </div>
+        </>
+      ) : null}
+      <section className="card">
+        <div className="page-head">
+          <h2>Recent leads</h2>
+          <Link href="/leads" className="button button-ghost">
+            View all
+          </Link>
+        </div>
+        {leads && leads.length === 0 ? (
+          <p className="muted">No leads yet. Add your first lead to start the pipeline.</p>
+        ) : null}
+        {leads && leads.length > 0 ? (
+          <div className="table-wrap">
+            <table className="table">
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Phone</th>
+                  <th>Source</th>
+                  <th className="num">Expected amount</th>
+                  <th>Status</th>
+                  <th>Created</th>
+                </tr>
+              </thead>
+              <tbody>
+                {leads.slice(0, 8).map((lead) => (
+                  <tr key={lead.id}>
+                    <td>
+                      <Link href={`/leads/${lead.id}`}>{lead.customerName}</Link>
+                    </td>
+                    <td>{lead.phone}</td>
+                    <td>
+                      <span className="badge badge-source">{SOURCE_LABELS[lead.source]}</span>
+                    </td>
+                    <td className="num">{formatBdt(lead.expectedAmount)}</td>
+                    <td>
+                      <StatusBadge status={lead.status} waiting={lead.isWaiting} />
+                    </td>
+                    <td>{formatDate(lead.createdAt)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : null}
+      </section>
+    </>
+  );
+}
+
+function FlowStep({ row, arrow, slash }: { row: StageStats; arrow: boolean; slash?: boolean }) {
+  return (
+    <>
+      <div className="flow-step" style={{ background: TINT[row.status] }}>
+        <strong>{STATUS_LABELS[row.status]}</strong>
+        <div>
+          {row.count} leads · {formatBdt(row.totalExpectedAmount)}
+        </div>
+      </div>
+      {arrow ? <ArrowRight aria-hidden size={18} /> : null}
+      {slash && !arrow ? null : null}
+    </>
   );
 }
 
 export default function DashboardPage() {
-  return (
-    <Shell>
-      {(session) => (
-        <>
-          <h1>Dashboard</h1>
-          <p className="muted">
-            {session.user.role === 'OWNER'
-              ? 'All leads in the shop, by pipeline stage.'
-              : 'Your own leads, by pipeline stage.'}
-          </p>
-          <Stats token={session.token} />
-        </>
-      )}
-    </Shell>
-  );
+  return <Shell>{(session) => <Overview token={session.token} name={session.user.name} />}</Shell>;
 }
