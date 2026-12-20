@@ -1,0 +1,86 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u2-leads",
+  "upstream_ids": [
+    "NFR-U2.1",
+    "NFR-U2.2",
+    "NFR2.4",
+    "NFR2.2",
+    "NFR3.2",
+    "NFR5.2",
+    "NFR10.1",
+    "NFR2.5",
+    "NFR-U2.3",
+    "NFR-U2.4",
+    "NFR4.7",
+    "NFR-U2.5",
+    "NFR6.2"
+  ],
+  "coverage": [
+    {
+      "id": "NFR-U2.1",
+      "status": "OK",
+      "target": "monitoring-design: p95 SLO"
+    },
+    {
+      "id": "NFR-U2.2",
+      "status": "OK",
+      "target": "infrastructure-specification: migration 20261220000000_init creates the three indexes"
+    },
+    {
+      "id": "NFR2.4",
+      "status": "OK",
+      "target": "infrastructure-specification: u1 guard in the same api container"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "infrastructure-specification: same api, no new access path"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "infrastructure-specification: same api image and validation pipe"
+    },
+    {
+      "id": "NFR5.2",
+      "status": "OK",
+      "target": "cicd-pipeline: only .env.example committed"
+    },
+    {
+      "id": "NFR10.1",
+      "status": "OK",
+      "target": "infrastructure-specification: money stored as fixed-point decimal in PostgreSQL"
+    },
+    {
+      "id": "NFR2.5",
+      "status": "OK",
+      "target": "infrastructure-specification: migration 20261220000000_init creates the unique phone index"
+    },
+    {
+      "id": "NFR-U2.3",
+      "status": "OK",
+      "target": "infrastructure-specification: one api container and one database"
+    },
+    {
+      "id": "NFR-U2.4",
+      "status": "OK",
+      "target": "infrastructure-specification: PostgreSQL transactions in the u1 instance"
+    },
+    {
+      "id": "NFR4.7",
+      "status": "OK",
+      "target": "monitoring-design: errors read from api log lines"
+    },
+    {
+      "id": "NFR-U2.5",
+      "status": "OK",
+      "target": "monitoring-design: unexpected errors log their stack, bodies are never logged"
+    },
+    {
+      "id": "NFR6.2",
+      "status": "OK",
+      "target": "cicd-pipeline: make test runs Jest with the 80% floor"
+    }
+  ]
+}

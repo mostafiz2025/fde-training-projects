@@ -1,0 +1,68 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u2-leads",
+  "upstream_ids": [
+    "NFR1",
+    "NFR2",
+    "NFR3",
+    "NFR4",
+    "NFR5",
+    "NFR6",
+    "NFR7",
+    "NFR8",
+    "NFR9",
+    "NFR10"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1",
+      "status": "N/A",
+      "target": "passwords and hashing belong to u1-foundation"
+    },
+    {
+      "id": "NFR2",
+      "status": "OK",
+      "target": "NFR2.2"
+    },
+    {
+      "id": "NFR3",
+      "status": "OK",
+      "target": "NFR3.2"
+    },
+    {
+      "id": "NFR4",
+      "status": "OK",
+      "target": "NFR4.7"
+    },
+    {
+      "id": "NFR5",
+      "status": "OK",
+      "target": "NFR5.2"
+    },
+    {
+      "id": "NFR6",
+      "status": "OK",
+      "target": "NFR6.2"
+    },
+    {
+      "id": "NFR7",
+      "status": "N/A",
+      "target": "compose health checks belong to u5-platform; the lead module adds none"
+    },
+    {
+      "id": "NFR8",
+      "status": "N/A",
+      "target": "OpenAPI file is delivered by u5-platform; u2 supplies the lead endpoints"
+    },
+    {
+      "id": "NFR9",
+      "status": "N/A",
+      "target": "screens are built by u4-web"
+    },
+    {
+      "id": "NFR10",
+      "status": "OK",
+      "target": "NFR10.1"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "stage": "nfr-design",
+  "unit": "u2-leads",
+  "upstream_ids": [
+    "NFR-U2.1",
+    "NFR-U2.2",
+    "NFR2.4",
+    "NFR2.2",
+    "NFR3.2",
+    "NFR5.2",
+    "NFR10.1",
+    "NFR2.5",
+    "NFR-U2.3",
+    "NFR-U2.4",
+    "NFR4.7",
+    "NFR-U2.5",
+    "NFR6.2"
+  ],
+  "coverage": [
+    {
+      "id": "NFR-U2.1",
+      "status": "OK",
+      "target": "performance-design: one indexed query per action"
+    },
+    {
+      "id": "NFR-U2.2",
+      "status": "OK",
+      "target": "performance-design: three declared indexes, newest first"
+    },
+    {
+      "id": "NFR2.4",
+      "status": "OK",
+      "target": "security-design: global guard from u1"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "security-design: one lookup answers 404"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "security-design: validation pipe refuses unknown fields"
+    },
+    {
+      "id": "NFR5.2",
+      "status": "OK",
+      "target": "security-design: fake seed data only"
+    },
+    {
+      "id": "NFR10.1",
+      "status": "OK",
+      "target": "security-design: Decimal to string at the edge"
+    },
+    {
+      "id": "NFR2.5",
+      "status": "OK",
+      "target": "security-design: unique index, P2002 to 409"
+    },
+    {
+      "id": "NFR-U2.3",
+      "status": "OK",
+      "target": "scalability-design: one container, list not paged"
+    },
+    {
+      "id": "NFR-U2.4",
+      "status": "OK",
+      "target": "reliability-design: one prisma transaction"
+    },
+    {
+      "id": "NFR4.7",
+      "status": "OK",
+      "target": "observability-design: standard error shape via exception filter"
+    },
+    {
+      "id": "NFR-U2.5",
+      "status": "OK",
+      "target": "observability-design: log status code, never personal data"
+    },
+    {
+      "id": "NFR6.2",
+      "status": "OK",
+      "target": "logical-components: same NestJS, Prisma, PostgreSQL stack"
+    }
+  ]
+}
