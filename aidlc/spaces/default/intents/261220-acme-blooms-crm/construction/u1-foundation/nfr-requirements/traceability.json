@@ -32,7 +32,7 @@
     {
       "id": "NFR4",
       "status": "OK",
-      "target": "NFR4.2"
+      "target": "NFR4.1"
     },
     {
       "id": "NFR5",
@@ -52,7 +52,7 @@
     {
       "id": "NFR8",
       "status": "N/A",
-      "target": "OpenAPI file is delivered by u5-platform"
+      "target": "OpenAPI file is delivered by u5-platform; u1 supplies its login, user and health endpoints"
     },
     {
       "id": "NFR9",

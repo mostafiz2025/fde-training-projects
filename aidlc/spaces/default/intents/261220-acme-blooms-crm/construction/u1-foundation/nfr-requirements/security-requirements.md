@@ -17,3 +17,9 @@
 ## Assumptions & Open Questions
 
 - Open questions: None.
+
+## Response shape
+
+| ID | Requirement | Pass / fail |
+|---|---|---|
+| NFR4.1 | Every answer is `{success:true,data}` or `{success:false,error:{statusCode,message}}` | A test checks one success and one failure answer for exactly these keys |

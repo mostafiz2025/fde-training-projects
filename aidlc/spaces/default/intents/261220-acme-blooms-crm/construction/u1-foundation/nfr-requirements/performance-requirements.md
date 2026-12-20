@@ -7,8 +7,8 @@
 
 | ID | Requirement | Pass / fail |
 |---|---|---|
-| NFR4.2 | Login and the user list answer within 1 second on a normal laptop with the seed data | A timed request returns in under 1 second |
-| NFR4.3 | Password checking uses a hash cost that keeps login within that 1 second | Same timed request |
+| NFR4.2 | With the seed data (3 users, about 10 leads) login and the user list answer with a 95th percentile of at most 1 second over 20 requests on a laptop with 4 CPU cores | 20 timed requests, p95 at most 1 second |
+| NFR4.3 | Passwords use bcrypt with cost 10 | The stored hash starts with `$2` and the cost segment reads 10 |
 
 ## Assumptions & Open Questions
 

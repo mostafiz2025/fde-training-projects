@@ -7,7 +7,7 @@
 
 | ID | Requirement | Pass / fail |
 |---|---|---|
-| NFR7.2 | The load is a handful of users and hundreds of leads; one api container and one database are enough and no scaling work is planned | The stack runs on one machine with Docker Compose |
+| NFR7.2 | The design target is up to 10 users and 1000 leads; one api container and one database serve it with no scaling work | Login and the user list still meet NFR4.2 with 1000 leads loaded |
 
 ## Assumptions & Open Questions
 
