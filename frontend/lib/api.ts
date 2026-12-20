@@ -1,6 +1,8 @@
 import type {
+  EditEntry,
   HistoryEntry,
   Lead,
+  LeadEditBody,
   LeadSource,
   LeadStatus,
   SessionUser,
@@ -113,6 +115,9 @@ export const api = {
       assignedToId?: string;
     },
   ) => request<Lead>('/leads', { method: 'POST', body, token }),
+  updateLead: (token: string, id: string, body: LeadEditBody) =>
+    request<Lead>(`/leads/${id}`, { method: 'PATCH', body, token }),
+  edits: (token: string, id: string) => request<EditEntry[]>(`/leads/${id}/edits`, { token }),
   changeStatus: (token: string, id: string, status: LeadStatus, lostReason?: string) =>
     request<Lead>(`/leads/${id}/status`, {
       method: 'PATCH',

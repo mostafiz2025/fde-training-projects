@@ -22,6 +22,8 @@ export interface Lead {
   assignedToId: string;
   createdAt: string;
   updatedAt: string;
+  /** Last status move, or creation. The Waiting mark counts from here. */
+  statusChangedAt: string;
   isWaiting: boolean;
 }
 
@@ -32,6 +34,37 @@ export interface HistoryEntry {
   newStatus: LeadStatus;
   changedAt: string;
   changedBy: { id: string; name: string };
+}
+
+/** One edited field of a lead, as the API returns it. */
+export interface EditEntry {
+  id: string;
+  leadId: string;
+  field: string;
+  oldValue: string | null;
+  newValue: string | null;
+  changedAt: string;
+  changedBy: { id: string; name: string };
+}
+
+export interface LeadEditBody {
+  customerName?: string;
+  phone?: string;
+  source?: LeadSource;
+  note?: string;
+  expectedAmount?: string;
+  assignedToId?: string;
+}
+
+/** The values the edit form holds while the person types. */
+export interface EditForm {
+  customerName: string;
+  phone: string;
+  source: LeadSource;
+  note: string;
+  expectedAmount: string;
+  /** Only the owner has this field. */
+  assignedToId?: string;
 }
 
 export interface StageStats {
