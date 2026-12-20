@@ -16,6 +16,10 @@ Every entry is a real step from the git history or a real command run. Times are
 | 10 | Docker Compose second run: db, api and web healthy; login, create lead, duplicate phone 409, invalid step 400, dashboard totals checked | command output |
 | 11 | Fresh clone: `make install && make test && make lint` passed | command output |
 | 12 | OpenAPI file, README, SUBMISSION.md, QA checkpoints, execution plan, build-and-test summary, Excel copies of the business documents | later `docs:` commits |
+| 13 | AI-DLC stages 1 to 4 run with approval at each gate: practices discovery, requirements analysis, user stories, refined mockups | `aidlc/spaces/default/intents/261220-acme-blooms-crm/inception/` |
+| 14 | Lead editing and edit history added (backend, screens, docs) | commits `feat: add lead editing...` |
+| 15 | Screens redone from `acme-blooms-crm-design.md` (Tailwind, Lucide, sidebar, Pipeline and Users pages) and Recent Activity endpoint added; backend 135 tests, frontend 23 tests | commits `feat: apply the Acme Blooms design...`, `feat: add the recent activity feed...` |
+| 16 | Fresh clone check after these changes: `make install`, `make test` (135 + 23 tests pass) and `make lint` all passed | command output |
 
 ## Decisions
 

@@ -12,7 +12,8 @@ A small CRM for Acme Blooms, a flower shop. Customers ask about wedding and even
 6. **Access:** each lead has one salesperson. A salesperson sees only their own leads; the owner sees all.
 7. **Time:** every lead shows the date it came in, and open leads with no status change for 7 days are marked Waiting (editing details does not reset it).
 8. **Numbers:** each step shows how many leads it has and their total amount.
-9. **History:** every step change is kept with who made it and when.
+9. **Screens:** a sidebar with Dashboard (KPI cards, pipeline overview, recent activity, recent leads), Leads (search and filters), Pipeline (four columns with a Move to action) and Users (owner only).
+10. **History:** every step change is kept with who made it and when.
 
 Not in scope: reminders, teams, quotations, emails, file uploads.
 

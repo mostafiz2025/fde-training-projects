@@ -27,4 +27,4 @@ Last updated: 2026-12-20
 
 ## Honest note
 
-The 3-hour limit meant the AI-DLC approval gates after practices discovery were not run one by one. The documents and code above were produced in the same order AI-DLC plans (requirements, stories, design, plan, code, test) and are recorded in `audit.md`.
+AI-DLC ran four of its 14 stages with an approval at each gate (practices discovery, requirements analysis, user stories, refined mockups). The remaining stages (domain design to build and test) were not run because of the time limit; their content (design, plan, code, tests) was produced earlier from the brief and the BMAD documents and is recorded in `audit.md`.
