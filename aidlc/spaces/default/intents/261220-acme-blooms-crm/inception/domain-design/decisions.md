@@ -9,13 +9,13 @@
 
 - **Context** — Status moves and edits must be kept for every lead and must never be lost or changed.
 - **Decision** — LeadHistoryComponent owns LeadHistory and LeadChange. LeadsComponent writes them in its own transaction.
-- **Consequences** — Rules for leads and the audit trail stay apart; a failed history insert rolls back the change. The two components share one database, so they are not independently deployable.
+- **Consequences** — Rules for leads and the audit trail stay apart; a failed history insert rolls back the change. The two components change together because they share one transaction.
 - **Alternatives Rejected** — Leads owning history rows (mixes rules and audit data); three coarse blocks Api, Web, Database (hides ownership).
 
 ## ADR-002: Synchronous calls inside one database transaction
 
 - **Context** — A change and its history row must exist together or not at all (FR8, FR17).
-- **Decision** — LeadsComponent calls LeadHistoryComponent synchronously and both inserts run in one `prisma.$transaction`.
+- **Decision** — LeadsComponent calls LeadHistoryComponent synchronously and both inserts run in one database transaction.
 - **Consequences** — Strong consistency and simple code; no event queue to run.
 - **Alternatives Rejected** — Events after commit (a crash could lose the history row).
 

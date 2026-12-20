@@ -11,13 +11,12 @@ components:
   - name: AuthComponent
     summary: Login, token and role checks for every request
     behaviour: >
-      Verifies email and password (bcrypt hashes), issues a token valid for 8 hours,
+      Verifies email and password (hashed passwords), issues a token valid for 8 hours,
       and a global guard rejects calls without a valid token. A roles guard allows
       owner-only routes. Errors use one response shape.
     responsibilities:
       - login and token issue
       - authentication and role guards
-      - response and error shape
     depends_on:
       - component: UsersComponent
         interaction: finds the user by email to check the password
@@ -39,6 +38,8 @@ components:
     dependents:
       - component: AuthComponent
         interaction: looks up users for login
+      - component: LeadsComponent
+        interaction: checks the assignee of a lead
       - component: WebApp
         interaction: shows the user list and the assignee choice
     external_dependencies:
@@ -64,7 +65,10 @@ components:
       - Waiting calculation
     depends_on:
       - component: LeadHistoryComponent
-        interaction: writes a history row or edit rows in the same transaction as the change
+        interaction: writes a history row or edit rows in the same transaction as the change, and reads them back after its own access check
+        style: sync
+      - component: UsersComponent
+        interaction: checks that a new assignee exists and is a salesperson
         style: sync
     dependents:
       - component: WebApp
@@ -88,7 +92,7 @@ components:
     behaviour: >
       Provides the insert of one status row or of one row per changed field, run by
       LeadsComponent inside its transaction, so a change never exists without its row.
-      Returns history oldest first.
+      Returns history oldest first. It does no access check of its own: the lead screens reach history only through LeadsComponent, which has already applied the own-leads rule, so there is no call from LeadHistoryComponent back to LeadsComponent.
     responsibilities:
       - status history rows
       - edit history rows
@@ -110,6 +114,9 @@ components:
           - entity: Lead
             owned_by: LeadsComponent
             relationship: each LeadHistory row belongs to one Lead
+          - entity: User
+            owned_by: UsersComponent
+            relationship: each LeadHistory row names the User who made the change
       - name: LeadChange
         identifier: id
         attributes: [id, leadId, field, oldValue, newValue, changedById, changedAt]
@@ -117,6 +124,9 @@ components:
           - entity: Lead
             owned_by: LeadsComponent
             relationship: each LeadChange row belongs to one Lead
+          - entity: User
+            owned_by: UsersComponent
+            relationship: each LeadChange row names the User who made the change
   - name: DashboardComponent
     summary: Counts, exact totals and the recent activity feed
     behaviour: >
@@ -175,21 +185,24 @@ graph TD
   WebApp -->|user list| UsersComponent
   WebApp -->|dashboard| DashboardComponent
   AuthComponent -->|find user| UsersComponent
+  LeadsComponent -->|check assignee| UsersComponent
   LeadsComponent -->|history in one transaction| LeadHistoryComponent
   DashboardComponent -->|counts| LeadsComponent
   DashboardComponent -->|activity| LeadHistoryComponent
 ```
 
-Text fallback: WebApp calls Auth, Leads, Users and Dashboard; Auth calls Users; Leads calls LeadHistory; Dashboard calls Leads and LeadHistory.
+Text fallback: WebApp calls Auth, Leads, Users and Dashboard; Auth calls Users; Leads calls LeadHistory and Users; Dashboard calls Leads and LeadHistory.
 
 ## Component Summary
 
 | Component | Purpose | Depends On | Dependents | Entities Owned |
 |---|---|---|---|---|
 | AuthComponent | Login, token, guards | UsersComponent | WebApp | none |
-| UsersComponent | User records and list | none | AuthComponent, WebApp | User |
-| LeadsComponent | Lead rules and screens' data | LeadHistoryComponent | WebApp, DashboardComponent | Lead |
+| UsersComponent | User records and list | none | AuthComponent, LeadsComponent, WebApp | User |
+| LeadsComponent | Lead rules and screens' data | LeadHistoryComponent, UsersComponent | WebApp, DashboardComponent | Lead |
 | LeadHistoryComponent | Status and edit history | none | LeadsComponent, DashboardComponent | LeadHistory, LeadChange |
+
+System-wide rules (one response shape, error shape, setup, tests, OpenAPI) belong to no single component; they are traced as N/A in `traceability.json`.
 | DashboardComponent | Stats and activity | LeadsComponent, LeadHistoryComponent | WebApp | none |
 | WebApp | Screens | Auth, Leads, Users, Dashboard | none | none |
 
