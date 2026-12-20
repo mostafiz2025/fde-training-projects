@@ -15,6 +15,51 @@ A small CRM for Acme Blooms, a flower shop. Customers ask about wedding and even
 
 Not in scope: reminders, teams, quotations, emails, file uploads.
 
-## Status
+## Stack
 
-Planning. Setup, usage and test instructions will be added here as the project is built.
+NestJS (REST, JWT, role checks), Next.js, PostgreSQL with Prisma, Docker Compose.
+
+## Run it with Docker
+
+Needs Docker and Docker Compose.
+
+```bash
+cp .env.example .env      # or: make env
+docker compose up --build # or: make up
+```
+
+- Web: http://localhost:3000 (change `WEB_PORT` in `.env` if the port is busy)
+- API: http://localhost:3001 (health check at `/health`)
+- The API applies the database migrations on start and, with `SEED_ON_START=true`, loads demo data.
+
+Demo users (password `Password@123`, set by `SEED_PASSWORD`):
+
+| Email | Role |
+| --- | --- |
+| owner@acmeblooms.test | Owner (sees all leads) |
+| karim@acmeblooms.test | Salesperson |
+| sumi@acmeblooms.test | Salesperson |
+
+## Develop and test
+
+Needs Node.js 22 or newer and GNU Make. Tests do not need a database.
+
+```bash
+make install   # install backend and frontend dependencies
+make test      # run all tests with coverage
+make lint      # run all linters
+make build     # build both apps
+make help      # list every target
+```
+
+To run the API without Docker, start a database with `make db`, then `make migrate` and `make seed` with `DATABASE_URL` set (see `.env.example`).
+
+## Where things are
+
+| Path | What |
+| --- | --- |
+| `backend/` | NestJS API, Prisma schema, migrations and seed |
+| `frontend/` | Next.js web app |
+| `docs/openapi.yaml` | API description |
+| `aidlc-docs/inception/` | Requirements, architecture and ERD |
+| `SUBMISSION.md` | What was built, how it was checked, known gaps |
