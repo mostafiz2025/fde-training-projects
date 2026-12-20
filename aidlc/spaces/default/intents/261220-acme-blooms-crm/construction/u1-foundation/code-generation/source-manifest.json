@@ -1,1 +1,26 @@
-{"unit":"u1-foundation","created":[],"modified":[],"deleted":[]}
+{
+  "writes": [
+    { "path": "backend/src/auth/auth.service.ts" },
+    { "path": "backend/src/auth/auth.controller.ts" },
+    { "path": "backend/src/auth/login.dto.ts" },
+    { "path": "backend/src/auth/auth.module.ts" },
+    { "path": "backend/src/auth/auth.service.spec.ts" },
+    { "path": "backend/src/users/users.service.ts" },
+    { "path": "backend/src/users/users.controller.ts" },
+    { "path": "backend/src/users/users.module.ts" },
+    { "path": "backend/src/users/users.service.spec.ts" },
+    { "path": "backend/src/common/jwt-auth.guard.ts" },
+    { "path": "backend/src/common/roles.guard.ts" },
+    { "path": "backend/src/common/all-exceptions.filter.ts" },
+    { "path": "backend/src/common/response.interceptor.ts" },
+    { "path": "backend/src/common/guards.spec.ts" },
+    { "path": "backend/src/health.controller.ts" },
+    { "path": "backend/src/main.ts" },
+    { "path": "backend/src/app.module.ts" },
+    { "path": "backend/prisma/schema.prisma" },
+    { "path": "backend/prisma/seed.ts" },
+    { "path": "backend/Dockerfile" },
+    { "path": "docker-compose.yml" },
+    { "path": ".env.example" }
+  ]
+}

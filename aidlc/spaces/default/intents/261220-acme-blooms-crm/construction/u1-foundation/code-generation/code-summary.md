@@ -7,7 +7,7 @@
 
 ## What was done
 
-No application file was created, changed or deleted in this pass. The code of this Unit was written earlier, before this AI-DLC pass, from the project brief and the BMAD documents. This pass checked each existing file against the approved design and found no gap that needed a code change.
+No application file was created, changed or deleted in this pass; `source-manifest.json` lists the Unit's existing files so that the reviewer can inspect them. The code of this Unit was written earlier, before this AI-DLC pass, from the project brief and the BMAD documents. This pass checked each existing file against the approved design and found no gap that needed a code change.
 
 ## Files of the Unit (checked, unchanged)
 
