@@ -35,28 +35,28 @@ describe('pipeline moves', () => {
 
 describe('Waiting', () => {
   it('waiting_after_seven_days: exactly 7 days is Waiting', () => {
-    expect(isWaiting({ status: 'NEW', updatedAt: daysAgo(7) }, now)).toBe(true);
+    expect(isWaiting({ status: 'NEW', statusChangedAt: daysAgo(7) }, now)).toBe(true);
   });
 
   it('waiting_after_nine_days: 9 days is Waiting', () => {
-    expect(isWaiting({ status: 'PROPOSAL_SENT', updatedAt: daysAgo(9) }, now)).toBe(true);
+    expect(isWaiting({ status: 'PROPOSAL_SENT', statusChangedAt: daysAgo(9) }, now)).toBe(true);
   });
 
   it('not_waiting_after_six_days: 6 days is not Waiting', () => {
-    expect(isWaiting({ status: 'NEW', updatedAt: daysAgo(6) }, now)).toBe(false);
+    expect(isWaiting({ status: 'NEW', statusChangedAt: daysAgo(6) }, now)).toBe(false);
   });
 
   it('just under seven days is not Waiting', () => {
-    const updatedAt = new Date(daysAgo(7).getTime() + 1);
-    expect(isWaiting({ status: 'NEW', updatedAt }, now)).toBe(false);
+    const statusChangedAt = new Date(daysAgo(7).getTime() + 1);
+    expect(isWaiting({ status: 'NEW', statusChangedAt }, now)).toBe(false);
   });
 
   it('closed_lead_never_waiting: a Won lead untouched for 30 days is not Waiting', () => {
-    expect(isWaiting({ status: 'WON', updatedAt: daysAgo(30) }, now)).toBe(false);
-    expect(isWaiting({ status: 'LOST', updatedAt: daysAgo(30) }, now)).toBe(false);
+    expect(isWaiting({ status: 'WON', statusChangedAt: daysAgo(30) }, now)).toBe(false);
+    expect(isWaiting({ status: 'LOST', statusChangedAt: daysAgo(30) }, now)).toBe(false);
   });
 
   it('uses the current time when none is given', () => {
-    expect(isWaiting({ status: 'NEW', updatedAt: new Date() })).toBe(false);
+    expect(isWaiting({ status: 'NEW', statusChangedAt: new Date() })).toBe(false);
   });
 });

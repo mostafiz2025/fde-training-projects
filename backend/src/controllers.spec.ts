@@ -32,6 +32,8 @@ describe('controllers pass the logged-in user to the services', () => {
       findOne: jest.fn(),
       changeStatus: jest.fn(),
       historyOf: jest.fn(),
+      update: jest.fn(),
+      editsOf: jest.fn(),
     };
     const controller = new LeadsController(service as unknown as LeadsService);
     const dto = { customerName: 'R' } as never;
@@ -41,12 +43,16 @@ describe('controllers pass the logged-in user to the services', () => {
     controller.findOne(user, 'id-1');
     controller.changeStatus(user, 'id-1', { status: 'WON' });
     controller.history(user, 'id-1');
+    controller.update(user, 'id-1', { note: 'n' });
+    controller.edits(user, 'id-1');
 
     expect(service.create).toHaveBeenCalledWith(user, dto);
     expect(service.list).toHaveBeenCalledWith(user, 'rin');
     expect(service.findOne).toHaveBeenCalledWith(user, 'id-1');
     expect(service.changeStatus).toHaveBeenCalledWith(user, 'id-1', { status: 'WON' });
     expect(service.historyOf).toHaveBeenCalledWith(user, 'id-1');
+    expect(service.update).toHaveBeenCalledWith(user, 'id-1', { note: 'n' });
+    expect(service.editsOf).toHaveBeenCalledWith(user, 'id-1');
   });
 
   it('DashboardController.stats calls the service with the user', () => {

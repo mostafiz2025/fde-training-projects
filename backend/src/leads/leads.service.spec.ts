@@ -1,4 +1,9 @@
-import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  ForbiddenException,
+  NotFoundException,
+} from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { AuthUser } from '../common/auth.types';
 import { LeadHistoryService } from '../lead-history/lead-history.service';
@@ -23,6 +28,7 @@ function makeLead(overrides: Record<string, unknown> = {}) {
     assignedToId: 'karim',
     createdAt: new Date(),
     updatedAt: new Date(),
+    statusChangedAt: new Date(),
     ...overrides,
   } as never;
 }
@@ -41,6 +47,8 @@ function setup() {
   const history = {
     entry: jest.fn().mockReturnValue('history-insert'),
     forLead: jest.fn().mockResolvedValue([]),
+    editEntries: jest.fn().mockReturnValue('edit-insert'),
+    editsOf: jest.fn().mockResolvedValue([]),
   };
   const service = new LeadsService(
     prisma as unknown as PrismaService,
@@ -254,7 +262,7 @@ describe('LeadsService.changeStatus', () => {
     expect(history.entry).toHaveBeenCalledWith('lead-1', 'karim', 'NEW', 'PROPOSAL_SENT');
     expect(prisma.lead.update).toHaveBeenCalledWith({
       where: { id: 'lead-1' },
-      data: { status: 'PROPOSAL_SENT', lostReason: null },
+      data: { status: 'PROPOSAL_SENT', lostReason: null, statusChangedAt: expect.any(Date) },
     });
     expect(prisma.$transaction).toHaveBeenCalledTimes(1);
     expect(prisma.$transaction.mock.calls[0][0]).toHaveLength(2);
@@ -271,7 +279,7 @@ describe('LeadsService.changeStatus', () => {
     await service.changeStatus(karim, 'lead-1', { status: 'LOST', lostReason: ' Too expensive ' });
     expect(prisma.lead.update).toHaveBeenCalledWith({
       where: { id: 'lead-1' },
-      data: { status: 'LOST', lostReason: 'Too expensive' },
+      data: { status: 'LOST', lostReason: 'Too expensive', statusChangedAt: expect.any(Date) },
     });
   });
 
@@ -328,9 +336,144 @@ describe('LeadsService.changeStatus', () => {
   });
 });
 
+describe('LeadsService.update', () => {
+  const amount = (text: string) => ({ toString: () => text });
+  function withOpenLead(overrides: Record<string, unknown> = {}) {
+    const ctx = setup();
+    ctx.prisma.lead.findUnique.mockResolvedValue(
+      makeLead({ expectedAmount: amount('50000.00'), ...overrides }),
+    );
+    ctx.prisma.$transaction.mockImplementation(async () => [makeLead({ customerName: 'Rina K' })]);
+    return ctx;
+  }
+
+  it('edit_own_lead_ok: a salesperson edits details and one row per changed field is written', async () => {
+    const { prisma, history, service } = withOpenLead();
+    await service.update(karim, 'lead-1', {
+      customerName: ' Rina K ',
+      source: 'FACEBOOK',
+      expectedAmount: '60000',
+    });
+    expect(prisma.lead.update).toHaveBeenCalledWith({
+      where: { id: 'lead-1' },
+      data: { customerName: 'Rina K', source: 'FACEBOOK', expectedAmount: '60000' },
+    });
+    expect(history.editEntries).toHaveBeenCalledWith('lead-1', 'karim', [
+      { field: 'customerName', oldValue: 'Rina', newValue: 'Rina K' },
+      { field: 'source', oldValue: 'PHONE', newValue: 'FACEBOOK' },
+      { field: 'expectedAmount', oldValue: '50000.00', newValue: '60000.00' },
+    ]);
+    expect(prisma.$transaction).toHaveBeenCalledTimes(1);
+  });
+
+  it('edit_unchanged_values_writes_nothing: same values give no update and no history row', async () => {
+    const { prisma, history, service } = withOpenLead();
+    await service.update(karim, 'lead-1', {
+      customerName: 'Rina',
+      phone: '01711-000000',
+      expectedAmount: '50000.0',
+    });
+    expect(prisma.$transaction).not.toHaveBeenCalled();
+    expect(history.editEntries).not.toHaveBeenCalled();
+  });
+
+  it('edit_won_lead_refused: a Won lead cannot be edited', async () => {
+    const { service } = withOpenLead({ status: 'WON' });
+    await expect(service.update(karim, 'lead-1', { note: 'x' })).rejects.toThrow(ConflictException);
+  });
+
+  it('edit_lost_lead_refused: a Lost lead cannot be edited', async () => {
+    const { service } = withOpenLead({ status: 'LOST' });
+    await expect(service.update(owner, 'lead-1', { note: 'x' })).rejects.toThrow(ConflictException);
+  });
+
+  it('edit_other_salesperson_lead_404: a salesperson cannot edit another salesperson lead', async () => {
+    const { service } = withOpenLead();
+    await expect(service.update(sumi, 'lead-1', { note: 'x' })).rejects.toThrow(NotFoundException);
+  });
+
+  it('salesperson_cannot_reassign: only the owner may send assignedToId', async () => {
+    const { service } = withOpenLead();
+    await expect(service.update(karim, 'lead-1', { assignedToId: 'sumi' })).rejects.toThrow(
+      ForbiddenException,
+    );
+  });
+
+  it('owner_reassigns_lead: the owner can move a lead to another salesperson', async () => {
+    const { prisma, history, service } = withOpenLead();
+    prisma.user.findUnique.mockResolvedValue({ id: 'sumi', role: 'SALESPERSON' });
+    await service.update(owner, 'lead-1', { assignedToId: 'sumi' });
+    expect(history.editEntries).toHaveBeenCalledWith('lead-1', 'owner', [
+      { field: 'assignedToId', oldValue: 'karim', newValue: 'sumi' },
+    ]);
+  });
+
+  it('owner_cannot_assign_to_owner: the new assignee must be a salesperson', async () => {
+    const { prisma, service } = withOpenLead();
+    prisma.user.findUnique.mockResolvedValue({ id: 'owner', role: 'OWNER' });
+    await expect(service.update(owner, 'lead-1', { assignedToId: 'owner' })).rejects.toThrow(
+      BadRequestException,
+    );
+  });
+
+  it('edit_phone_normalized: a new phone is stored in the normal form', async () => {
+    const { prisma, history, service } = withOpenLead();
+    prisma.lead.findUnique.mockResolvedValueOnce(makeLead({ expectedAmount: amount('50000.00') }));
+    prisma.lead.findUnique.mockResolvedValueOnce(null);
+    await service.update(karim, 'lead-1', { phone: '01812-345678' });
+    expect(history.editEntries).toHaveBeenCalledWith('lead-1', 'karim', [
+      { field: 'phone', oldValue: '+8801711000000', newValue: '+8801812345678' },
+    ]);
+  });
+
+  it('edit_invalid_phone_refused: a bad phone is 400', async () => {
+    const { service } = withOpenLead();
+    await expect(service.update(karim, 'lead-1', { phone: 'abc123' })).rejects.toThrow(
+      BadRequestException,
+    );
+  });
+
+  it('edit_duplicate_phone_refused: a phone used by another lead is 409', async () => {
+    const { prisma, service } = withOpenLead();
+    prisma.lead.findUnique.mockResolvedValueOnce(makeLead({ expectedAmount: amount('50000.00') }));
+    prisma.lead.findUnique.mockResolvedValueOnce(makeLead({ id: 'lead-2' }));
+    await expect(service.update(karim, 'lead-1', { phone: '01812-345678' })).rejects.toThrow(
+      ConflictException,
+    );
+  });
+
+  it('edit_duplicate_phone_database_unique: a database unique error becomes 409', async () => {
+    const { prisma, service } = withOpenLead();
+    prisma.$transaction.mockRejectedValue(
+      new Prisma.PrismaClientKnownRequestError('dup', { code: 'P2002', clientVersion: 'x' }),
+    );
+    await expect(service.update(karim, 'lead-1', { note: 'new' })).rejects.toThrow(
+      ConflictException,
+    );
+  });
+
+  it('edit_rolls_back_with_history: a failing transaction surfaces the error', async () => {
+    const { prisma, service } = withOpenLead();
+    prisma.$transaction.mockRejectedValue(new Error('insert failed'));
+    await expect(service.update(karim, 'lead-1', { note: 'new' })).rejects.toThrow('insert failed');
+  });
+
+  it('editing_does_not_reset_waiting: statusChangedAt is not part of an edit', async () => {
+    const { prisma, service } = withOpenLead();
+    await service.update(karim, 'lead-1', { note: 'call back' });
+    expect(prisma.lead.update.mock.calls[0][0].data).not.toHaveProperty('statusChangedAt');
+  });
+
+  it('edits_visible_to_assignee: reading edits checks that the lead is visible', async () => {
+    const { service } = withOpenLead();
+    await expect(service.editsOf(sumi, 'lead-1')).rejects.toThrow(NotFoundException);
+    await expect(service.editsOf(karim, 'lead-1')).resolves.toEqual([]);
+  });
+});
+
 describe('toLeadView', () => {
   it('status_change_resets_waiting: a lead updated now is not Waiting; an old open lead is', () => {
-    const old = makeLead({ updatedAt: new Date(Date.now() - 9 * 24 * 60 * 60 * 1000) });
+    const old = makeLead({ statusChangedAt: new Date(Date.now() - 9 * 24 * 60 * 60 * 1000) });
     expect(toLeadView(old).isWaiting).toBe(true);
     expect(toLeadView(makeLead()).isWaiting).toBe(false);
   });

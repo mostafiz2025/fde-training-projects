@@ -8,19 +8,17 @@ async function setup() {
   const hash = await bcrypt.hash('Password@123', 4);
   const prisma = {
     user: {
-      findUnique: jest
-        .fn()
-        .mockImplementation(({ where }: { where: { email: string } }) =>
-          where.email === 'karim@acmeblooms.test'
-            ? {
-                id: 'karim',
-                name: 'Karim',
-                email: where.email,
-                role: 'SALESPERSON',
-                password: hash,
-              }
-            : null,
-        ),
+      findUnique: jest.fn().mockImplementation(({ where }: { where: { email: string } }) =>
+        where.email === 'karim@acmeblooms.test'
+          ? {
+              id: 'karim',
+              name: 'Karim',
+              email: where.email,
+              role: 'SALESPERSON',
+              password: hash,
+            }
+          : null,
+      ),
     },
   };
   const jwt = { signAsync: jest.fn().mockResolvedValue('signed.jwt.token') };
