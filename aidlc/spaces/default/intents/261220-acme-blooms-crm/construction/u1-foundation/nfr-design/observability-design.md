@@ -11,3 +11,7 @@
 ## Assumptions & Open Questions
 
 - Open questions: None.
+
+## Failure behaviour
+
+If the database query fails, `/health` answers 503 and the Compose health check marks the api unhealthy. If a migration fails on start, the api stops with the error logged and does not report healthy. The seed uses upsert, so running it again is safe.

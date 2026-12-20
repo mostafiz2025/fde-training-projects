@@ -13,7 +13,13 @@
     "NFR4.1",
     "NFR7.2",
     "NFR7.1",
-    "NFR7.3"
+    "NFR7.3",
+    "NFR7.4",
+    "NFR4.4",
+    "NFR6.1",
+    "NFR1.4",
+    "NFR1.5",
+    "NFR7.5"
   ],
   "coverage": [
     {
@@ -75,6 +81,36 @@
       "id": "NFR7.3",
       "status": "OK",
       "target": "reliability-design: ExceptionFilter logs every error"
+    },
+    {
+      "id": "NFR7.4",
+      "status": "OK",
+      "target": "observability-design: /health runs a database query"
+    },
+    {
+      "id": "NFR4.4",
+      "status": "OK",
+      "target": "observability-design: ExceptionFilter logs status code and message"
+    },
+    {
+      "id": "NFR6.1",
+      "status": "OK",
+      "target": "security-design: carried unchanged, Jest with the 80% floor is a build rule realised in code generation"
+    },
+    {
+      "id": "NFR1.4",
+      "status": "OK",
+      "target": "security-design: PasswordHasher uses bcryptjs"
+    },
+    {
+      "id": "NFR1.5",
+      "status": "OK",
+      "target": "security-design: signed JWT token"
+    },
+    {
+      "id": "NFR7.5",
+      "status": "OK",
+      "target": "reliability-design: Prisma migrations on PostgreSQL 16"
     }
   ]
 }

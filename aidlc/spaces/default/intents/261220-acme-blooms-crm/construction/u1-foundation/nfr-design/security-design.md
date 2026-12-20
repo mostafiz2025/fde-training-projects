@@ -15,3 +15,7 @@
 ## Assumptions & Open Questions
 
 - Open questions: None.
+
+## Recorded risk
+
+An unknown email skips the password comparison, so its answer is slightly faster than a wrong password. This small timing difference is accepted for this shop-sized system and recorded here. The token is signed and verified by a TokenService component.
