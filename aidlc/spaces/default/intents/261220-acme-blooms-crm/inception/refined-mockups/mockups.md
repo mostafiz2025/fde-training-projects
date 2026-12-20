@@ -82,3 +82,6 @@ Loading skeletons, empty states with a next action, error state with Retry, succ
 - Open questions: None.
 - "Recent Activity" timeline of the design needs a new API endpoint; it is not in the requirements, so it is left out of the first build. [assumption]
 - The floral banner is a CSS gradient with a simple flower mark, not a photograph. [assumption]
+- The status and source filters of M3 run in the browser on the list the API already returns; they add no API parameter and no requirement beyond FR10. [assumption]
+- The "Assigned" column and the owner's assignee filter are left out of the first build because the lead list returns only the assignee id; the owner sets the assignee in the lead edit form. [assumption]
+- On tablet the Pipeline columns wrap two per row; on mobile they stack. [assumption]

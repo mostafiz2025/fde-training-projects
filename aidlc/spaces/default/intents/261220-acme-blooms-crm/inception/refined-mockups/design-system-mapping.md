@@ -42,3 +42,4 @@ Breakpoints: below 640px mobile (drawer, stacked cards, one-column forms); 640 t
 
 - Open questions: None.
 - `ActivityTimeline` is not built in this version because no activity-feed endpoint exists. [assumption]
+- Tooltip is not used in the first build. Stylelint runs with Tailwind at-rules allowed (`theme`, `apply`, `source`) so `make lint` stays clean. [assumption]
