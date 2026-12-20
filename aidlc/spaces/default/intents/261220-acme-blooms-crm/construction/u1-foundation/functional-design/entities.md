@@ -3,6 +3,7 @@
 ## Sources
 
 - Initial description: build the Acme Blooms Leads and Pipeline CRM. [desc]
+- `unit-of-work.md` (U1 u1-foundation: schema, Auth, Users, response shape). [scope]
 - `components.md` (UsersComponent owns User), `requirements.md` FR1, FR14, NFR1. [scope]
 - [Q1] to [Q3] answered A.
 

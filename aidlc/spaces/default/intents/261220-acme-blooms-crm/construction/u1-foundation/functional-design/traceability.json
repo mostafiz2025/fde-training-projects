@@ -34,5 +34,17 @@
       "status": "OK",
       "target": "BR1.5"
     }
+  ],
+  "reverse": [
+    {
+      "id": "BR1.3",
+      "status": "N/A",
+      "target": "requirement NFR1 (8-hour token); no story criterion"
+    },
+    {
+      "id": "BR1.6",
+      "status": "N/A",
+      "target": "requirement NFR3 (validated bodies); no story criterion"
+    }
   ]
 }
