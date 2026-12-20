@@ -1,0 +1,33 @@
+{
+  "stage": "functional-design",
+  "unit": "u3-dashboard",
+  "upstream_ids": [
+    "AC6.1.1",
+    "AC6.1.2",
+    "AC6.2.1"
+  ],
+  "coverage": [
+    {
+      "id": "AC6.1.1",
+      "status": "OK",
+      "target": "BR3.1"
+    },
+    {
+      "id": "AC6.1.2",
+      "status": "OK",
+      "target": "BR3.2"
+    },
+    {
+      "id": "AC6.2.1",
+      "status": "OK",
+      "target": "BR3.3"
+    }
+  ],
+  "reverse": [
+    {
+      "id": "BR3.4",
+      "status": "N/A",
+      "target": "requirement FR13; the activity feed was added with the dashboard design and has no story criterion"
+    }
+  ]
+}

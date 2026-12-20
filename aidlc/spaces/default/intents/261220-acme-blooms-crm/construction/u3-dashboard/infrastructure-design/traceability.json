@@ -1,0 +1,62 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u3-dashboard",
+  "upstream_ids": [
+    "NFR-U3.1",
+    "NFR2.6",
+    "NFR5.3",
+    "NFR10.2",
+    "NFR-U3.2",
+    "NFR-U3.3",
+    "NFR4.8",
+    "NFR-U3.4",
+    "NFR6.3"
+  ],
+  "coverage": [
+    {
+      "id": "NFR-U3.1",
+      "status": "OK",
+      "target": "monitoring-design: p95 SLO of one second"
+    },
+    {
+      "id": "NFR2.6",
+      "status": "OK",
+      "target": "infrastructure-specification: same api container, guard from u1"
+    },
+    {
+      "id": "NFR5.3",
+      "status": "OK",
+      "target": "cicd-pipeline: only .env.example committed"
+    },
+    {
+      "id": "NFR10.2",
+      "status": "OK",
+      "target": "infrastructure-specification: money read from PostgreSQL decimal columns"
+    },
+    {
+      "id": "NFR-U3.2",
+      "status": "OK",
+      "target": "infrastructure-specification: read queries only, nothing stored"
+    },
+    {
+      "id": "NFR-U3.3",
+      "status": "OK",
+      "target": "infrastructure-specification: one api container and one database"
+    },
+    {
+      "id": "NFR4.8",
+      "status": "OK",
+      "target": "monitoring-design: unexpected errors read from api log lines"
+    },
+    {
+      "id": "NFR-U3.4",
+      "status": "OK",
+      "target": "monitoring-design: stack logged, body never logged"
+    },
+    {
+      "id": "NFR6.3",
+      "status": "OK",
+      "target": "infrastructure-specification: same stack in the one api container; cicd-pipeline: make test with the coverage floors"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "stage": "nfr-design",
+  "unit": "u3-dashboard",
+  "upstream_ids": [
+    "NFR-U3.1",
+    "NFR2.6",
+    "NFR5.3",
+    "NFR10.2",
+    "NFR-U3.2",
+    "NFR-U3.3",
+    "NFR4.8",
+    "NFR-U3.4",
+    "NFR6.3"
+  ],
+  "coverage": [
+    {
+      "id": "NFR-U3.1",
+      "status": "OK",
+      "target": "performance-design: one grouped query and two small ones"
+    },
+    {
+      "id": "NFR2.6",
+      "status": "OK",
+      "target": "security-design: global guard from u1 and one scope filter"
+    },
+    {
+      "id": "NFR5.3",
+      "status": "OK",
+      "target": "security-design: no secret in this module, fake seed data"
+    },
+    {
+      "id": "NFR10.2",
+      "status": "OK",
+      "target": "security-design: exact decimal formatted to a string"
+    },
+    {
+      "id": "NFR-U3.2",
+      "status": "OK",
+      "target": "security-design: read methods only"
+    },
+    {
+      "id": "NFR-U3.3",
+      "status": "OK",
+      "target": "scalability-design: one container, no cache, no paging"
+    },
+    {
+      "id": "NFR4.8",
+      "status": "OK",
+      "target": "reliability-design: errors reach the exception filter, no half answer"
+    },
+    {
+      "id": "NFR-U3.4",
+      "status": "OK",
+      "target": "observability-design: stack logged by the filter, body never logged"
+    },
+    {
+      "id": "NFR6.3",
+      "status": "OK",
+      "target": "logical-components: same NestJS, Prisma, PostgreSQL stack"
+    }
+  ]
+}
