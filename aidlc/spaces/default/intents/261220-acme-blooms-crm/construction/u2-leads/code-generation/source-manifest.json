@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "stage": "code-generation",
+  "unit": "u2-leads",
+  "writes": [
+    { "path": "backend/src/leads/leads.service.ts" },
+    { "path": "backend/src/leads/leads.controller.ts" },
+    { "path": "backend/src/leads/leads.module.ts" },
+    { "path": "backend/src/leads/lead-rules.ts" },
+    { "path": "backend/src/leads/dto/create-lead.dto.ts" },
+    { "path": "backend/src/leads/dto/update-lead.dto.ts" },
+    { "path": "backend/src/leads/dto/update-status.dto.ts" },
+    { "path": "backend/src/leads/leads.service.spec.ts" },
+    { "path": "backend/src/leads/lead-rules.spec.ts" },
+    { "path": "backend/src/leads/dto/update-lead.dto.spec.ts" },
+    { "path": "backend/src/lead-history/lead-history.service.ts" },
+    { "path": "backend/src/lead-history/lead-changes.ts" },
+    { "path": "backend/src/lead-history/lead-history.module.ts" },
+    { "path": "backend/src/lead-history/lead-history.service.spec.ts" },
+    { "path": "backend/src/common/phone.ts" },
+    { "path": "backend/src/common/phone.spec.ts" },
+    { "path": "backend/prisma/schema.prisma" }
+  ]
+}

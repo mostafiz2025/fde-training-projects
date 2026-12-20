@@ -1,0 +1,464 @@
+{
+  "stage": "code-generation",
+  "unit": "u2-leads",
+  "upstream_ids": [
+    "AC2.1.1",
+    "AC2.1.2",
+    "AC2.2.1",
+    "AC2.2.2",
+    "AC2.3.1",
+    "AC2.3.2",
+    "AC2.3.3",
+    "AC2.3.4",
+    "AC2.4.1",
+    "AC2.4.2",
+    "AC2.5.1",
+    "AC3.1.1",
+    "AC3.1.2",
+    "AC3.1.3",
+    "AC3.1.4",
+    "AC3.2.1",
+    "AC3.2.2",
+    "AC3.2.3",
+    "AC3.3.1",
+    "AC3.3.2",
+    "AC3.3.3",
+    "AC3.4.1",
+    "AC3.4.2",
+    "AC3.5.1",
+    "AC3.5.2",
+    "AC3.5.3",
+    "AC4.1.1",
+    "AC4.2.1",
+    "AC4.3.1",
+    "AC4.3.2",
+    "AC4.4.1",
+    "AC4.4.2",
+    "AC4.4.3",
+    "AC4.5.1",
+    "AC4.5.2",
+    "AC4.6.1",
+    "AC4.6.2",
+    "AC4.6.3",
+    "AC4.7.1",
+    "AC5.1.1",
+    "AC5.1.2",
+    "AC5.1.3",
+    "AC5.1.4",
+    "AC5.2.1",
+    "AC5.2.2",
+    "AC5.2.3",
+    "AC5.2.4",
+    "AC5.2.5",
+    "AC1.3.1",
+    "AC1.3.2",
+    "AC1.3.3",
+    "NFR-U2.1",
+    "NFR-U2.2",
+    "NFR2.4",
+    "NFR2.2",
+    "NFR3.2",
+    "NFR5.2",
+    "NFR10.1",
+    "NFR2.5",
+    "NFR-U2.3",
+    "NFR-U2.4",
+    "NFR4.7",
+    "NFR-U2.5",
+    "NFR6.2",
+    "BR2.1",
+    "BR2.2",
+    "BR2.3",
+    "BR2.4",
+    "BR2.5",
+    "BR2.6",
+    "BR2.7",
+    "BR2.8",
+    "BR2.9",
+    "BR2.10",
+    "BR2.11",
+    "BR2.12"
+  ],
+  "coverage": [
+    {
+      "id": "AC2.1.1",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "AC2.1.2",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "AC2.2.1",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "AC2.2.2",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "AC2.3.1",
+      "status": "OK",
+      "target": "backend/src/common/phone.ts"
+    },
+    {
+      "id": "AC2.3.2",
+      "status": "OK",
+      "target": "backend/src/common/phone.ts"
+    },
+    {
+      "id": "AC2.3.3",
+      "status": "OK",
+      "target": "backend/src/common/phone.ts"
+    },
+    {
+      "id": "AC2.3.4",
+      "status": "OK",
+      "target": "backend/src/common/phone.ts"
+    },
+    {
+      "id": "AC2.4.1",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "AC2.4.2",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "AC2.5.1",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "AC3.1.1",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "AC3.1.2",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "AC3.1.3",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "AC3.1.4",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "AC3.2.1",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "AC3.2.2",
+      "status": "OK",
+      "target": "backend/src/common/phone.ts"
+    },
+    {
+      "id": "AC3.2.3",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "AC3.3.1",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "AC3.3.2",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "AC3.3.3",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "AC3.4.1",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "AC3.4.2",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "AC3.5.1",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "AC3.5.2",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "AC3.5.3",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "AC4.1.1",
+      "status": "OK",
+      "target": "backend/src/leads/lead-rules.ts"
+    },
+    {
+      "id": "AC4.2.1",
+      "status": "OK",
+      "target": "backend/src/leads/lead-rules.ts"
+    },
+    {
+      "id": "AC4.3.1",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "AC4.3.2",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "AC4.4.1",
+      "status": "OK",
+      "target": "backend/src/leads/lead-rules.ts"
+    },
+    {
+      "id": "AC4.4.2",
+      "status": "OK",
+      "target": "backend/src/leads/lead-rules.ts"
+    },
+    {
+      "id": "AC4.4.3",
+      "status": "OK",
+      "target": "backend/src/leads/lead-rules.ts"
+    },
+    {
+      "id": "AC4.5.1",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "AC4.5.2",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "AC4.6.1",
+      "status": "OK",
+      "target": "backend/src/lead-history/lead-history.service.ts"
+    },
+    {
+      "id": "AC4.6.2",
+      "status": "OK",
+      "target": "backend/src/lead-history/lead-history.service.ts"
+    },
+    {
+      "id": "AC4.6.3",
+      "status": "OK",
+      "target": "backend/src/lead-history/lead-history.service.ts"
+    },
+    {
+      "id": "AC4.7.1",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "AC5.1.1",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "AC5.1.2",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "AC5.1.3",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "AC5.1.4",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "AC5.2.1",
+      "status": "OK",
+      "target": "backend/src/leads/lead-rules.ts"
+    },
+    {
+      "id": "AC5.2.2",
+      "status": "OK",
+      "target": "backend/src/leads/lead-rules.ts"
+    },
+    {
+      "id": "AC5.2.3",
+      "status": "OK",
+      "target": "backend/src/leads/lead-rules.ts"
+    },
+    {
+      "id": "AC5.2.4",
+      "status": "OK",
+      "target": "backend/src/leads/lead-rules.ts"
+    },
+    {
+      "id": "AC5.2.5",
+      "status": "OK",
+      "target": "backend/src/leads/lead-rules.ts"
+    },
+    {
+      "id": "AC1.3.1",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "AC1.3.2",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "AC1.3.3",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "NFR-U2.1",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "NFR-U2.2",
+      "status": "OK",
+      "target": "backend/prisma/schema.prisma"
+    },
+    {
+      "id": "NFR2.4",
+      "status": "OK",
+      "target": "backend/src/leads/leads.controller.ts"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "backend/src/leads/dto/update-lead.dto.ts"
+    },
+    {
+      "id": "NFR5.2",
+      "status": "OK",
+      "target": "backend/prisma/seed.ts"
+    },
+    {
+      "id": "NFR10.1",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "NFR2.5",
+      "status": "OK",
+      "target": "backend/prisma/schema.prisma"
+    },
+    {
+      "id": "NFR-U2.3",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "NFR-U2.4",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "NFR4.7",
+      "status": "OK",
+      "target": "backend/src/common/all-exceptions.filter.ts"
+    },
+    {
+      "id": "NFR-U2.5",
+      "status": "OK",
+      "target": "backend/src/common/all-exceptions.filter.ts"
+    },
+    {
+      "id": "NFR6.2",
+      "status": "OK",
+      "target": "backend/package.json"
+    },
+    {
+      "id": "BR2.1",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "BR2.2",
+      "status": "OK",
+      "target": "backend/src/common/phone.ts"
+    },
+    {
+      "id": "BR2.3",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "BR2.4",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "BR2.5",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "BR2.6",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "BR2.7",
+      "status": "OK",
+      "target": "backend/src/leads/lead-rules.ts"
+    },
+    {
+      "id": "BR2.8",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "BR2.9",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "BR2.10",
+      "status": "OK",
+      "target": "backend/src/lead-history/lead-history.service.ts"
+    },
+    {
+      "id": "BR2.11",
+      "status": "OK",
+      "target": "backend/src/leads/leads.service.ts"
+    },
+    {
+      "id": "BR2.12",
+      "status": "OK",
+      "target": "backend/src/leads/lead-rules.ts"
+    }
+  ]
+}
