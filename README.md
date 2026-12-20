@@ -1,26 +1,20 @@
-# FDE Training Projects
+# Acme Blooms CRM: Leads and Pipeline
 
-Projects built during Forward Deployed Engineer (FDE) training. Each project lives on its own feature branch. `main` holds only this overview, so open the branch you want and read the README there.
+A small CRM for Acme Blooms, a flower shop. Customers ask about wedding and event flowers by phone, Facebook or the website. Every enquiry (a lead) is saved in one place with one salesperson in charge, and the owner can see how much money is coming.
 
-| Branch | Project | Module | Status |
-|---|---|---|---|
-| [`feature/hr-leave-management`](https://github.com/mostafiz2025/fde-training-projects/tree/feature/hr-leave-management) | Acme Textiles Leave Management (project-1) | HR | Done |
+## What it does
 
-## HR: Leave Management
+1. **Record:** save a lead with name, phone, source (Phone, Facebook, Website), a note and an expected amount in taka.
+2. **Check:** the same phone cannot be saved twice, however it is typed (`01711-000000` and `+8801711000000` are the same number).
+3. **Flow:** a lead moves New, Proposal sent, then Won or Lost. Lost needs a reason. A Won or Lost lead is closed and does not move again.
+4. **Find:** search leads by name or phone, newest first.
+5. **Access:** each lead has one salesperson. A salesperson sees only their own leads; the owner sees all.
+6. **Time:** every lead shows the date it came in, and leads untouched for 7 days are marked Waiting.
+7. **Numbers:** each step shows how many leads it has and their total amount.
+8. **History:** every step change is kept with who made it and when.
 
-Leave requests for a garment factory, replacing paper slips and a balance spreadsheet. Employees apply, line managers and the HR officer decide, and an approved request gives a PDF letter.
+Not in scope: reminders, teams, quotations, emails, file uploads.
 
-- Branch: `feature/hr-leave-management`
-- Built with: NestJS, Prisma, PostgreSQL, Next.js, Playwright, Docker Compose
+## Status
 
-## How to use this repository
-
-Each branch is a complete project with its own setup, usage and test instructions in its own `README.md`.
-
-```sh
-git clone https://github.com/mostafiz2025/fde-training-projects
-cd fde-training-projects
-git checkout feature/hr-leave-management
-```
-
-New projects get a new `feature/<name>` branch, and a row in the table above.
+Planning. Setup, usage and test instructions will be added here as the project is built.
