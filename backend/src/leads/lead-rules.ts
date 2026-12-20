@@ -18,11 +18,14 @@ export function canMove(from: LeadStatus, to: LeadStatus): boolean {
   return ALLOWED_MOVES[from].includes(to);
 }
 
-/** A lead is Waiting when it is open and was last updated 7 or more days ago. */
+/**
+ * A lead is Waiting when it is open and its last status move (or its creation)
+ * was 7 or more days ago. Editing details does not reset the clock.
+ */
 export function isWaiting(
-  lead: { status: LeadStatus; updatedAt: Date },
+  lead: { status: LeadStatus; statusChangedAt: Date },
   now: Date = new Date(),
 ): boolean {
   if (isClosed(lead.status)) return false;
-  return now.getTime() - lead.updatedAt.getTime() >= WAITING_DAYS * DAY_MS;
+  return now.getTime() - lead.statusChangedAt.getTime() >= WAITING_DAYS * DAY_MS;
 }

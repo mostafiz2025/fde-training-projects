@@ -1,6 +1,7 @@
 import {
   BadRequestException,
   ConflictException,
+  ForbiddenException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -10,6 +11,8 @@ import { normalizePhone, phoneSearchPart } from '../common/phone';
 import { LeadHistoryService } from '../lead-history/lead-history.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateLeadDto } from './dto/create-lead.dto';
+import { diffLead, LeadEdits } from '../lead-history/lead-changes';
+import { UpdateLeadDto } from './dto/update-lead.dto';
 import { UpdateStatusDto } from './dto/update-status.dto';
 import { canMove, isClosed, isWaiting } from './lead-rules';
 
@@ -112,11 +115,74 @@ export class LeadsService {
     const [updated] = await this.prisma.$transaction([
       this.prisma.lead.update({
         where: { id },
-        data: { status: dto.status, lostReason: dto.status === 'LOST' ? reason : null },
+        data: {
+          status: dto.status,
+          lostReason: dto.status === 'LOST' ? reason : null,
+          statusChangedAt: new Date(),
+        },
       }),
       this.history.entry(id, user.id, lead.status, dto.status),
     ]);
     return toLeadView(updated);
+  }
+
+  /** Edit the details of an open lead. Status has its own endpoint. */
+  async update(user: AuthUser, id: string, dto: UpdateLeadDto) {
+    const lead = await this.findVisible(user, id);
+
+    if (isClosed(lead.status)) {
+      throw new ConflictException('This lead is closed and cannot be edited');
+    }
+    if (dto.assignedToId !== undefined && user.role !== Role.OWNER) {
+      throw new ForbiddenException('Only the owner can change the assigned salesperson');
+    }
+
+    const edits: LeadEdits = {};
+    if (dto.customerName !== undefined) edits.customerName = dto.customerName.trim();
+    if (dto.source !== undefined) edits.source = dto.source;
+    if (dto.note !== undefined) edits.note = dto.note;
+    if (dto.expectedAmount !== undefined) edits.expectedAmount = dto.expectedAmount;
+
+    if (dto.phone !== undefined) {
+      const phone = normalizePhone(dto.phone);
+      if (!phone) {
+        throw new BadRequestException('phone is not a valid Bangladeshi mobile number');
+      }
+      const other = await this.prisma.lead.findUnique({ where: { phone } });
+      if (other && other.id !== id) {
+        throw new ConflictException('A lead with this phone number already exists');
+      }
+      edits.phone = phone;
+    }
+
+    if (dto.assignedToId !== undefined) {
+      const assignee = await this.prisma.user.findUnique({ where: { id: dto.assignedToId } });
+      if (!assignee || assignee.role !== Role.SALESPERSON) {
+        throw new BadRequestException('assignedToId must be a salesperson');
+      }
+      edits.assignedToId = assignee.id;
+    }
+
+    const changes = diffLead(lead, edits);
+    if (changes.length === 0) return toLeadView(lead);
+
+    try {
+      const [updated] = await this.prisma.$transaction([
+        this.prisma.lead.update({ where: { id }, data: edits }),
+        this.history.editEntries(id, user.id, changes),
+      ]);
+      return toLeadView(updated);
+    } catch (error) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
+        throw new ConflictException('A lead with this phone number already exists');
+      }
+      throw error;
+    }
+  }
+
+  async editsOf(user: AuthUser, id: string) {
+    await this.findVisible(user, id);
+    return this.history.editsOf(id);
   }
 
   async historyOf(user: AuthUser, id: string) {
