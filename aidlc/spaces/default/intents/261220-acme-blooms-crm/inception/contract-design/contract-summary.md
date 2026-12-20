@@ -10,8 +10,9 @@
 
 | # | Provider Unit | Consumer | Mechanism | Owner |
 |---|---|---|---|---|
-| C1 | u1-foundation, u2-leads, u3-dashboard | u4-web | Synchronous REST over HTTP, JSON, bearer token | The api units, file `docs/openapi.yaml` |
-| C2 | u1-foundation (schema) with u2-leads and u3-dashboard | The database | Shared schema (Prisma migrations) | u1-foundation |
+| C1 | u1-foundation, u2-leads, u3-dashboard | u4-web | Synchronous REST over HTTP, JSON, bearer token | The api units own the content; u5-platform ships the file `docs/openapi.yaml` |
+| C2 | u1-foundation (User), u2-leads (Lead, LeadHistory, LeadChange); u3-dashboard only reads | The database | Shared schema (Prisma migrations) | u1-foundation owns User; u2-leads owns the other three entities |
+| C3 | u1-foundation, u2-leads, u3-dashboard (api image) and u4-web (web image) | u5-platform (Docker Compose) | Health check `GET /health` (api) and `GET /login` (web), environment variables, seed users | u5-platform |
 
 Calls inside the api (u2-leads to the user list of u1, u3-dashboard to the lead and history rows) run in one process and one database, so they carry no separate contract.
 
@@ -21,7 +22,7 @@ Calls inside the api (u2-leads to the user list of u1, u3-dashboard to the lead 
 openapi: 3.0.3
 info: { title: Acme Blooms CRM API, version: 1.0.0 }
 paths:
-  /auth/login: { post: { summary: Log in, responses: { '200': token valid 8 hours and user, '401': wrong email or password } } }
+  /auth/login: { post: { summary: Log in, responses: { '201': token valid 8 hours and user, '400': invalid input, '401': wrong email or password } } }
   /users: { get: { summary: Owner-only user list, responses: { '200': users without passwords, '403': not an owner } } }
   /leads:
     get: { summary: List own leads (owner all), newest first, optional search by name or phone }
@@ -42,7 +43,7 @@ Response shape for every endpoint: success `{ "success": true, "data": ... }`; f
 
 ```yaml
 shared-schema:
-  owner: u1-foundation
+  owner: u1-foundation for User; u2-leads for Lead, LeadHistory and LeadChange
   entities:
     User: [id, name, email, passwordHash, role, createdAt]
     Lead: [id, customerName, phone (unique), source, note, expectedAmount (Decimal 12,2), status, lostReason, assignedToId, statusChangedAt, createdAt, updatedAt]
@@ -54,9 +55,21 @@ shared-schema:
     - an edit and its LeadChange rows are saved in one transaction
 ```
 
+## C3 Platform contract
+
+```yaml
+platform:
+  health: ["GET /health on the api returns 200 when the database answers", "GET /login on the web returns 200"]
+  environment: [DATABASE_URL, JWT_SECRET, JWT_EXPIRES_IN (8h), API_PORT, WEB_PORT, NEXT_PUBLIC_API_URL, SEED_ON_START, SEED_PASSWORD]
+  seed: ["one owner and two salespeople with the seed password from the environment", "sample leads; running the seed twice creates them once"]
+  secrets: only `.env.example` with fake values is committed
+```
+
+Also for C1: every protected endpoint can answer 401, and every endpoint that takes a lead id can answer 404; `error.message` is a string or a list of strings (validation errors). The web waits for the server's answer with no fixed time limit beyond the browser's own, and shows an error with Retry for reads.
+
 ## Contract ownership rules
 
-- The api units own `docs/openapi.yaml` and the Prisma schema; u4-web only consumes them.
+- The api units own the content of `docs/openapi.yaml` and the Prisma schema; u5-platform ships the file; u4-web only consumes them.
 - There is one version in this release. A new optional response field is an additive change and safe, because the web ignores unknown fields. A breaking change (renamed or removed field, new required input) changes the OpenAPI file and the web together.
 - A migration is written for every schema change.
 
