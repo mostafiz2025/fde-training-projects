@@ -61,6 +61,12 @@ describe('controllers pass the logged-in user to the services', () => {
     expect(stats).toHaveBeenCalledWith(user);
   });
 
+  it('DashboardController.activity calls the service with the user', () => {
+    const activity = jest.fn();
+    new DashboardController({ activity } as unknown as DashboardService).activity(user);
+    expect(activity).toHaveBeenCalledWith(user);
+  });
+
   it('UsersController.list calls the service', () => {
     const list = jest.fn();
     new UsersController({ list } as unknown as UsersService).list();

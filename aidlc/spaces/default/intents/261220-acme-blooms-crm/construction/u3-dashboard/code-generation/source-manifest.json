@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "stage": "code-generation",
+  "unit": "u3-dashboard",
+  "writes": [
+    { "path": "backend/src/dashboard/dashboard.service.ts" },
+    { "path": "backend/src/dashboard/dashboard.controller.ts" },
+    { "path": "backend/src/dashboard/dashboard.module.ts" },
+    { "path": "backend/src/dashboard/dashboard.service.spec.ts" },
+    { "path": "backend/src/controllers.spec.ts" }
+  ]
+}

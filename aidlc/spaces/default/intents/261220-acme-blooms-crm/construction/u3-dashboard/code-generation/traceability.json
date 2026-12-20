@@ -1,0 +1,104 @@
+{
+  "stage": "code-generation",
+  "unit": "u3-dashboard",
+  "upstream_ids": [
+    "AC6.1.1",
+    "AC6.1.2",
+    "AC6.2.1",
+    "NFR-U3.1",
+    "NFR2.6",
+    "NFR5.3",
+    "NFR10.2",
+    "NFR-U3.2",
+    "NFR-U3.3",
+    "NFR4.8",
+    "NFR-U3.4",
+    "NFR6.3",
+    "BR3.1",
+    "BR3.2",
+    "BR3.3",
+    "BR3.4"
+  ],
+  "coverage": [
+    {
+      "id": "AC6.1.1",
+      "status": "OK",
+      "target": "backend/src/dashboard/dashboard.service.ts"
+    },
+    {
+      "id": "AC6.1.2",
+      "status": "OK",
+      "target": "backend/src/dashboard/dashboard.service.ts"
+    },
+    {
+      "id": "AC6.2.1",
+      "status": "OK",
+      "target": "backend/src/dashboard/dashboard.service.ts"
+    },
+    {
+      "id": "NFR-U3.1",
+      "status": "OK",
+      "target": "backend/src/dashboard/dashboard.service.ts"
+    },
+    {
+      "id": "NFR2.6",
+      "status": "OK",
+      "target": "backend/src/dashboard/dashboard.controller.ts"
+    },
+    {
+      "id": "NFR5.3",
+      "status": "OK",
+      "target": "backend/prisma/seed.ts"
+    },
+    {
+      "id": "NFR10.2",
+      "status": "OK",
+      "target": "backend/src/dashboard/dashboard.service.ts"
+    },
+    {
+      "id": "NFR-U3.2",
+      "status": "OK",
+      "target": "backend/src/dashboard/dashboard.service.ts"
+    },
+    {
+      "id": "NFR-U3.3",
+      "status": "OK",
+      "target": "backend/src/dashboard/dashboard.service.ts"
+    },
+    {
+      "id": "NFR4.8",
+      "status": "OK",
+      "target": "backend/src/common/all-exceptions.filter.ts"
+    },
+    {
+      "id": "NFR-U3.4",
+      "status": "OK",
+      "target": "backend/src/common/all-exceptions.filter.ts"
+    },
+    {
+      "id": "NFR6.3",
+      "status": "OK",
+      "target": "backend/package.json"
+    },
+    {
+      "id": "BR3.1",
+      "status": "OK",
+      "target": "backend/src/dashboard/dashboard.service.ts"
+    },
+    {
+      "id": "BR3.2",
+      "status": "OK",
+      "target": "backend/src/dashboard/dashboard.service.ts"
+    },
+    {
+      "id": "BR3.3",
+      "status": "OK",
+      "target": "backend/src/dashboard/dashboard.service.ts"
+    },
+    {
+      "id": "BR3.4",
+      "status": "OK",
+      "target": "backend/src/dashboard/dashboard.service.ts"
+    }
+  ]
+}
