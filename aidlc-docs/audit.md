@@ -20,6 +20,7 @@ Every entry is a real step from the git history or a real command run. Times are
 | 14 | Lead editing and edit history added (backend, screens, docs) | commits `feat: add lead editing...` |
 | 15 | Screens redone from `acme-blooms-crm-design.md` (Tailwind, Lucide, sidebar, Pipeline and Users pages) and Recent Activity endpoint added; backend 135 tests, frontend 23 tests | commits `feat: apply the Acme Blooms design...`, `feat: add the recent activity feed...` |
 | 16 | Fresh clone check after these changes: `make install`, `make test` (135 + 23 tests pass) and `make lint` all passed | command output |
+| 17 | AI-DLC Inception phase finished: domain design, units generation, contract design and delivery planning ran with approval at each gate; Construction started and was stopped at the first Unit (functional design for u1-foundation) because time ran out | `aidlc/spaces/default/intents/261220-acme-blooms-crm/inception/` |
 
 ## Decisions
 

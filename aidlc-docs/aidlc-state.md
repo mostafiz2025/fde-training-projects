@@ -27,4 +27,4 @@ Last updated: 2026-12-20
 
 ## Honest note
 
-AI-DLC ran four of its 14 stages with an approval at each gate (practices discovery, requirements analysis, user stories, refined mockups). The remaining stages (domain design to build and test) were not run because of the time limit; their content (design, plan, code, tests) was produced earlier from the brief and the BMAD documents and is recorded in `audit.md`.
+AI-DLC ran eight of its 14 stages with an approval at each gate: the whole Inception phase (practices discovery, requirements analysis, user stories, refined mockups, domain design, units generation, contract design, delivery planning). The six Construction stages (functional design to build and test) were not run because of the time limit; the design, plan, code and tests were produced earlier from the brief and the BMAD documents and are recorded in `audit.md`.
