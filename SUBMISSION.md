@@ -2,7 +2,7 @@
 
 ## What was built
 
-All eight requirements of the brief work end to end: record a lead, block duplicate phones (any typed format), move leads New, Proposal sent, Won or Lost (Lost needs a reason, closed leads cannot move), search by name or phone, salesperson/owner access, the 7-day Waiting flag, per-step counts and totals, and a status history with who and when.
+All eight requirements of the brief work end to end, plus lead editing (decided during requirements analysis: owner or the lead's salesperson edits open leads, every edit is kept): record a lead, block duplicate phones (any typed format), move leads New, Proposal sent, Won or Lost (Lost needs a reason, closed leads cannot move), search by name or phone, salesperson/owner access, the 7-day Waiting flag, per-step counts and totals, and a status history with who and when.
 
 - API: NestJS, JWT login, global auth and role guards, one response shape, Prisma with PostgreSQL. Status change and its history row are saved in one transaction. Money is `Decimal(12,2)`, phone is unique in both the app and the database.
 - Web: Next.js screens for login, dashboard, lead list with search, new lead, and lead detail with history.
@@ -15,8 +15,8 @@ See `README.md`. In short: `cp .env.example .env`, `docker compose up --build`; 
 ## How it was checked
 
 - `make install && make test && make lint` pass on a fresh clone.
-- Backend: 8 suites, 108 tests, about 99% line coverage (threshold 80%). Tests are named after the business rules (phone formats, closed lead is immutable, lost needs a reason, 7-day boundary, salesperson cannot open another's lead).
-- Frontend: 18 tests, 100% coverage of the tested modules; ESLint, Stylelint and Prettier report nothing; `next build` succeeds.
+- Backend: 10 suites, 132 tests, about 99% line coverage (threshold 80%). Tests are named after the business rules (phone formats, closed lead is immutable, lost needs a reason, 7-day boundary, salesperson cannot open another's lead).
+- Frontend: 23 tests, 100% coverage of the tested modules; ESLint, Stylelint and Prettier report nothing; `next build` succeeds.
 - Docker Compose was started from a clean database; migration applied, login worked, a lead was created, a duplicate phone returned 409, an invalid step jump returned 400, and the dashboard returned per-status totals.
 
 ## Documents

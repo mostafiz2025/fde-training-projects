@@ -68,6 +68,30 @@ paths:
         '200': { description: Lead, content: { application/json: { schema: { $ref: '#/components/schemas/LeadResponse' } } } }
         '401': { $ref: '#/components/responses/Error' }
         '404': { $ref: '#/components/responses/Error' }
+    patch:
+      summary: Edit the details of an open lead (status is not accepted here)
+      description: A salesperson edits their own leads; the owner edits any lead and may send assignedToId. The phone is normalised and checked for duplicates again. Won and Lost leads cannot be edited. One edit row is written for every field that really changed.
+      parameters: [{ $ref: '#/components/parameters/LeadId' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UpdateLead' }
+      responses:
+        '200': { description: Updated lead, content: { application/json: { schema: { $ref: '#/components/schemas/LeadResponse' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+  /leads/{id}/edits:
+    get:
+      summary: Edit history of a lead, oldest first
+      parameters: [{ $ref: '#/components/parameters/LeadId' }]
+      responses:
+        '200': { description: One row per edited field, content: { application/json: { schema: { $ref: '#/components/schemas/EditsResponse' } } } }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
   /leads/{id}/status:
     patch:
       summary: Move a lead one step (NEW to PROPOSAL_SENT, then WON or LOST)
@@ -148,6 +172,32 @@ components:
         note: { type: string, maxLength: 1000 }
         expectedAmount: { type: string, example: '50000.00' }
         assignedToId: { type: string, format: uuid, description: Owner only; a salesperson's own leads always belong to them }
+    UpdateLead:
+      type: object
+      description: At least one field. Status is not accepted.
+      properties:
+        customerName: { type: string, maxLength: 120 }
+        phone: { type: string, example: 01812-345678 }
+        source: { type: string, enum: [PHONE, FACEBOOK, WEBSITE] }
+        note: { type: string, maxLength: 1000 }
+        expectedAmount: { type: string, example: '60000.00' }
+        assignedToId: { type: string, format: uuid, description: Owner only; must be a salesperson }
+    EditsResponse:
+      type: object
+      properties:
+        success: { type: boolean }
+        data:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: string, format: uuid }
+              leadId: { type: string, format: uuid }
+              field: { type: string, enum: [customerName, phone, source, note, expectedAmount, assignedToId] }
+              oldValue: { type: string, nullable: true }
+              newValue: { type: string, nullable: true }
+              changedAt: { type: string, format: date-time }
+              changedBy: { type: object }
     UpdateStatus:
       type: object
       required: [status]
@@ -166,7 +216,8 @@ components:
         status: { type: string, enum: [NEW, PROPOSAL_SENT, WON, LOST] }
         lostReason: { type: string, nullable: true }
         assignedToId: { type: string, format: uuid }
-        isWaiting: { type: boolean, description: Open lead with no change for 7 days or more }
+        statusChangedAt: { type: string, format: date-time, description: Last status move, or creation }
+        isWaiting: { type: boolean, description: Open lead with no status change for 7 days or more }
         createdAt: { type: string, format: date-time }
         updatedAt: { type: string, format: date-time }
     LeadResponse:
