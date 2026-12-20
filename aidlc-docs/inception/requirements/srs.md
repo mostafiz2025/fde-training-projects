@@ -41,7 +41,7 @@ Status: Draft for approval
 | NFR4 | One consistent response shape: `{ "success": true, "data": ... }` or `{ "success": false, "error": { "statusCode", "message" } }`, produced by a global interceptor and exception filter |
 | NFR5 | Secrets come from environment variables; `.env.example` holds fake values; no real `.env` in git |
 | NFR6 | `make install && make test` pass on a fresh clone and print a coverage report; linters report nothing |
-| NFR7 | `docker compose up` starts database, API and web; the API waits for a healthy database; migrations and seed data run through documented `make` targets |
+| NFR7 | `docker compose up` starts database, API and web; the API waits for a healthy database; the API container applies migrations on start and loads demo data when `SEED_ON_START=true` (`make migrate` and `make seed` exist for local runs) |
 | NFR8 | An OpenAPI file (`docs/openapi.yaml`) describes every endpoint |
 | NFR9 | The web interface is responsive (usable from phone width) |
 
