@@ -1,4 +1,6 @@
 {
+  "stage": "code-generation",
+  "unit": "u1-foundation",
   "writes": [
     { "path": "backend/src/auth/auth.service.ts" },
     { "path": "backend/src/auth/auth.controller.ts" },
