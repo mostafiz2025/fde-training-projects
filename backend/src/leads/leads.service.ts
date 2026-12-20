@@ -1,0 +1,135 @@
+import {
+  BadRequestException,
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { Lead, Prisma, Role } from '@prisma/client';
+import { AuthUser } from '../common/auth.types';
+import { normalizePhone, phoneSearchPart } from '../common/phone';
+import { LeadHistoryService } from '../lead-history/lead-history.service';
+import { PrismaService } from '../prisma/prisma.service';
+import { CreateLeadDto } from './dto/create-lead.dto';
+import { UpdateStatusDto } from './dto/update-status.dto';
+import { canMove, isClosed, isWaiting } from './lead-rules';
+
+/** A lead as the API returns it: money as a string, plus the Waiting flag. */
+export function toLeadView(lead: Lead, now: Date = new Date()) {
+  return {
+    ...lead,
+    expectedAmount: lead.expectedAmount.toString(),
+    isWaiting: isWaiting(lead, now),
+  };
+}
+
+@Injectable()
+export class LeadsService {
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly history: LeadHistoryService,
+  ) {}
+
+  async create(user: AuthUser, dto: CreateLeadDto) {
+    const phone = normalizePhone(dto.phone);
+    if (!phone) {
+      throw new BadRequestException('phone is not a valid Bangladeshi mobile number');
+    }
+
+    let assignedToId = user.id;
+    if (user.role === Role.OWNER) {
+      if (!dto.assignedToId) {
+        throw new BadRequestException('assignedToId is required: choose a salesperson');
+      }
+      const assignee = await this.prisma.user.findUnique({ where: { id: dto.assignedToId } });
+      if (!assignee || assignee.role !== Role.SALESPERSON) {
+        throw new BadRequestException('assignedToId must be a salesperson');
+      }
+      assignedToId = assignee.id;
+    }
+
+    const existing = await this.prisma.lead.findUnique({ where: { phone } });
+    if (existing) {
+      throw new ConflictException('A lead with this phone number already exists');
+    }
+
+    try {
+      const lead = await this.prisma.lead.create({
+        data: {
+          customerName: dto.customerName.trim(),
+          phone,
+          source: dto.source,
+          note: dto.note ?? null,
+          expectedAmount: dto.expectedAmount,
+          assignedToId,
+        },
+      });
+      return toLeadView(lead);
+    } catch (error) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
+        throw new ConflictException('A lead with this phone number already exists');
+      }
+      throw error;
+    }
+  }
+
+  async list(user: AuthUser, search?: string) {
+    const where: Prisma.LeadWhereInput = {};
+    if (user.role === Role.SALESPERSON) where.assignedToId = user.id;
+
+    const text = search?.trim();
+    if (text) {
+      const phonePart = phoneSearchPart(text);
+      where.OR = [{ customerName: { contains: text, mode: 'insensitive' } }];
+      if (phonePart) where.OR.push({ phone: { contains: phonePart } });
+    }
+
+    const leads = await this.prisma.lead.findMany({
+      where,
+      orderBy: { createdAt: 'desc' },
+    });
+    const now = new Date();
+    return leads.map((lead) => toLeadView(lead, now));
+  }
+
+  async findOne(user: AuthUser, id: string) {
+    return toLeadView(await this.findVisible(user, id));
+  }
+
+  async changeStatus(user: AuthUser, id: string, dto: UpdateStatusDto) {
+    const lead = await this.findVisible(user, id);
+
+    if (isClosed(lead.status)) {
+      throw new ConflictException('This lead is closed and cannot be changed');
+    }
+    if (!canMove(lead.status, dto.status)) {
+      throw new BadRequestException(`A lead cannot move from ${lead.status} to ${dto.status}`);
+    }
+    const reason = dto.lostReason?.trim();
+    if (dto.status === 'LOST' && !reason) {
+      throw new BadRequestException('lostReason is required when a lead is Lost');
+    }
+
+    const [updated] = await this.prisma.$transaction([
+      this.prisma.lead.update({
+        where: { id },
+        data: { status: dto.status, lostReason: dto.status === 'LOST' ? reason : null },
+      }),
+      this.history.entry(id, user.id, lead.status, dto.status),
+    ]);
+    return toLeadView(updated);
+  }
+
+  async historyOf(user: AuthUser, id: string) {
+    await this.findVisible(user, id);
+    return this.history.forLead(id);
+  }
+
+  /** The lead, or 404 when it does not exist or belongs to another salesperson. */
+  private async findVisible(user: AuthUser, id: string): Promise<Lead> {
+    const lead = await this.prisma.lead.findUnique({ where: { id } });
+    if (!lead || (user.role === Role.SALESPERSON && lead.assignedToId !== user.id)) {
+      throw new NotFoundException('Lead not found');
+    }
+    return lead;
+  }
+}
