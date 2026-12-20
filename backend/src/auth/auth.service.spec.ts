@@ -43,7 +43,7 @@ describe('AuthService.login', () => {
   it('login_wrong_password: a wrong password is 401 and no token', async () => {
     const { jwt, service } = await setup();
     await expect(service.login('karim@acmeblooms.test', 'wrong')).rejects.toThrow(
-      UnauthorizedException,
+      new UnauthorizedException('Invalid email or password'),
     );
     expect(jwt.signAsync).not.toHaveBeenCalled();
   });
@@ -51,7 +51,13 @@ describe('AuthService.login', () => {
   it('login_unknown_email: an unknown email is 401', async () => {
     const { service } = await setup();
     await expect(service.login('nobody@acmeblooms.test', 'Password@123')).rejects.toThrow(
-      UnauthorizedException,
+      new UnauthorizedException('Invalid email or password'),
     );
+  });
+
+  it('login_email_case_insensitive: capital letters and surrounding spaces in the email still match', async () => {
+    const { service } = await setup();
+    const result = await service.login('  Karim@AcmeBlooms.test ', 'Password@123');
+    expect(result.user.email).toBe('karim@acmeblooms.test');
   });
 });
