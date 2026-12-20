@@ -17,7 +17,7 @@
 
 ## U1 u1-foundation
 
-Components: AuthComponent, UsersComponent. Delivers the database schema for User, the login with an 8-hour token, the global authentication guard and roles guard, the owner-only user list, and the one response and error shape. Deployment: part of the api image. This is the first working slice: with it a seeded user can log in. Likely folders: `backend/src/auth`, `backend/src/users`, `backend/src/common`, `backend/prisma`.
+Components: AuthComponent, UsersComponent. Delivers the database schema for User, the login with an 8-hour token, the global authentication guard and roles guard, the owner-only user list, and the one response and error shape. Deployment: part of the api image. With it a seeded user can log in. Likely folders: `backend/src/auth`, `backend/src/users`, `backend/src/common`, `backend/prisma`.
 
 ## U2 u2-leads
 
@@ -25,7 +25,7 @@ Components: LeadsComponent, LeadHistoryComponent. Delivers lead create, read, se
 
 ## U3 u3-dashboard
 
-Component: DashboardComponent. Delivers count and exact total per status and the recent activity feed. Deployment: part of the api image. Likely folder: `backend/src/dashboard`.
+Component: DashboardComponent. Delivers count and exact total per status and the recent activity feed (the latest 10 status moves and edits; added with the dashboard design, it is built). Deployment: part of the api image. Likely folder: `backend/src/dashboard`.
 
 ## U4 u4-web
 

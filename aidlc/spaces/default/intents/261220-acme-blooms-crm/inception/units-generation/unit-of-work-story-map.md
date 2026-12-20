@@ -42,7 +42,7 @@ Every story is built by the unit named; stories with a screen also name u4-web, 
 
 ## Coverage
 
-All 30 stories (US1.1 to US7.6) have a row, and every unit appears on at least one row. Implementation order inside each unit follows its stories in numeric order.
+All 30 stories (US1.1 to US7.6) have a row, and every unit appears on at least one row.
 
 ## Assumptions & Open Questions
 

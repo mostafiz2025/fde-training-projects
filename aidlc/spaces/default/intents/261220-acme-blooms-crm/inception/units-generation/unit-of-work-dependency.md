@@ -11,6 +11,7 @@
 graph TD
   U2[u2-leads] --> U1[u1-foundation]
   U3[u3-dashboard] --> U1
+  U3 --> U2
   U4[u4-web] --> U1
   U4 --> U2
   U4 --> U3
@@ -20,7 +21,7 @@ graph TD
   U5 --> U4
 ```
 
-Text fallback: u2-leads and u3-dashboard depend on u1-foundation; u4-web depends on u1, u2 and u3; u5-platform depends on all four.
+Text fallback: u2-leads depends on u1-foundation; u3-dashboard depends on u1-foundation and u2-leads; u4-web depends on u1, u2 and u3; u5-platform depends on all four.
 
 ```yaml
 units:
@@ -35,13 +36,14 @@ units:
   - name: u3-dashboard
     kind: service
     repos: [backend]
-    depends_on: [u1-foundation]
+    depends_on: [u1-foundation, u2-leads]
   - name: u4-web
     kind: ui
     repos: [frontend]
     depends_on: [u1-foundation, u2-leads, u3-dashboard]
   - name: u5-platform
     kind: packaging
+    repos: [., docs]
     depends_on: [u1-foundation, u2-leads, u3-dashboard, u4-web]
 ```
 
@@ -54,11 +56,7 @@ units:
 
 ## Parallel work
 
-u2-leads and u3-dashboard have no edge between them and can be built at the same time.
-
-## First working slice
-
-u1-foundation is the first unit in the order: with the schema, seed and login a seeded user can sign in, and the health check answers, before any later unit exists.
+No two units are independent of each other except where the graph shows no path: u3-dashboard reads what u2-leads writes, so it comes after it. Build order is chosen in Delivery Planning, not here.
 
 ## Assumptions & Open Questions
 
