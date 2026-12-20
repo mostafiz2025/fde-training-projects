@@ -3,6 +3,7 @@
 ## Sources
 
 - Initial description: build the Acme Blooms Leads and Pipeline CRM. [desc]
+- `requirements.md` (FR1 to FR17, NFR1 to NFR10), `components.md` and `unit-of-work.md` give the scope each Bolt covers.
 - [Q1] thin slice first, then by value; [Q2] one Bolt per Unit of Work, one after another; `unit-of-work-dependency.md`; `team-practices.md` (walking skeleton on, test-after). [scope]
 
 A Bolt is one build pass over a piece of the work, ending in something that runs. The walking skeleton is the smallest working slice through the whole system.
