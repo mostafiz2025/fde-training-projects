@@ -8,7 +8,7 @@ export class UsersService {
   /** Users without their password hash. */
   list() {
     return this.prisma.user.findMany({
-      select: { id: true, name: true, email: true, role: true, createdAt: true },
+      select: { id: true, name: true, email: true, role: true },
       orderBy: { name: 'asc' },
     });
   }

@@ -13,7 +13,6 @@ describe('UsersService.list', () => {
       name: true,
       email: true,
       role: true,
-      createdAt: true,
     });
   });
 });

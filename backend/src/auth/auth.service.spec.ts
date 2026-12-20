@@ -61,3 +61,20 @@ describe('AuthService.login', () => {
     expect(result.user.email).toBe('karim@acmeblooms.test');
   });
 });
+
+describe('LoginDto and the signing secret', () => {
+  it('login_email_spaces_over_http: the DTO trims surrounding spaces so the email passes validation', async () => {
+    const { plainToInstance } = await import('class-transformer');
+    const { validate } = await import('class-validator');
+    const { LoginDto } = await import('./login.dto');
+    const dto = plainToInstance(LoginDto, { email: ' karim@acmeblooms.test ', password: 'x' });
+    expect(await validate(dto)).toHaveLength(0);
+    expect(dto.email).toBe('karim@acmeblooms.test');
+  });
+
+  it('jwt_secret_required: the api refuses to start without JWT_SECRET', async () => {
+    const { jwtSecret } = await import('./auth.module');
+    expect(() => jwtSecret({})).toThrow('JWT_SECRET is not set');
+    expect(jwtSecret({ JWT_SECRET: 's3cret' })).toBe('s3cret');
+  });
+});

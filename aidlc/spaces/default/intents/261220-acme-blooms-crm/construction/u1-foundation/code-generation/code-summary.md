@@ -24,7 +24,7 @@ Two existing files were changed after the code review: `backend/src/auth/auth.se
 
 ## Test result
 
-The unit-scoped command ran before the fix: 4 suites, 35 tests passed. After the fix the whole backend suite ran: 10 suites, 136 tests passed. Coverage of `auth.service.ts` and `users.service.ts` is 100%. The 80% floor is checked for the whole backend by `make test` (earlier full run: 135 tests passed, about 99% lines); the unit-scoped run shows a lower global percentage only because it runs part of the suite. The floor was not changed.
+The unit-scoped command ran before the fix: 4 suites, 35 tests passed. After the review fixes the whole backend suite ran with `npx jest` on 2026-12-20: 10 suites, 138 tests passed. Coverage of `auth.service.ts` and `users.service.ts` is 100%. The 80% floor is checked for the whole backend by `make test` (earlier full run: 135 tests passed, about 99% lines); the unit-scoped run shows a lower global percentage only because it runs part of the suite. The floor was not changed.
 
 ## How to run
 
@@ -33,3 +33,11 @@ The unit-scoped command ran before the fix: 4 suites, 35 tests passed. After the
 ## Assumptions & Open Questions
 
 - Open questions: None.
+
+## Changes made after the code review
+
+- BR1.1: the email is trimmed in `LoginDto` (so surrounding spaces pass validation over HTTP) and trimmed and lowercased in `AuthService.login`.
+- BR1.2: the refusal message is exactly "Invalid email or password"; an unknown email now compares against a dummy hash so both failures take the same time.
+- NFR5.1: the built-in fallback signing secret was removed from `auth.module.ts`; the api refuses to start without `JWT_SECRET` (`jwtSecret()`).
+- BR1.4: the user list no longer returns `createdAt`.
+- New tests: `login_email_case_insensitive`, `login_email_spaces_over_http`, `jwt_secret_required`; the refusal message is asserted.
