@@ -24,7 +24,7 @@ Format: As a persona, I want a goal, so that a benefit. Criteria use Given / Whe
 
 ### US1.2 Owner-only user list
 
-**As a** owner, **I want to** list the users, **so that** I can pick a salesperson for a lead.
+**As an** owner, **I want to** list the users, **so that** I can pick a salesperson for a lead.
 
 - **Priority:** Must Have
 - **Traces to:** FR14
@@ -60,7 +60,7 @@ Format: As a persona, I want a goal, so that a benefit. Criteria use Given / Whe
 
 ### US2.2 Owner assigns a salesperson
 
-**As a** owner, **I want to** choose the salesperson when I create a lead, **so that** every lead has one owner of the work.
+**As an** owner, **I want to** choose the salesperson when I create a lead, **so that** every lead has one owner of the work.
 
 - **Priority:** Must Have
 - **Traces to:** FR2
@@ -132,7 +132,7 @@ Format: As a persona, I want a goal, so that a benefit. Criteria use Given / Whe
 
 ### US3.3 Owner edits and reassigns
 
-**As a** owner, **I want to** edit any open lead and move it to another salesperson, **so that** work can be rebalanced.
+**As an** owner, **I want to** edit any open lead and move it to another salesperson, **so that** work can be rebalanced.
 
 - **Priority:** Should Have
 - **Traces to:** FR16, FR16.1
@@ -144,7 +144,7 @@ Format: As a persona, I want a goal, so that a benefit. Criteria use Given / Whe
 
 ### US3.4 Closed leads cannot be edited
 
-**As a** owner, **I want to** Won and Lost leads to stay as they were, **so that** the result is trustworthy.
+**As an** owner, **I want to** Won and Lost leads to stay as they were, **so that** the result is trustworthy.
 
 - **Priority:** Should Have
 - **Traces to:** FR7, FR16
@@ -155,7 +155,7 @@ Format: As a persona, I want a goal, so that a benefit. Criteria use Given / Whe
 
 ### US3.5 Edit history
 
-**As a** owner, **I want to** see who changed which field, from what, to what, and when, **so that** mistakes can be traced.
+**As an** owner, **I want to** see who changed which field, from what, to what, and when, **so that** mistakes can be traced.
 
 - **Priority:** Should Have
 - **Traces to:** FR17
@@ -200,7 +200,7 @@ Format: As a persona, I want a goal, so that a benefit. Criteria use Given / Whe
 
 ### US4.4 Disallowed moves refused
 
-**As a** owner, **I want to** only allowed moves to be possible, **so that** the pipeline cannot be skipped.
+**As an** owner, **I want to** only allowed moves to be possible, **so that** the pipeline cannot be skipped.
 
 - **Priority:** Must Have
 - **Traces to:** FR5
@@ -212,7 +212,7 @@ Format: As a persona, I want a goal, so that a benefit. Criteria use Given / Whe
 
 ### US4.5 Closed leads are frozen
 
-**As a** owner, **I want to** Won and Lost leads never to change, **so that** closed deals stay closed.
+**As an** owner, **I want to** Won and Lost leads never to change, **so that** closed deals stay closed.
 
 - **Priority:** Must Have
 - **Traces to:** FR7
@@ -223,7 +223,7 @@ Format: As a persona, I want a goal, so that a benefit. Criteria use Given / Whe
 
 ### US4.6 One history row per status change
 
-**As a** owner, **I want to** every status change recorded exactly once, **so that** the history can be trusted.
+**As an** owner, **I want to** every status change recorded exactly once, **so that** the history can be trusted.
 
 - **Priority:** Must Have
 - **Traces to:** FR8
@@ -276,7 +276,7 @@ Format: As a persona, I want a goal, so that a benefit. Criteria use Given / Whe
 
 ### US6.1 Owner dashboard
 
-**As a** owner, **I want to** see the number of leads and the total amount for each step, **so that** I know how much money is coming.
+**As an** owner, **I want to** see the number of leads and the total amount for each step, **so that** I know how much money is coming.
 
 - **Priority:** Must Have
 - **Traces to:** FR13, NFR10
@@ -346,7 +346,7 @@ Format: As a persona, I want a goal, so that a benefit. Criteria use Given / Whe
 - **Traces to:** NFR4
 - **INVEST:** independent of other stories except through shared data; valuable; testable by the criteria below.
 
-- **AC7.5.1:** **Given** any request, **when** it succeeds, **then** the body is `success: true` with `data`; when it fails, `success: false` with `statusCode` and `message` (`response_shape_consistent`).
+- **AC7.5.1:** **Given** any request, **when** it succeeds, **then** the body is `success: true` with `data`; when it fails, `success: false` with `error.statusCode` and `error.message` (`response_shape_consistent`).
 
 ### US7.6 Screens work on a phone
 
