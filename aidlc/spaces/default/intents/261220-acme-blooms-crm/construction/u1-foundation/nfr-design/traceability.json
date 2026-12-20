@@ -1,0 +1,80 @@
+{
+  "stage": "nfr-design",
+  "unit": "u1-foundation",
+  "upstream_ids": [
+    "NFR4.2",
+    "NFR4.3",
+    "NFR1.1",
+    "NFR1.2",
+    "NFR1.3",
+    "NFR2.1",
+    "NFR3.1",
+    "NFR5.1",
+    "NFR4.1",
+    "NFR7.2",
+    "NFR7.1",
+    "NFR7.3"
+  ],
+  "coverage": [
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "performance-design: indexed read, no cache"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "performance-design: PasswordHasher cost 10"
+    },
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "security-design: answer carries no password data"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "security-design: one 401 path"
+    },
+    {
+      "id": "NFR1.3",
+      "status": "OK",
+      "target": "security-design: signed token, secret from environment, 8 hours"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "security-design: AuthGuard and RolesGuard"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "security-design: ValidationPipe"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "security-design: secrets from environment"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "security-design: ExceptionFilter and ResponseWrapper"
+    },
+    {
+      "id": "NFR7.2",
+      "status": "OK",
+      "target": "scalability-design: one container, stateless api"
+    },
+    {
+      "id": "NFR7.1",
+      "status": "OK",
+      "target": "reliability-design: wait for healthy database, migrate, seed"
+    },
+    {
+      "id": "NFR7.3",
+      "status": "OK",
+      "target": "reliability-design: ExceptionFilter logs every error"
+    }
+  ]
+}
