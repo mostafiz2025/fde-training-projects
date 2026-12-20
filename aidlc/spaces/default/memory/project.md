@@ -58,11 +58,17 @@
 <!-- Format: - NEVER [behavior] (affirmed [date]) -->
 <!-- Example: - NEVER throw exceptions across service layer boundaries (affirmed 2026-05-17) -->
 
+- NEVER add a `Co-Authored-By` line to any commit message. (affirmed 2026-12-20)
+
+- NEVER commit secrets, passwords, tokens, or real `.env` files. (affirmed 2026-12-20)
+
 ## Mandated
 
 <!-- Populated by practices-discovery affirmation gate. -->
 <!-- Format: - ALWAYS [behavior] (affirmed [date]) -->
 <!-- Example: - ALWAYS use Result<T,E> for fallible operations in service layer (affirmed 2026-05-17) -->
+
+- ALWAYS keep secrets out of git: commit only `.env.example` with placeholder values, never real credentials. (affirmed 2026-12-20)
 
 ## Corrections
 

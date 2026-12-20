@@ -15,3 +15,5 @@
 - 2026-12-20T00:00:00Z — Interpretations: treated the person's course constraints as proposals except no-Co-Authored-By and no-secrets, which they stated as hard rules.
 - 2026-12-20T00:00:00Z — Tradeoffs: proposed test-after (org default) but flagged tdd/bdd as plausible given the well-defined business rules.
 - 2026-12-20T00:00:00Z — Open questions: PR vs direct push; skeleton yes/no; coverage floor; CI workflow wanted; migration and seed execution; local-only deployment confirmation.
+- 2026-12-20T14:02:04Z — Interpretations: all six interview answers were A; converted every "Proposal (confirm)" into an affirmed statement in team-practices.md.
+- 2026-12-20T14:02:04Z — Tradeoffs: kept discovered-rules.md limited to the two person-stated hard constraints (no Co-Authored-By, no secrets in git); other items stay as practices, not Mandated/Forbidden.

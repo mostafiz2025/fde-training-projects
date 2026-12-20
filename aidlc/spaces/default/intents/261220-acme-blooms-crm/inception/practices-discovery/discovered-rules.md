@@ -1,6 +1,6 @@
 # Discovered Rules
 
-Only constraints the person stated as hard rules are listed. Everything else is a proposal in `team-practices.md`.
+Only constraints the person stated as hard rules are listed. Everything else is in `team-practices.md`.
 
 ## Mandated
 
