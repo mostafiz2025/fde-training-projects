@@ -135,6 +135,8 @@ describe('api helpers', () => {
       await api.changeStatus('t', 'id1', 'LOST', 'Too expensive');
       await api.changeStatus('t', 'id1', 'WON');
       await api.history('t', 'id1');
+      await api.updateLead('t', 'id1', { note: 'call back' });
+      await api.edits('t', 'id1');
       await api.stats('t');
     } finally {
       globalThis.fetch = original;
@@ -149,6 +151,8 @@ describe('api helpers', () => {
       'PATCH /leads/id1/status',
       'PATCH /leads/id1/status',
       'GET /leads/id1/history',
+      'PATCH /leads/id1',
+      'GET /leads/id1/edits',
       'GET /dashboard/stats',
     ]);
   });
