@@ -24,14 +24,18 @@
 | PostgreSQL 16 | database | One instance, named volume, `pg_isready` health check | Holds users, leads and history |
 | api container | compute | Built from `backend/Dockerfile`, waits for a healthy database, migrates, optionally seeds | Shared by u1 to u3 |
 
+| web container | compute (u4-web) | Built from `frontend/Dockerfile`, published on the web port, health check `/login` | Not part of u1-foundation; listed because it runs in the same Compose file |
+
 No cache, queue, search, CDN, DNS or load balancer is used.
 
 ## Shared Infrastructure
 
 | Shared Resource | Owner Unit | Consumer Units | Access Boundary |
 |---|---|---|---|
-| PostgreSQL database | u1-foundation | u2-leads, u3-dashboard | Only the api reaches it, through one connection setting |
+| PostgreSQL database | u1-foundation | u2-leads, u3-dashboard | The api reaches it through one connection setting; the database port is also published to the host for local inspection |
 | api container image | u1-foundation | u2-leads, u3-dashboard | One image, one process |
+
+Data: the named volume `db-data` keeps data across restarts; `docker compose down -v` deletes it, and no backup is made (demo data can be reloaded by the seed). Compose sets no restart policy, so an unhealthy api is not restarted automatically.
 
 Environment variables the api reads: `DATABASE_URL`, the signing secret, the token lifetime (8h), the port and the seed settings. Only `.env.example` with fake values is committed.
 

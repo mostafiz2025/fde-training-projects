@@ -13,7 +13,13 @@
     "NFR4.1",
     "NFR7.2",
     "NFR7.1",
-    "NFR7.3"
+    "NFR7.3",
+    "NFR7.4",
+    "NFR4.4",
+    "NFR6.1",
+    "NFR1.4",
+    "NFR1.5",
+    "NFR7.5"
   ],
   "coverage": [
     {
@@ -75,6 +81,36 @@
       "id": "NFR7.3",
       "status": "OK",
       "target": "monitoring-design: logs from the container output"
+    },
+    {
+      "id": "NFR7.4",
+      "status": "OK",
+      "target": "infrastructure-specification: /health is the api Compose health check"
+    },
+    {
+      "id": "NFR4.4",
+      "status": "OK",
+      "target": "monitoring-design: failed requests in the container log"
+    },
+    {
+      "id": "NFR6.1",
+      "status": "N/A",
+      "target": "build rule realised in code generation, no infrastructure"
+    },
+    {
+      "id": "NFR1.4",
+      "status": "N/A",
+      "target": "library choice, no infrastructure"
+    },
+    {
+      "id": "NFR1.5",
+      "status": "N/A",
+      "target": "library choice, no infrastructure"
+    },
+    {
+      "id": "NFR7.5",
+      "status": "OK",
+      "target": "infrastructure-specification: PostgreSQL 16 database container with migrations on start"
     }
   ]
 }
