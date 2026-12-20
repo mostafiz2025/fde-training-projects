@@ -37,10 +37,11 @@ Acme Blooms needs one place where every customer enquiry is recorded, owned by o
 | BR3 | Pipeline: New, Proposal Sent, Won, Lost. New moves to Proposal Sent; Proposal Sent moves to Won or Lost; Lost needs a reason; Won and Lost are closed and cannot be changed or reopened | 4.3, 10 |
 | BR4 | Search leads by customer name or phone, newest first | 4.4 |
 | BR5 | Two roles. Owner sees all leads and statistics. Salesperson sees and manages only their own leads. Enforced on the backend | 4.5, 10 |
-| BR6 | Every lead shows its creation date; a lead not updated for 7 days is marked Waiting | 4.6, 10 |
+| BR6 | Every lead shows its creation date; a lead with no status change (or creation) for 7 days is marked Waiting; editing details does not reset this | 4.6, 10 |
 | BR7 | Dashboard: for each stage, the number of leads and the total expected amount in BDT, respecting the user's permissions and calculated from real records | 4.7, 10 |
 | BR8 | History: every status change keeps lead, previous status, new status, user and date-time, and is preserved for audit | 4.8, 10 |
 | BR9 | Money is handled without floating-point errors | 10 |
+| BR10 | Open leads can be corrected after creation: a salesperson edits their own leads, the owner edits every lead and can reassign it; status is not edited this way; closed leads cannot be edited; a changed phone is normalized and checked for duplicates again; every edit is kept with the field, old value, new value, user and time | 4.1, 4.9, 10 |
 
 ## 6. Scope
 In scope: the eight capabilities above, login with the two roles, a web screen and an API, PostgreSQL storage, Docker-based setup, setup documentation.

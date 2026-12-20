@@ -63,7 +63,16 @@ Each lead must contain:
 - Created Date
 - Updated Date
 
-Users should be able to create and view leads according to their permissions.
+Users should be able to create, view and edit leads according to their permissions.
+
+**Editing (decision of 2026-12-20):** after a lead is created, its details can be corrected.
+
+- A salesperson can edit the Customer Name, Phone Number, Lead Source, Note and Expected Amount of their own leads.
+- The Owner can edit the same fields of every lead, and can also change the Assigned Salesperson.
+- Status is never edited through this update. Status changes use the dedicated status update.
+- Won and Lost leads are closed and cannot be edited.
+- A phone number is normalized and checked for duplicates again when it is edited.
+- Every successful edit is recorded (see 4.9).
 
 ### 4.2 Duplicate Phone Number Prevention
 
@@ -130,7 +139,7 @@ Every lead must display its creation date.
 
 If a lead has not been updated for seven days, it must be marked as Waiting.
 
-Waiting should be calculated based on the last relevant lead activity and displayed clearly in the interface.
+Waiting should be calculated based on the last relevant lead activity and displayed clearly in the interface. The last relevant activity is the last status change, or the creation of the lead if it never moved. Editing details does not reset the Waiting clock.
 
 ### 4.7 Dashboard and Sales Statistics
 
@@ -166,6 +175,19 @@ Each history record must contain:
 
 Activity history must be preserved for auditing purposes.
 
+### 4.9 Lead Edit History
+
+The system must record every successful edit of a lead's details. Each edit record contains:
+
+- Lead ID
+- Field name
+- Previous value
+- New value
+- User who made the change
+- Date and Time of the change
+
+One record is written for each field that really changed. Edit records are preserved for auditing and are never updated or deleted.
+
 ## 5. Database Design
 
 Use PostgreSQL with Prisma ORM.
@@ -191,6 +213,7 @@ Suggested database models:
 - status
 - lostReason
 - assignedToId
+- statusChangedAt
 - createdAt
 - updatedAt
 
@@ -200,6 +223,15 @@ Suggested database models:
 - changedById
 - oldStatus
 - newStatus
+- changedAt
+
+### LeadChange
+- id
+- leadId
+- changedById
+- field
+- oldValue
+- newValue
 - changedAt
 
 Define appropriate relationships, indexes, constraints, and unique fields using Prisma.
@@ -278,6 +310,8 @@ Suggested REST API endpoints:
 | POST | /leads | Create lead |
 | GET | /leads | List and search leads |
 | GET | /leads/:id | Get lead details |
+| PATCH | /leads/:id | Edit lead details (not status) |
+| GET | /leads/:id/edits | Get lead edit history |
 | PATCH | /leads/:id/status | Update lead status |
 | GET | /leads/:id/history | Get lead activity history |
 | GET | /dashboard/stats | Get pipeline statistics |
@@ -292,6 +326,8 @@ Additional endpoints may be implemented when required by the architecture.
 - Owners can access all leads.
 - Lost leads require a reason.
 - Won and Lost leads cannot be reopened or modified.
+- Open leads can be edited by their salesperson, or by the owner, but status is never changed by an edit.
+- Every edit creates one record per changed field.
 - Leads untouched for seven days must be marked Waiting.
 - Every status change must create a history record.
 - Dashboard statistics must be calculated from actual database records.

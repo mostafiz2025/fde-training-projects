@@ -12,6 +12,7 @@ Order of work, with the unit of delivery and the commit type for each step.
 | 4 | Auth and roles (E1) | Login, JWT guard, role guard, response shape | `feat:` |
 | 5 | Leads and pipeline (E2, E3) | Create, normalised unique phone, status rules, history in one transaction | `feat:` |
 | 6 | Search, Waiting, dashboard (E4) | Search, 7-day flag, per-status counts and totals | `feat:` |
+| 6b | Lead editing (added after requirements questions) | Edit endpoint, edit history table, statusChangedAt, edit form | `feat:` |
 | 7 | Backend tests | Tests named after business rules, 80% coverage floor | `test:` |
 | 8 | Frontend | Login, dashboard, list and search, new lead, lead detail and history | `feat:` |
 | 9 | Platform (E5) | Dockerfiles, Compose with health checks, Makefile, `.env.example` | `chore:` |

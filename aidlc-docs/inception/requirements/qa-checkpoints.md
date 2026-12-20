@@ -22,3 +22,7 @@ Each checkpoint says what must pass (P) and what must fail (F). Test names match
 | QA14 | Dashboard numbers | `dashboard_counts_and_totals`, `dashboard_money_is_exact` (0.10 + 0.20 = 0.30) | `dashboard_scoped_to_salesperson` hides others | S4.4, S4.5 | FR13 |
 | QA15 | One-command start | `compose_starts_all` | stack stops if the database is unhealthy | S5.1 | NFR7 |
 | QA16 | Fresh clone | `make_install_test_fresh_clone` passes with coverage | no database or `.env` needed for tests | S5.2 | NFR6 |
+| QA17 | Edit a lead | `edit_own_lead_ok`, `edit_phone_normalized`, `owner_reassigns_lead`, `edit_unchanged_values_writes_nothing` | `status_not_editable` returns 400, `edit_invalid_phone_refused` 400, `edit_duplicate_phone_refused` 409, `edit_other_salesperson_lead_404`, `salesperson_cannot_reassign` 403 | S2.6, S2.7 | FR16 |
+| QA18 | Closed leads cannot be edited | none | `edit_won_lead_refused`, `edit_lost_lead_refused` return 409 | S2.8 | FR7, FR16 |
+| QA19 | Edit history | `edit_rows_one_per_changed_field`, `edits_visible_to_assignee` | `edit_rolls_back_with_history` leaves the lead unchanged | S2.9 | FR17 |
+| QA20 | Editing does not reset Waiting | `status_change_resets_waiting` | `editing_does_not_reset_waiting` keeps `isWaiting` true | S4.3 | FR12 |

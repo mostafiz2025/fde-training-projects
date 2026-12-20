@@ -52,7 +52,34 @@ As the shop, I want a second lead with an already known phone refused, so that t
 
 ### S2.5 View one lead (FR15, FR12)
 As a salesperson, I want to open a lead, so that I see its details and its creation date.
-- **Case `lead_details_show_dates`:** **Given** Karim's lead, **when** Karim opens it, **then** it shows `createdAt`, `updatedAt` and `isWaiting`.
+- **Case `lead_details_show_dates`:** **Given** Karim's lead, **when** Karim opens it, **then** it shows `createdAt`, `updatedAt`, `statusChangedAt` and `isWaiting`.
+
+### S2.6 Edit a lead (FR16, FR17)
+As a salesperson, I want to correct my lead's details, so that a typing mistake does not stay in the records.
+- **Case `edit_own_lead_ok`:** **Given** an open lead of Karim, **when** he changes the name, source and amount, **then** the lead holds the new values and one edit row exists for each changed field.
+- **Case `edit_unchanged_values_writes_nothing`:** **Given** an open lead, **when** the same values are sent again (even `50000.0` for `50000.00`), **then** nothing is updated and no edit row is written.
+- **Case `edit_phone_normalized`:** **Given** an open lead, **when** Karim sets the phone to `01812-345678`, **then** `+8801812345678` is stored.
+- **Case `edit_invalid_phone_refused`:** **Given** an open lead, **when** the phone is `abc123`, **then** the answer is 400.
+- **Case `edit_duplicate_phone_refused`:** **Given** another lead holds `+8801812345678`, **when** Karim edits his lead to that phone, **then** the answer is 409; a database unique error is also answered with 409 (`edit_duplicate_phone_database_unique`).
+- **Case `edit_other_salesperson_lead_404`:** **Given** Karim's lead, **when** Sumi edits it, **then** the answer is 404.
+- **Case `status_not_editable`:** **Given** an open lead, **when** an edit contains `status`, **then** the answer is 400 and the status is unchanged.
+
+### S2.7 Owner edits and reassigns (FR16)
+As the owner, I want to edit any open lead and move it to another salesperson, so that work can be rebalanced.
+- **Case `owner_reassigns_lead`:** **Given** an open lead of Karim, **when** the owner sets `assignedToId` to Sumi, **then** the lead belongs to Sumi and an edit row records Karim and Sumi.
+- **Case `salesperson_cannot_reassign`:** **Given** Karim's lead, **when** Karim sends `assignedToId`, **then** the answer is 403.
+- **Case `owner_cannot_assign_to_owner`:** **Given** an open lead, **when** the owner assigns it to a non-salesperson, **then** the answer is 400.
+
+### S2.8 Closed leads cannot be edited (FR7, FR16)
+As the owner, I want Won and Lost leads to stay as they were, so that the result is trustworthy.
+- **Case `edit_won_lead_refused`:** **Given** a Won lead, **when** anyone edits it, **then** the answer is 409.
+- **Case `edit_lost_lead_refused`:** **Given** a Lost lead, **when** anyone edits it, **then** the answer is 409.
+
+### S2.9 Edit history (FR17)
+As the owner or the lead's salesperson, I want to see who changed what, so that mistakes can be traced.
+- **Case `edit_rows_one_per_changed_field`:** **Given** an edit that changes two fields, **when** the edit history is read, **then** two rows exist, each with field, old value, new value, user and time.
+- **Case `edit_rolls_back_with_history`:** **Given** the edit-row insert fails, **when** an edit is attempted, **then** the lead is unchanged.
+- **Case `edits_visible_to_assignee`:** **Given** Karim's lead, **when** Karim or the owner reads its edits, **then** the rows are returned; **when** Sumi reads them, **then** the answer is 404.
 
 ---
 ## E3. Pipeline and history
@@ -106,9 +133,10 @@ As a salesperson, I want the newest leads first, so that fresh enquiries are not
 
 ### S4.3 Waiting marker (FR12)
 As a salesperson, I want leads untouched for 7 days marked Waiting, so that nothing is forgotten.
-- **Case `waiting_after_seven_days`:** **Given** an open lead last updated exactly 7 days ago, **when** it is read, **then** `isWaiting` is true.
-- **Case `not_waiting_after_six_days`:** **Given** an open lead last updated 6 days ago, **when** it is read, **then** `isWaiting` is false.
+- **Case `waiting_after_seven_days`:** **Given** an open lead whose last status change (or creation) was exactly 7 days ago, **when** it is read, **then** `isWaiting` is true.
+- **Case `not_waiting_after_six_days`:** **Given** an open lead whose last status change was 6 days ago, **when** it is read, **then** `isWaiting` is false.
 - **Case `status_change_resets_waiting`:** **Given** a Waiting lead, **when** its status changes, **then** `isWaiting` is false.
+- **Case `editing_does_not_reset_waiting`:** **Given** a Waiting lead, **when** its details are edited, **then** `statusChangedAt` is unchanged and `isWaiting` stays true.
 - **Case `closed_lead_never_waiting`:** **Given** a Won lead last updated 30 days ago, **when** it is read, **then** `isWaiting` is false.
 
 ### S4.4 Owner dashboard (FR13)

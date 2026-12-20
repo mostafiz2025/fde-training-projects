@@ -7,7 +7,9 @@ Status: Draft for approval
 erDiagram
   User ||--o{ Lead : "is assigned"
   User ||--o{ LeadHistory : "changes status"
+  User ||--o{ LeadChange : "edits"
   Lead ||--o{ LeadHistory : "has history"
+  Lead ||--o{ LeadChange : "has edits"
 
   User {
     string id PK "uuid"
@@ -29,8 +31,19 @@ erDiagram
     enum status "NEW | PROPOSAL_SENT | WON | LOST"
     string lostReason "required when LOST"
     string assignedToId FK
+    datetime statusChangedAt "last status move or creation; Waiting counts from here"
     datetime createdAt
     datetime updatedAt
+  }
+
+  LeadChange {
+    string id PK "uuid"
+    string leadId FK
+    string changedById FK
+    string field "customerName, phone, source, note, expectedAmount, assignedToId"
+    string oldValue "optional"
+    string newValue "optional"
+    datetime changedAt
   }
 
   LeadHistory {
@@ -54,9 +67,11 @@ erDiagram
 | Lead | index on `status` | Dashboard grouping |
 | LeadHistory | `leadId` foreign key to Lead; index on `(leadId, changedAt)` | History per lead |
 | LeadHistory | `changedById` foreign key to User | Who made the change |
+| LeadChange | `leadId` foreign key to Lead; index on `(leadId, changedAt)` | Edit history per lead |
+| LeadChange | `changedById` foreign key to User | Who made the edit |
 
 ## Notes
 - `expectedAmount` is `Decimal(12,2)`; it is sent and received as a string to avoid floating-point errors.
-- History rows are only ever inserted, never updated or deleted (audit trail).
-- `isWaiting` is not stored; it is computed from `updatedAt`.
+- History and edit rows are only ever inserted, never updated or deleted (audit trail).
+- `isWaiting` is not stored; it is computed from `statusChangedAt`, so editing details does not reset it.
 - `lostReason` is checked by the API: required for `LOST`, empty otherwise.

@@ -24,16 +24,18 @@ One simple web application where Acme Blooms records every customer enquiry, ass
 | F6 | Waiting marker for leads not updated for 7 days; creation date always shown | Must | BR6 |
 | F7 | Dashboard: lead count and total expected BDT for each stage, respecting role | Must | BR7 |
 | F8 | Lead history: every status change with lead, old status, new status, user, time | Must | BR8 |
+| F9 | Edit a lead: salesperson edits own open leads, owner edits any open lead and can reassign; every edit kept with field, old value, new value, user, time | Must | BR10 |
 
-Screens: Login, Dashboard, Leads list (with search), Create lead, Lead details (with status change and history).
+Screens: Login, Dashboard, Leads list (with search), Create lead, Lead details (with edit form, status change, status history and edit history).
 
 ## 4. Acceptance summary
 - The same phone typed as `01711-000000`, `01711000000` or `+8801711000000` is refused the second time, by the API and by the database.
-- Allowed moves only: New to Proposal Sent; Proposal Sent to Won or Lost. Any other move is refused. Lost without a reason is refused. A Won or Lost lead cannot be edited or moved.
+- Allowed moves only: New to Proposal Sent; Proposal Sent to Won or Lost. Any other move is refused. Lost without a reason is refused. A Won or Lost lead cannot be edited or moved. Status cannot be changed through the edit.
 - A salesperson asking for another salesperson's lead gets a refusal (not found or forbidden); the owner can open every lead.
-- A lead whose last update is 7 or more days old is shown as Waiting.
+- An open lead with no status change for 7 or more days (counted from creation if it never moved) is shown as Waiting; editing details does not reset it.
 - Dashboard counts and amounts equal what the database holds for the user's visible leads.
 - Each status change adds exactly one history row.
+- Each edit adds one edit row for every field that really changed; an edit that changes nothing adds none. A salesperson cannot change the assigned salesperson, and cannot edit another salesperson's lead.
 - Money is stored and calculated as a decimal, never a floating-point number.
 
 ## 5. Non-goals (out of scope by the brief)

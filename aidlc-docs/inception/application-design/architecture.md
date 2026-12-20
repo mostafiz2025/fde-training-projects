@@ -45,7 +45,7 @@ flowchart LR
 - **Transaction:** a status change updates the lead and inserts the history row in one `prisma.$transaction`.
 - **Phone normalization:** one pure function in the API, used before every validation, search and storage.
 - **Money:** `Decimal` in Prisma, string in JSON; totals are summed in the database.
-- **Waiting:** computed at read time from `updatedAt`, never stored, so it cannot go stale.
+- **Waiting:** computed at read time from `statusChangedAt`, never stored, so it cannot go stale.
 - **Response shape and errors:** a global interceptor and a global exception filter.
 - **Configuration:** environment variables only; `.env.example` is committed.
 
@@ -56,8 +56,8 @@ flowchart LR
 
 ### ADR-1: Compute "Waiting" at read time
 - **Context:** leads untouched for 7 days must show as Waiting.
-- **Decision:** derive `isWaiting` from `updatedAt` when a lead is returned.
-- **Consequences:** always correct, no background job needed, no extra column.
+- **Decision:** derive `isWaiting` from `statusChangedAt` (last status move, or creation) when a lead is returned. `updatedAt` is not used, because editing details changes it and would reset the clock.
+- **Consequences:** always correct, no background job needed, one extra timestamp column set only by status changes.
 - **Alternatives rejected:** a scheduled job that sets a flag (needs a scheduler, can lag, risks stale data); a stored `waitingSince` column (must be kept in sync).
 
 ### ADR-2: Enforce duplicate phone twice
