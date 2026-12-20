@@ -4,6 +4,7 @@
 
 - Initial description: build the Acme Blooms Leads and Pipeline CRM. [desc]
 - `nfr-design/*.md` (security, reliability, observability, logical components), `team-practices.md`; answers Q1 and Q2 (both A). [Q1]
+- `functional-spec.md` (workflows W1 to W3: login, request check, user list) needs only the api and the database named below. [scope]
 
 ## Deployment
 
