@@ -1,0 +1,146 @@
+{
+  "stage": "code-generation",
+  "unit": "u1-foundation",
+  "upstream_ids": [
+    "AC1.1.1",
+    "AC1.1.2",
+    "AC1.2.1",
+    "AC1.2.2",
+    "AC7.5.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR1.1",
+    "NFR1.2",
+    "NFR1.3",
+    "NFR2.1",
+    "NFR3.1",
+    "NFR5.1",
+    "NFR4.1",
+    "NFR7.2",
+    "NFR7.1",
+    "NFR7.3",
+    "BR1.1",
+    "BR1.2",
+    "BR1.3",
+    "BR1.4",
+    "BR1.5",
+    "BR1.6"
+  ],
+  "coverage": [
+    {
+      "id": "AC1.1.1",
+      "status": "OK",
+      "target": "backend/src/auth/auth.service.ts"
+    },
+    {
+      "id": "AC1.1.2",
+      "status": "OK",
+      "target": "backend/src/auth/auth.service.ts"
+    },
+    {
+      "id": "AC1.2.1",
+      "status": "OK",
+      "target": "backend/src/users/users.service.ts"
+    },
+    {
+      "id": "AC1.2.2",
+      "status": "OK",
+      "target": "backend/src/common/roles.guard.ts"
+    },
+    {
+      "id": "AC7.5.1",
+      "status": "OK",
+      "target": "backend/src/common/response.interceptor.ts"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "backend/src/auth/auth.service.ts"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "backend/src/auth/auth.service.ts"
+    },
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "backend/src/users/users.service.ts"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "backend/src/auth/auth.service.ts"
+    },
+    {
+      "id": "NFR1.3",
+      "status": "OK",
+      "target": "backend/src/auth/auth.service.ts"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "backend/src/common/jwt-auth.guard.ts"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "backend/src/main.ts"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "backend/prisma/seed.ts"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "backend/src/common/all-exceptions.filter.ts"
+    },
+    {
+      "id": "NFR7.2",
+      "status": "OK",
+      "target": "docker-compose.yml"
+    },
+    {
+      "id": "NFR7.1",
+      "status": "OK",
+      "target": "backend/Dockerfile"
+    },
+    {
+      "id": "NFR7.3",
+      "status": "OK",
+      "target": "backend/src/common/all-exceptions.filter.ts"
+    },
+    {
+      "id": "BR1.1",
+      "status": "OK",
+      "target": "backend/src/auth/auth.service.ts"
+    },
+    {
+      "id": "BR1.2",
+      "status": "OK",
+      "target": "backend/src/auth/auth.service.ts"
+    },
+    {
+      "id": "BR1.3",
+      "status": "OK",
+      "target": "backend/src/common/jwt-auth.guard.ts"
+    },
+    {
+      "id": "BR1.4",
+      "status": "OK",
+      "target": "backend/src/common/roles.guard.ts"
+    },
+    {
+      "id": "BR1.5",
+      "status": "OK",
+      "target": "backend/src/common/all-exceptions.filter.ts"
+    },
+    {
+      "id": "BR1.6",
+      "status": "OK",
+      "target": "backend/src/main.ts"
+    }
+  ]
+}
