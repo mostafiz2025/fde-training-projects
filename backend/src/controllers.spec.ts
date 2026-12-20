@@ -1,5 +1,5 @@
 import 'reflect-metadata';
-import { ExecutionContext } from '@nestjs/common';
+import { ExecutionContext, ServiceUnavailableException } from '@nestjs/common';
 import { ROUTE_ARGS_METADATA } from '@nestjs/common/constants';
 import { AuthController } from './auth/auth.controller';
 import { AuthService } from './auth/auth.service';
@@ -67,8 +67,17 @@ describe('controllers pass the logged-in user to the services', () => {
     expect(list).toHaveBeenCalled();
   });
 
-  it('HealthController answers ok', () => {
-    expect(new HealthController().check()).toEqual({ status: 'ok' });
+  it('health_ok_when_database_answers: HealthController asks the database and answers ok', async () => {
+    const queryRaw = jest.fn().mockResolvedValue([{ '?column?': 1 }]);
+    const controller = new HealthController({ $queryRaw: queryRaw } as unknown as PrismaService);
+    await expect(controller.check()).resolves.toEqual({ status: 'ok' });
+    expect(queryRaw).toHaveBeenCalled();
+  });
+
+  it('health_503_when_database_down: HealthController answers 503 when the query fails', async () => {
+    const queryRaw = jest.fn().mockRejectedValue(new Error('connection refused'));
+    const controller = new HealthController({ $queryRaw: queryRaw } as unknown as PrismaService);
+    await expect(controller.check()).rejects.toThrow(ServiceUnavailableException);
   });
 });
 
