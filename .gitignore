@@ -41,7 +41,6 @@ coverage/
 
 # Project: AI tool files (not part of the deliverable)
 .claude/
-_bmad/
 _bmad-output/
 memory-bank/
 skills-lock.json
