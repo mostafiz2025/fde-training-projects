@@ -45,3 +45,4 @@ _bmad/
 _bmad-output/
 memory-bank/
 skills-lock.json
+*.tsbuildinfo
