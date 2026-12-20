@@ -61,6 +61,7 @@ Status: Draft for approval
 | PATCH | `/leads/:id/status` | owner, salesperson (own) | Change status |
 | GET | `/leads/:id/history` | owner, salesperson (own) | Status history |
 | GET | `/dashboard/stats` | owner, salesperson | Counts and totals per status |
+| GET | `/dashboard/activity` | owner, salesperson | The 10 latest status moves and field edits, newest first (a salesperson sees own leads only) |
 | GET | `/health` | public | Liveness for Docker health check |
 
 ## 5. Error rules

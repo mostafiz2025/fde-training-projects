@@ -122,6 +122,12 @@ paths:
       responses:
         '200': { description: One row per status, content: { application/json: { schema: { $ref: '#/components/schemas/StatsResponse' } } } }
         '401': { $ref: '#/components/responses/Error' }
+  /dashboard/activity:
+    get:
+      summary: The 10 latest status moves and field edits, newest first (salesperson sees own leads only)
+      responses:
+        '200': { description: 'Rows with kind STATUS or EDIT, leadId, customerName, field, oldValue, newValue, changedAt, changedBy' }
+        '401': { $ref: '#/components/responses/Error' }
 components:
   securitySchemes:
     bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }

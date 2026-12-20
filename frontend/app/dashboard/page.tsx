@@ -6,8 +6,16 @@ import { useEffect, useState } from 'react';
 import Shell from '@/components/Shell';
 import StatusBadge from '@/components/StatusBadge';
 import { api } from '@/lib/api';
-import { formatBdt, formatDate, SOURCE_LABELS, STATUS_LABELS } from '@/lib/leads';
-import type { Lead, LeadStatus, StageStats } from '@/lib/types';
+import {
+  describeValue,
+  FIELD_LABELS,
+  formatBdt,
+  formatDate,
+  formatDateTime,
+  SOURCE_LABELS,
+  STATUS_LABELS,
+} from '@/lib/leads';
+import type { ActivityEntry, Lead, LeadStatus, StageStats } from '@/lib/types';
 
 const ICONS = { NEW: CircleDot, PROPOSAL_SENT: Send, WON: CheckCircle2, LOST: XCircle };
 const TINT: Record<LeadStatus, string> = {
@@ -20,15 +28,17 @@ const TINT: Record<LeadStatus, string> = {
 function Overview({ token, name }: { token: string; name: string }) {
   const [stats, setStats] = useState<StageStats[] | null>(null);
   const [leads, setLeads] = useState<Lead[] | null>(null);
+  const [activity, setActivity] = useState<ActivityEntry[] | null>(null);
   const [error, setError] = useState('');
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     setError('');
-    Promise.all([api.stats(token), api.leads(token)])
-      .then(([statRows, leadRows]) => {
+    Promise.all([api.stats(token), api.leads(token), api.activity(token)])
+      .then(([statRows, leadRows, activityRows]) => {
         setStats(statRows);
         setLeads(leadRows);
+        setActivity(activityRows);
       })
       .catch((caught: Error) => setError(caught.message));
   }, [token, attempt]);
@@ -82,6 +92,23 @@ function Overview({ token, name }: { token: string; name: string }) {
           </div>
         </>
       ) : null}
+      <section className="card" aria-label="Recent activity">
+        <h2>Recent activity</h2>
+        {activity && activity.length === 0 ? <p className="muted">No activity yet.</p> : null}
+        <ol className="timeline">
+          {(activity ?? []).map((entry) => (
+            <li key={entry.id}>
+              <Link href={`/leads/${entry.leadId}`}>{entry.customerName}</Link>{' '}
+              {entry.kind === 'STATUS'
+                ? `moved from ${STATUS_LABELS[entry.oldValue as LeadStatus]} to ${STATUS_LABELS[entry.newValue as LeadStatus]}`
+                : `changed ${FIELD_LABELS[entry.field] ?? entry.field} from ${describeValue(entry.field, entry.oldValue)} to ${describeValue(entry.field, entry.newValue)}`}
+              <div className="muted">
+                {entry.changedBy.name} · {formatDateTime(entry.changedAt)}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
       <section className="card">
         <div className="page-head">
           <h2>Recent leads</h2>

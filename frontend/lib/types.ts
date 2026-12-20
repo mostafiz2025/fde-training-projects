@@ -79,3 +79,16 @@ export interface UserSummary {
   email: string;
   role: Role;
 }
+
+/** One recent status move or field edit, as the dashboard activity feed returns it. */
+export interface ActivityEntry {
+  id: string;
+  kind: 'STATUS' | 'EDIT';
+  leadId: string;
+  customerName: string;
+  field: string;
+  oldValue: string | null;
+  newValue: string | null;
+  changedAt: string;
+  changedBy: { id: string; name: string };
+}

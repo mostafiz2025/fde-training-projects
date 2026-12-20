@@ -1,4 +1,5 @@
 import type {
+  ActivityEntry,
   EditEntry,
   HistoryEntry,
   Lead,
@@ -127,4 +128,5 @@ export const api = {
   history: (token: string, id: string) =>
     request<HistoryEntry[]>(`/leads/${id}/history`, { token }),
   stats: (token: string) => request<StageStats[]>('/dashboard/stats', { token }),
+  activity: (token: string) => request<ActivityEntry[]>('/dashboard/activity', { token }),
 };

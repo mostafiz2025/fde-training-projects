@@ -54,3 +54,56 @@ describe('DashboardService.stats', () => {
     expect(prisma.lead.groupBy.mock.calls[0][0].where).toEqual({});
   });
 });
+
+describe('DashboardService.activity', () => {
+  const when = (iso: string) => new Date(iso);
+  const row = (id: string, at: string, extra: object) => ({
+    id,
+    changedAt: when(at),
+    lead: { id: 'lead-1', customerName: 'Rina' },
+    changedBy: { id: 'karim', name: 'Karim' },
+    ...extra,
+  });
+
+  function activitySetup(moves: unknown[], edits: unknown[]) {
+    const prisma = {
+      leadHistory: { findMany: jest.fn().mockResolvedValue(moves) },
+      leadChange: { findMany: jest.fn().mockResolvedValue(edits) },
+    };
+    return { prisma, service: new DashboardService(prisma as unknown as PrismaService) };
+  }
+
+  it('activity_merges_moves_and_edits_newest_first', async () => {
+    const { service } = activitySetup(
+      [row('m1', '2026-12-20T10:00:00Z', { oldStatus: 'NEW', newStatus: 'PROPOSAL_SENT' })],
+      [row('e1', '2026-12-20T11:00:00Z', { field: 'note', oldValue: 'a', newValue: 'b' })],
+    );
+    const result = await service.activity(owner);
+    expect(result.map((r) => r.id)).toEqual(['e1', 'm1']);
+    expect(result[1]).toMatchObject({ kind: 'STATUS', oldValue: 'NEW', newValue: 'PROPOSAL_SENT' });
+    expect(result[0]).toMatchObject({ kind: 'EDIT', field: 'note', customerName: 'Rina' });
+  });
+
+  it('activity_scoped_to_salesperson: a salesperson sees only activity on their own leads', async () => {
+    const { prisma, service } = activitySetup([], []);
+    await service.activity(karim);
+    expect(prisma.leadHistory.findMany.mock.calls[0][0].where).toEqual({
+      lead: { assignedToId: 'karim' },
+    });
+    expect(prisma.leadChange.findMany.mock.calls[0][0].where).toEqual({
+      lead: { assignedToId: 'karim' },
+    });
+  });
+
+  it('the owner sees activity on all leads and at most the limit', async () => {
+    const { prisma, service } = activitySetup(
+      [
+        row('m1', '2026-12-20T10:00:00Z', { oldStatus: 'NEW', newStatus: 'PROPOSAL_SENT' }),
+        row('m2', '2026-12-20T09:00:00Z', { oldStatus: 'NEW', newStatus: 'PROPOSAL_SENT' }),
+      ],
+      [],
+    );
+    expect(await service.activity(owner, 1)).toHaveLength(1);
+    expect(prisma.leadHistory.findMany.mock.calls[0][0].where).toEqual({ lead: {} });
+  });
+});
