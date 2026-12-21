@@ -27,8 +27,9 @@
 - [Tech stack](#tech-stack)
 - [Architecture](#architecture)
 - [Prerequisites](#prerequisites)
-- [Quick start](#quick-start)
+- [Setup](#setup)
 - [Run it in VS Code](#run-it-in-vs-code)
+- [Usage](#usage)
 - [Step by step guide (Docker)](#step-by-step-guide-docker)
 - [Demo data (seed)](#demo-data-seed)
 - [Configuration](#configuration)
@@ -36,7 +37,7 @@
 - [Project structure](#project-structure)
 - [Domain workflow](#domain-workflow)
 - [Scripts](#scripts)
-- [Testing](#testing)
+- [Test](#test)
 - [API](#api)
 - [Deployment](#deployment)
 - [Security](#security)
@@ -142,13 +143,13 @@ backend/src/
 | Tool | Needed for | Check it |
 | --- | --- | --- |
 | Git | Getting the code | `git --version` |
-| Docker Desktop (includes Docker Compose) | The quick start | `docker --version` and `docker compose version`. Docker Desktop must be **running** |
+| Docker Desktop (includes Docker Compose) | Setup | `docker --version` and `docker compose version`. Docker Desktop must be **running** |
 | Node.js 22 or newer | Tests, lint, running by hand | `node --version` |
 | GNU Make (optional) | The short `make ...` commands | `make --version`. Windows usually does **not** have it; every `make` command below also has a plain command |
 
 ---
 
-## Quick start
+## Setup
 
 ```bash
 # 1. Clone and switch to the project branch
@@ -196,7 +197,7 @@ This is the easiest way to open the project, run it and see the output.
 
 **2. Get the code into VS Code.**
 - Press `Ctrl+Shift+P`, type `Git: Clone`, paste `https://github.com/mostafiz2025/fde-training-projects`, choose a folder, then click **Open** when VS Code asks.
-- Or clone in a terminal (see Quick start) and use **File > Open Folder** to open the `fde-training-projects` folder.
+- Or clone in a terminal (see Setup) and use **File > Open Folder** to open the `fde-training-projects` folder.
 
 **3. Switch to the project branch.** Click the branch name at the bottom left of VS Code (it says `main`) and pick `origin/feature/crm-leads-pipeline` from the list. Or press `Ctrl+Shift+P`, type `Git: Checkout to...` and pick the same branch. Or in the terminal: `git checkout feature/crm-leads-pipeline`. The files `backend/`, `frontend/` and `docker-compose.yml` appear in the Explorer only on this branch.
 
@@ -237,9 +238,31 @@ Use this to change the code and see it update. The database still runs in Docker
 
 ---
 
+## Usage
+
+Start, use and stop the app (commands run in the project folder, after Setup):
+
+```bash
+docker compose up -d --wait       # start database, api and web in the background (or: make up for the foreground)
+docker compose ps                 # all three should say healthy
+docker compose logs -f api        # watch the api output (Ctrl+C leaves the logs, the app keeps running)
+docker compose down               # stop, keep the data (add -v to delete the data too)
+```
+
+1. Open [http://localhost:3000](http://localhost:3000) and log in as `owner@acmeblooms.test` or `karim@acmeblooms.test` (password `Password@123`).
+2. **Leads:** type a name or phone, press **Search**, filter by status or source, click **Add New Lead**.
+3. **A lead:** open it to edit details, see its status history and edit history, and move it New, Proposal sent, then Won or Lost (Lost asks for a reason).
+4. **Pipeline:** four columns with a **Move to** button on every open lead.
+5. **Dashboard:** count and total amount per status, recent activity and recent leads.
+6. **Users** (owner only): the list of people who can log in.
+
+The api is at [http://localhost:3001](http://localhost:3001); every endpoint is listed in [API](#api).
+
+---
+
 ## Step by step guide (Docker)
 
-The same Docker start as the Quick start, with the reason and the check for every step.
+The same Docker start as Setup, with the reason and the check for every step.
 
 ### 1. Get the code
 
@@ -488,7 +511,7 @@ New → Proposal sent → Won
 
 ---
 
-## Testing
+## Test
 
 No database is needed for the tests.
 

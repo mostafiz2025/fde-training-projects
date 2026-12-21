@@ -15,6 +15,7 @@
 ```yaml
   - name: BS2193 Md.Mostafizur Rahman
     repo: mostafiz2025/fde-training-projects
+    ref: feature/crm-leads-pipeline
     project: project-1
     track: code
     parts:
