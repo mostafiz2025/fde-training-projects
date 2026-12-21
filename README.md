@@ -198,9 +198,9 @@ This is the easiest way to open the project, run it and see the output.
 - Press `Ctrl+Shift+P`, type `Git: Clone`, paste `https://github.com/mostafiz2025/fde-training-projects`, choose a folder, then click **Open** when VS Code asks.
 - Or clone in a terminal (see Quick start) and use **File > Open Folder** to open the `fde-training-projects` folder.
 
-**3. Switch to the project branch.** Click the branch name at the bottom left of VS Code (it says `main`) and pick `origin/feature/crm-leads-pipeline`. Or in the terminal: `git checkout feature/crm-leads-pipeline`. The files `backend/`, `frontend/` and `docker-compose.yml` appear in the Explorer only on this branch.
+**3. Switch to the project branch.** Click the branch name at the bottom left of VS Code (it says `main`) and pick `origin/feature/crm-leads-pipeline` from the list. Or press `Ctrl+Shift+P`, type `Git: Checkout to...` and pick the same branch. Or in the terminal: `git checkout feature/crm-leads-pipeline`. The files `backend/`, `frontend/` and `docker-compose.yml` appear in the Explorer only on this branch.
 
-**4. Open a terminal inside VS Code.** Menu **Terminal > New Terminal** (or `` Ctrl+` ``). It opens in the project folder. Use **PowerShell** or **Git Bash** on Windows (the dropdown next to the `+` changes it).
+**4. Open a terminal inside VS Code.** Menu **Terminal > New Terminal**. The shortcut `` Ctrl+` `` shows or hides the terminal panel, and `` Ctrl+Shift+` `` opens one more terminal. It opens in the project folder. Use **PowerShell** or **Git Bash** on Windows (the dropdown next to the `+` changes it).
 
 **5. Create the settings file, then start everything.** In that terminal:
 
