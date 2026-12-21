@@ -24,6 +24,7 @@ Every entry is a real step from the git history or a real command run. Times are
 
 | 18 | AI-DLC Construction ran for all five units (foundation, leads, dashboard, web, platform): functional design, NFR requirements, NFR design, infrastructure design and code generation, each with a separate reviewer and an approved unit checkpoint (`make test`). The passes checked the earlier code against new designs and found real gaps, fixed in commits: `/health` now queries the database, login email trimmed and no fallback signing secret, a rejected token returns to login, rejected requests are logged, Vitest alias path | `aidlc/spaces/default/intents/261220-acme-blooms-crm/construction/` |
 | 19 | Build and Test: fresh clone `make install`, `make test` (143 backend and 25 frontend tests pass), `make lint` and `make build` exit 0; live Compose checks at 506 leads (p95 at most 146 ms), cold start 24 s, seed run twice; 58 targets, 58 Met (the last two, small-screen layout and first content, were checked in Chrome after approval) | `construction/build-and-test/` |
+| 20 | Addendum on 2026-12-21, after the steps above: validation errors now answer 422 and an invalid status move 409; the lead list is paged with server-side status and source filters; HTTP-level API tests and Playwright browser tests were added; npm overrides removed the high vulnerabilities; the numbers in step 19 (143 backend and 25 frontend tests) were the count at that time, now 211 backend, 26 frontend and 11 browser tests | git history, `SUBMISSION.md` |
 
 ## Decisions
 
