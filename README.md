@@ -308,7 +308,7 @@ A short walk through:
 
 1. Log in as the **owner**. The Dashboard shows a count and a total taka amount per status, a pipeline overview and recent activity.
 2. Open **Leads**. Search by name or phone, and filter by status or source.
-3. Click **New lead**. Save a lead with the phone `01711-000000` and choose a salesperson. Then try the phone `+8801711000000`: it is rejected because it is the same number.
+3. Click **New lead**. Save a lead with the phone `01712-345678` and choose a salesperson. Then try the phone `+8801712345678`: it is rejected because it is the same number. (Do not use `01711-000000`: that is the demo lead Rina.)
 4. Open the lead, edit the amount, then move it New, Proposal sent, then Lost (a reason is asked). After Lost the lead is closed.
 5. Open **Pipeline** to see the four columns and the Move to button.
 6. Log out and log in as **karim**. Only Karim's leads show, and there is no Users page.
@@ -329,7 +329,7 @@ Useful while it runs: `docker compose ps` (health), `docker compose logs -f` or 
 With `SEED_ON_START=true` (the default in `.env.example`) the api loads demo data every time it starts:
 
 - **3 users:** the owner and two salespeople (table above), all with the password from `SEED_PASSWORD` (default `Password@123`).
-- **6 sample leads** (for example Rina, Tanvir, Mitu, Nasir, Farhana) in different statuses, so the dashboard and pipeline are not empty.
+- **5 sample leads** (Rina, Tanvir, Mitu, Nasir, Farhana) in different statuses, so the dashboard and pipeline are not empty.
 
 It is safe to run again: users are matched by email and leads by phone, so nothing is duplicated, and an existing user keeps their current password.
 
@@ -598,6 +598,7 @@ make test && make lint && make build
 | --- | --- | --- |
 | `Set POSTGRES_PASSWORD in .env` or `Set JWT_SECRET in .env` | There is no `.env` file, or the value is empty | Copy `.env.example` to `.env` (step 2) |
 | `port is already allocated`, or the app does not open | Another program uses port 3000, 3001 or 5432 | Change `WEB_PORT`, `API_PORT` or `DB_PORT` in `.env` (and `NEXT_PUBLIC_API_URL` to match the api port), then `docker compose up --build`. A PostgreSQL already installed on your computer often uses 5432: set `DB_PORT=5433` (and port 5433 in `DATABASE_URL` when running by hand) |
+| `EADDRINUSE ... :::3000` when you run the web app by hand | Another program already uses port 3000 | Start it on a free port: `npm --prefix frontend run dev -- -p 3300`, then open http://localhost:3300 (the api allows any web address by default) |
 | `Cannot connect to the Docker daemon` | Docker Desktop is not running | Start Docker Desktop and wait until it says it is running |
 | The page opens but shows `Cannot reach the server` | The api is stopped, or the browser uses a wrong api address | `docker compose ps`; if the api is not healthy, read `docker compose logs api`. Check that `NEXT_PUBLIC_API_URL` matches `API_PORT`, then `docker compose up --build` |
 | `docker compose up` stops after the api fails | A migration or the seed failed, and the api stops on purpose | Read the reason with `docker compose logs api`. For a broken old database run `docker compose down -v` and start again |

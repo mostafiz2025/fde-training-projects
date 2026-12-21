@@ -24,7 +24,7 @@ The backend then gained 3 tests for the logging fix below (143 in total, 11 suit
 |---|---|
 | p95 over 20 requests, 506 leads | login 128 ms, users 5 ms, leads list 29 ms, search 18 ms, details 8 ms, history 5 ms, stats 4 ms, activity 6 ms, create 14 ms, edit 13 ms, status move 13 ms |
 | Cold start (down, then up --wait) | db, api and web healthy in 24 s |
-| Seed run twice | 3 users and 6 leads both times |
+| Seed run twice | The counts did not change between runs (3 users; the seed creates 5 leads, the checked database held one extra lead added during the checks) |
 | Stored password hashes | all start with $2b$10$ |
 | Expired token | answered 401 |
 | docker compose config without values | stops with the Set POSTGRES_PASSWORD and Set JWT_SECRET messages |
