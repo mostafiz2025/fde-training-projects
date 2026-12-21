@@ -133,7 +133,7 @@ backend/src/
 - **One phone function.** Phone numbers are normalized in one shared function (`backend/src/common/phone.ts`) to `+8801XXXXXXXXX`; the database has a unique index on it.
 - **Status change and history are one transaction.** A status update and its history row are saved together or not at all.
 - **Roles are checked in the api**, not only in the UI. A salesperson asking for another person's lead gets 404.
-- **One answer shape.** Success is `{ "success": true, "data": ... }`, failure is `{ "success": false, "error": { "statusCode": 400, "message": "..." } }`. Every rejected request is logged with its status code and message (never the request body).
+- **One answer shape.** Success is `{ "success": true, "data": ... }`, failure is `{ "success": false, "error": { "statusCode": 422, "message": "..." } }`. A request with bad input answers 422 and names the bad fields; other failures use 401, 403, 404 or 409. Every rejected request is logged with its status code and message (never the request body).
 - **Secrets come from the environment.** The api refuses to start without `JWT_SECRET`.
 
 ---
@@ -250,7 +250,7 @@ docker compose down               # stop, keep the data (add -v to delete the da
 ```
 
 1. Open [http://localhost:3000](http://localhost:3000) and log in as `owner@acmeblooms.test` or `karim@acmeblooms.test` (password `Password@123`).
-2. **Leads:** type a name or phone, press **Search**, filter by status or source, click **Add New Lead**.
+2. **Leads:** type a name or phone, press **Search**, filter by status or source (20 leads per page, with Previous and Next), click **Add New Lead**.
 3. **A lead:** open it to edit details, see its status history and edit history, and move it New, Proposal sent, then Won or Lost (Lost asks for a reason).
 4. **Pipeline:** four columns with a **Move to** button on every open lead.
 5. **Dashboard:** count and total amount per status, recent activity and recent leads.
@@ -451,6 +451,7 @@ fde-training-projects/
 │   ├── components/          # Shell (sidebar), StatusBadge
 │   ├── lib/                 # api client, lead helpers, types (with tests)
 │   └── Dockerfile
+├── e2e/                     # browser tests (Playwright)
 ├── docs/openapi.yaml        # API description
 ├── docker-compose.yml       # db + api + web with health checks
 ├── .env.example             # settings with fake values
@@ -491,6 +492,7 @@ New → Proposal sent → Won
 | `make migrate` | Apply database migrations (needs `DATABASE_URL`) |
 | `make seed` | Load the demo users and leads (needs `DATABASE_URL`) |
 | `make test` | Backend and frontend tests with coverage (no database needed) |
+| `make e2e` | Browser tests with Playwright (starts the Docker stack when it is not running) |
 | `make lint` / `make lint-fix` | Run, or auto-fix, ESLint and stylelint |
 | `make build` | Build both apps |
 
@@ -508,6 +510,7 @@ New → Proposal sent → Won
 | frontend | `npm --prefix frontend run lint` | ESLint and stylelint |
 | frontend | `npm --prefix frontend run build` | Production build |
 | frontend | `npm --prefix frontend run dev` | Run the web app |
+| e2e | `npm --prefix e2e test` | Browser tests (Playwright) |
 
 ---
 
@@ -522,6 +525,18 @@ make lint        # ESLint and stylelint
 make build       # both apps compile
 ```
 
+### Browser tests
+
+`e2e/` holds real-browser tests (Playwright, Chromium) that log in, create leads, move them through the pipeline and check the phone layout. They need the app to be running; when nothing answers on the web address, Playwright starts the Docker stack itself.
+
+```bash
+make install     # also downloads the Chromium browser
+make e2e         # or: npm --prefix e2e test
+```
+
+- If your web port is not 3000, set it first, for example `E2E_BASE_URL=http://localhost:3100 make e2e`. To use the Google Chrome you already have instead of downloading Chromium, also set `E2E_CHANNEL=chrome`.
+- The tests add a few leads to the database each time. `docker compose down -v` followed by `docker compose up --build` gives a fresh demo database.
+
 Without make:
 
 ```bash
@@ -531,8 +546,9 @@ npm --prefix frontend test
 ```
 
 - Tests are named after business-rule cases, for example "rejects a duplicate phone after normalization" and "requires a reason when moving to Lost".
-- Coverage floor is 80% (70% for branches); the last check was above it (backend 99.7% statements, frontend `lib/` 97.8%).
-- At the last check: 143 backend tests and 25 frontend tests passed, and lint and build printed no errors.
+- Coverage floor is 80% (70% for branches); the last check was above it (backend 100% statements, frontend `lib/` 98.2%).
+- The backend has two kinds of tests: unit tests next to the code, and API tests in `backend/test/api/` that call every endpoint over HTTP with a good and a bad request and check the status code and the body.
+- At the last check: 211 backend tests, 26 frontend tests and 11 browser tests passed, and lint and build printed no errors.
 - Jest is used for the backend, Vitest for the frontend. Frontend coverage is measured on `lib/` (the logic), not on the page components.
 
 ---
@@ -547,7 +563,7 @@ The full description is in [`docs/openapi.yaml`](docs/openapi.yaml).
 | `POST /auth/login` | Log in with email and password, returns a token |
 | `GET /users` | List users (owner only) |
 | `POST /leads` | Create a lead |
-| `GET /leads` | List leads, newest first; optional `search` by name or phone |
+| `GET /leads` | One page of leads, newest first; optional `search` (name or phone), `status`, `source`, `page` (from 1) and `pageSize` (1 to 100, default 20); the answer carries `meta` with `page`, `pageSize`, `total` and `totalPages` |
 | `GET /leads/{id}` | One lead |
 | `PATCH /leads/{id}` | Edit an open lead |
 | `GET /leads/{id}/edits` | Edit history of a lead |

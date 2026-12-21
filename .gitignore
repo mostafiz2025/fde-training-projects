@@ -49,3 +49,8 @@ skills-lock.json
 # Input papers kept on disk only (the course allows no documents beyond the listed ones)
 /acme-blooms-crm-project-brief.md
 /acme-blooms-crm-design.md
+
+# Browser tests
+e2e/node_modules/
+e2e/test-results/
+e2e/playwright-report/
