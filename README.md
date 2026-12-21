@@ -5,6 +5,7 @@ Projects built during Forward Deployed Engineer (FDE) training. Each project liv
 | Branch | Project | Module | Status |
 |---|---|---|---|
 | [`feature/hr-leave-management`](https://github.com/mostafiz2025/fde-training-projects/tree/feature/hr-leave-management) | Acme Textiles Leave Management (project-1) | HR | Done |
+| [`feature/crm-leads-pipeline`](https://github.com/mostafiz2025/fde-training-projects/tree/feature/crm-leads-pipeline) | Acme Blooms Leads and Pipeline CRM (project-2) | Sales / CRM | Done |
 
 ## HR: Leave Management
 
@@ -12,6 +13,13 @@ Leave requests for a garment factory, replacing paper slips and a balance spread
 
 - Branch: `feature/hr-leave-management`
 - Built with: NestJS, Prisma, PostgreSQL, Next.js, Playwright, Docker Compose
+
+## Sales: Leads and Pipeline CRM
+
+A small CRM for a flower shop. Enquiries from phone, Facebook and the website are saved as leads, moved through New, Proposal sent, then Won or Lost, and each salesperson sees only their own leads while the owner sees all.
+
+- Branch: `feature/crm-leads-pipeline`
+- Built with: NestJS, Prisma, PostgreSQL, Next.js, Docker Compose
 
 ## How to use this repository
 
