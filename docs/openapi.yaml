@@ -2,9 +2,6 @@ openapi: 3.0.3
 info:
   title: Acme Blooms Leads & Pipeline CRM API
   version: 1.0.0
-  license:
-    name: UNLICENSED
-    url: https://github.com/mostafiz2025/fde-training-projects
   description: |
     Every response uses one shape. Success: `{ "success": true, "data": ... }`.
     Failure: `{ "success": false, "error": { "statusCode": 422, "message": "..." (or a list of messages naming the bad fields) } }`.

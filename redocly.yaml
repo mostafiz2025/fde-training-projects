@@ -3,3 +3,5 @@ extends:
 rules:
   # The health check takes no input, so it has no client error to describe.
   operation-4xx-response: off
+  # The project has no licence, so there is none to name.
+  info-license: off
