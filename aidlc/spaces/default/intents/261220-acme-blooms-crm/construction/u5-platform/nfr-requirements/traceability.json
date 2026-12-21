@@ -1,0 +1,68 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u5-platform",
+  "upstream_ids": [
+    "NFR1",
+    "NFR2",
+    "NFR3",
+    "NFR4",
+    "NFR5",
+    "NFR6",
+    "NFR7",
+    "NFR8",
+    "NFR9",
+    "NFR10"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1",
+      "status": "N/A",
+      "target": "passwords belong to u1-foundation"
+    },
+    {
+      "id": "NFR2",
+      "status": "N/A",
+      "target": "access rules belong to u1, u2 and u3"
+    },
+    {
+      "id": "NFR3",
+      "status": "N/A",
+      "target": "request validation belongs to u1 and u2"
+    },
+    {
+      "id": "NFR4",
+      "status": "N/A",
+      "target": "the response shape belongs to u1; OpenAPI describes it under NFR8.1"
+    },
+    {
+      "id": "NFR5",
+      "status": "OK",
+      "target": "NFR5.5"
+    },
+    {
+      "id": "NFR6",
+      "status": "OK",
+      "target": "NFR6.5"
+    },
+    {
+      "id": "NFR7",
+      "status": "OK",
+      "target": "NFR7.1"
+    },
+    {
+      "id": "NFR8",
+      "status": "OK",
+      "target": "NFR8.1"
+    },
+    {
+      "id": "NFR9",
+      "status": "N/A",
+      "target": "screens are built by u4-web"
+    },
+    {
+      "id": "NFR10",
+      "status": "N/A",
+      "target": "money handling belongs to u1, u2 and u3"
+    }
+  ]
+}
