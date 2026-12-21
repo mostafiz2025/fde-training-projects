@@ -1,0 +1,56 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u5-platform",
+  "upstream_ids": [
+    "NFR-U5.1",
+    "NFR5.5",
+    "NFR7.1",
+    "NFR-U5.2",
+    "NFR-U5.3",
+    "NFR-U5.4",
+    "NFR6.5",
+    "NFR8.1"
+  ],
+  "coverage": [
+    {
+      "id": "NFR-U5.1",
+      "status": "OK",
+      "target": "monitoring-design: health budgets read from docker compose ps"
+    },
+    {
+      "id": "NFR5.5",
+      "status": "OK",
+      "target": "infrastructure-specification: required variables, only .env.example committed"
+    },
+    {
+      "id": "NFR7.1",
+      "status": "OK",
+      "target": "infrastructure-specification: three services with health checks and start order"
+    },
+    {
+      "id": "NFR-U5.2",
+      "status": "OK",
+      "target": "monitoring-design: seed repeat checked by reading"
+    },
+    {
+      "id": "NFR-U5.3",
+      "status": "OK",
+      "target": "infrastructure-specification: one container each, named volume"
+    },
+    {
+      "id": "NFR-U5.4",
+      "status": "OK",
+      "target": "monitoring-design: docker compose ps and make logs"
+    },
+    {
+      "id": "NFR6.5",
+      "status": "OK",
+      "target": "cicd-pipeline: install, lint and test gates"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "cicd-pipeline: documents are plain files checked by reading"
+    }
+  ]
+}
