@@ -22,7 +22,7 @@
 | Service | Role | Configuration | Notes |
 |---|---|---|---|
 | web container | compute | NEXT_PUBLIC_API_URL is a build argument, fixed when the image is built, so a changed address needs a rebuild; it starts after the api is healthy | No secret, no database, no migration |
-| api container | dependency | The u1 image; CORS allows the origins in WEB_ORIGIN, or any origin when it is unset | A wrong WEB_ORIGIN makes every screen show Cannot reach the server |
+| api container | dependency | The u1 image; CORS allows the origins in WEB_ORIGIN (comma separated, no spaces), or any origin when it is unset; docker-compose.yml does not pass WEB_ORIGIN to the api, so under Compose every origin is allowed | Changing API_PORT also needs the same change in NEXT_PUBLIC_API_URL and a rebuild of the web image; a stopped api or a wrong address shows Cannot reach the server |
 
 No cache, queue, search service, CDN, DNS or load balancer is used.
 

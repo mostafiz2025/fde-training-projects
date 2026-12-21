@@ -22,7 +22,7 @@
     {
       "id": "NFR2.7",
       "status": "OK",
-      "target": "infrastructure-specification: the browser reaches only the api, which enforces roles"
+      "target": "infrastructure-specification: the browser reaches only the api; the role rules are enforced there and tested in u1 and u2, not in this unit"
     },
     {
       "id": "NFR-U4.2",
@@ -42,12 +42,12 @@
     {
       "id": "NFR4.9",
       "status": "OK",
-      "target": "infrastructure-specification: wrong WEB_ORIGIN or a stopped api shows Cannot reach the server"
+      "target": "infrastructure-specification: a stopped api or a wrong API address shows Cannot reach the server"
     },
     {
       "id": "NFR9.1",
       "status": "OK",
-      "target": "cicd-pipeline: no automated check, stated as a known limit"
+      "target": "cicd-pipeline: no automated check of the layout or of the page components (stated there)"
     },
     {
       "id": "NFR-U4.3",

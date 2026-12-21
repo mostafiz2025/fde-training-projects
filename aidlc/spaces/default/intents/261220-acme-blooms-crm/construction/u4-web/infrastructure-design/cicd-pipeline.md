@@ -9,7 +9,7 @@ There is no CI workflow and no deployment step (course rule).
 
 1. Build: `make install` installs both packages.
 2. Check: `make lint` runs ESLint, Prettier and stylelint.
-3. Test: `make test` runs Jest and Vitest with the coverage floors.
+3. Test: `make test` runs Jest and Vitest with the coverage floors. The page components and the small-screen layout have no automated test (known limit); `make build` is not a gate before a commit, the web image build in step 4 is the first full build.
 4. Run: `docker compose up` builds and starts the web container and shows health.
 
 | Stage | Gate |
