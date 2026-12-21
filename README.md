@@ -44,7 +44,6 @@
 - [Documentation](#documentation)
 - [Contributing](#contributing)
 - [Troubleshooting](#troubleshooting)
-- [License](#license)
 
 ---
 
@@ -644,8 +643,3 @@ make test && make lint && make build
 | I changed `.env` but nothing changed | Docker keeps the old values | Run `docker compose up --build` again (add `down -v` to also reset the database) |
 | A service stopped by itself | No service restarts automatically | Run `docker compose up` again |
 
----
-
-## License
-
-No license file is included. This is a learning project, shared for review.
