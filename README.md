@@ -533,7 +533,7 @@ The full description is in [`docs/openapi.yaml`](docs/openapi.yaml).
 | `GET /dashboard/stats` | Count and exact total per status |
 | `GET /dashboard/activity` | Recent activity |
 
-To call the api by hand: `POST /auth/login` with an email and password, then send the returned token as `Authorization: Bearer <token>`.
+To call the api by hand: `POST /auth/login` with an email and password, then send the returned token as `Authorization: Bearer YOUR_TOKEN`.
 
 ---
 
