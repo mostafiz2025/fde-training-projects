@@ -15,7 +15,7 @@ Projects built during Forward Deployed Engineer (FDE) training. Each project liv
 | Branch | Project | Module | Status |
 |---|---|---|---|
 | [`feature/hr-leave-management`](https://github.com/mostafiz2025/fde-training-projects/tree/feature/hr-leave-management) | Acme Textiles Leave Management (project-1) | HR | Done |
-| [`feature/crm-leads-pipeline`](https://github.com/mostafiz2025/fde-training-projects/tree/feature/crm-leads-pipeline) | Acme Blooms Leads and Pipeline CRM (project-2) | Sales / CRM | Done |
+| [`feature/crm-leads-pipeline`](https://github.com/mostafiz2025/fde-training-projects/tree/feature/crm-leads-pipeline) | Acme Blooms Leads and Pipeline CRM (project-1) | Sales / CRM | Done |
 
 ---
 
