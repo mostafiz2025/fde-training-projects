@@ -1,0 +1,56 @@
+{
+  "stage": "nfr-design",
+  "unit": "u5-platform",
+  "upstream_ids": [
+    "NFR-U5.1",
+    "NFR5.5",
+    "NFR7.1",
+    "NFR-U5.2",
+    "NFR-U5.3",
+    "NFR-U5.4",
+    "NFR6.5",
+    "NFR8.1"
+  ],
+  "coverage": [
+    {
+      "id": "NFR-U5.1",
+      "status": "OK",
+      "target": "performance-design: start order and budgets"
+    },
+    {
+      "id": "NFR5.5",
+      "status": "OK",
+      "target": "security-design: .env from .env.example, required variables, local-only limits"
+    },
+    {
+      "id": "NFR7.1",
+      "status": "OK",
+      "target": "reliability-design: start command applies migrations and seed"
+    },
+    {
+      "id": "NFR-U5.2",
+      "status": "OK",
+      "target": "reliability-design: seed upserts, no restart policy"
+    },
+    {
+      "id": "NFR-U5.3",
+      "status": "OK",
+      "target": "scalability-design: one container each, named volume"
+    },
+    {
+      "id": "NFR-U5.4",
+      "status": "OK",
+      "target": "observability-design: docker compose ps and make logs"
+    },
+    {
+      "id": "NFR6.5",
+      "status": "OK",
+      "target": "logical-components: Makefile targets and Dockerfiles"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "logical-components: openapi, README and SUBMISSION kept by hand"
+    }
+  ]
+}
