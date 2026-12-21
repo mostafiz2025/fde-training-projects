@@ -3,6 +3,10 @@
 BMAD agent: Winston (System Architect)
 Status: Draft for approval
 
+![ERD picture](erd.png)
+
+The same diagram as text (Mermaid), so it can be edited:
+
 ```mermaid
 erDiagram
   User ||--o{ Lead : "is assigned"
