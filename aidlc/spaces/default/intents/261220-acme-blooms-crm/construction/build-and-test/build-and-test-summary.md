@@ -62,9 +62,9 @@ Each package at 80% statements, functions and lines and 70% branches. Backend 99
 | NFR-U3.2 (u3) | u3 NFR requirements | The unit never writes | No create, update, delete or upsert call in src/dashboard | git grep | build-and-test | Met |
 | NFR6.3 (u3) | u3 NFR requirements | Same stack, coverage at the floor | As NFR6.1 | fresh clone run | build-and-test | Met |
 | NFR-U4.4 (u4) | u4 NFR requirements | No browser log, failures shown on screen | No console call in app, components or lib | grep | build-and-test | Met |
-| NFR-U4.1 (u4) | u4 NFR requirements | First content within 2 s | The pages are served in 12 to 55 ms and the data calls answer in under 30 ms; first content in a browser was not timed because no browser was run | curl timings; scratchpad latency script | build-and-test | Unverified |
+| NFR-U4.1 (u4) | u4 NFR requirements | First content within 2 s | The pages are served in 12 to 55 ms and the data calls answer in under 30 ms; first contentful paint in Chrome (headless, this computer, local Docker) was 56 to 92 ms for the login and dashboard pages, 5 runs each | curl timings; Chrome run with Playwright, performance entries | build-and-test | Met |
 | NFR4.9 (u4) | u4 NFR requirements | Server unreachable or error is shown, Retry on three screens | Test "explains when the server cannot be reached" passes; the known limits are listed in code-summary.md | frontend/lib/api.test.ts | build-and-test | Met |
-| NFR9.1 (u4) | u4 NFR requirements | Small-screen layout at 640 px with a drawer | The rule is in globals.css; no real browser engine was run | none; see the line at the approval gate | build-and-test | Unverified |
+| NFR9.1 (u4) | u4 NFR requirements | Small-screen layout at 640 px with a drawer | In Chrome at 640 px and 390 px the sidebar is hidden, the Menu button opens it as a drawer, tapping a link goes to the page and closes it; at 641 px it stays open; no sideways scroll on dashboard, leads, new lead and pipeline | Chrome run with Playwright (screenshots, sidebar position, page width) | build-and-test | Met |
 | NFR-U4.3 (u4) | u4 NFR requirements | Lists load every lead, no paging | The list call answers 506 leads in 29 ms; behaviour in a browser was not run | scratchpad latency script | build-and-test | Met |
 | NFR2.7 (u4) | u4 NFR requirements | Server enforces every role rule | The role and ownership tests of u1 and u2 pass | make test | build-and-test | Met |
 | NFR-U4.2 (u4) | u4 NFR requirements | A rejected token returns to login; no HTML injection | expired_token_returns_to_login and wrong_login_does_not_redirect pass; no dangerouslySetInnerHTML | frontend/lib/api.test.ts; git grep | build-and-test | Met |
@@ -80,7 +80,7 @@ Each package at 80% statements, functions and lines and 70% branches. Backend 99
 | NFR6.5 (u5) | u5 NFR requirements | make install, test, lint pass on a fresh clone | install, test, lint and build all exit 0 on a fresh git clone | fresh clone logs | build-and-test | Met |
 | NFR8.1 (u5) | u5 NFR requirements | OpenAPI lists every endpoint of the SRS table | All 12 endpoints present, including health and the two dashboard routes | docs/openapi.yaml against srs.md | build-and-test | Met |
 
-Totals: 58 targets, 56 Met, 2 Unverified, 0 Not Met. NFR4.4 and NFR7.3 were Not Met at first and were fixed in this stage (see test-results.md).
+Totals: 58 targets, 58 Met, 0 Unverified, 0 Not Met (NFR9.1 and NFR-U4.1 were Unverified at first and were measured afterwards in Chrome). NFR4.4 and NFR7.3 were Not Met at first and were fixed in this stage (see test-results.md).
 
 ## Readiness assessment
 
@@ -88,7 +88,7 @@ Build-ready: yes. Test-ready: yes. Deployment-ready: not applicable (local Docke
 
 ## Known limitations or outstanding items
 
-- Two targets are Unverified because no real browser engine was run: NFR9.1 (small-screen layout) and NFR-U4.1 (first content within 2 seconds). The pages were served and the data calls answered fast, but a person has not looked at them in a browser.
+- NFR9.1 (small-screen layout) and NFR-U4.1 (first content within 2 seconds) were first Unverified because no browser had been run. They were then checked in Chrome (see their rows). The checks ran on this one computer against the local stack, not on a phone or a slow network; no automated browser test is kept in the repository.
 - The pages and the layout have no automated test; the screens are covered only by helper tests, the type checker and the linters.
 - A status move reads the lead and then updates it without re-checking the old status, so two simultaneous moves can both pass.
 - The design items not built: donut chart, floral photo, component library, Assigned To column and assignee filter, pipeline column totals.

@@ -307,7 +307,7 @@ Log in with a demo user. The password for all of them is `Password@123`.
 A short walk through:
 
 1. Log in as the **owner**. The Dashboard shows a count and a total taka amount per status, a pipeline overview and recent activity.
-2. Open **Leads**. Search by name or phone, and filter by status or source.
+2. Open **Leads**. Type a name or phone and press the **Search** button (typing alone does not filter), and use the status and source filters.
 3. Click **New lead**. Save a lead with the phone `01712-345678` and choose a salesperson. Then try the phone `+8801712345678`: it is rejected because it is the same number. (Do not use `01711-000000`: that is the demo lead Rina.)
 4. Open the lead, edit the amount, then move it New, Proposal sent, then Lost (a reason is asked). After Lost the lead is closed.
 5. Open **Pipeline** to see the four columns and the Move to button.

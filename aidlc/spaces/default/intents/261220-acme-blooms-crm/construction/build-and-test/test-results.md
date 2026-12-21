@@ -36,7 +36,7 @@ The backend then gained 3 tests for the logging fix below (143 in total, 11 suit
 
 ## Not run
 
-No real browser engine was run, so the screens, the small-screen layout and the 2 second first-content target (NFR9.1, NFR-U4.1) are Unverified. No test makes the dashboard query fail and none runs the seed twice (the seed was run twice by hand above).
+The small-screen layout and the 2 second first-content target (NFR9.1, NFR-U4.1) were first Unverified and were later checked in Chrome with a one-off script (login, create, edit, move, Lost with reason, search, pipeline, owner and salesperson views, 390 px layout); the script is not kept in the repository. No test makes the dashboard query fail and none runs the seed twice (the seed was run twice by hand above).
 
 ## Assumptions & Open Questions
 
