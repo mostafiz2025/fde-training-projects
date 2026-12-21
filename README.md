@@ -164,10 +164,11 @@ The demo accounts and passwords are fake and only for trying the project on your
 | `JWT_SECRET` | Secret used to sign login tokens. Required, the api will not start without it | `change-me-to-a-long-random-string` |
 | `SEED_ON_START` | `true` loads the demo data when the api starts | `true` |
 | `SEED_PASSWORD` | Password of the demo users | `Password@123` |
+| `DB_PORT` | Port of the database on your computer (only for tools and Option B; the other services reach it inside Docker) | `5432` |
 | `API_PORT` | Port of the api on your computer | `3001` |
 | `WEB_PORT` | Port of the web app on your computer | `3000` |
 | `NEXT_PUBLIC_API_URL` | Where the **browser** finds the api. It is fixed when the web image is built | `http://localhost:3001` |
-| `DATABASE_URL` | Only for Option B (running the api outside Docker) | `postgresql://crm:...@localhost:5432/crm?schema=public` |
+| `DATABASE_URL` | Only for Option B (running the api outside Docker); its port must match `DB_PORT` | `postgresql://crm:...@localhost:5432/crm?schema=public` |
 
 If you change `NEXT_PUBLIC_API_URL`, `API_PORT` or `WEB_PORT`, run `docker compose up --build` again. If you change `API_PORT`, change `NEXT_PUBLIC_API_URL` to the same port.
 
@@ -241,7 +242,7 @@ Expected result: all tests pass (143 backend and 25 frontend tests at the last c
 | What you see | Why | What to do |
 | --- | --- | --- |
 | `Set POSTGRES_PASSWORD in .env` or `Set JWT_SECRET in .env` | There is no `.env` file, or the value is empty | Do Step 2 (copy `.env.example` to `.env`) |
-| `port is already allocated` or the app does not open | Another program uses port 3000, 3001 or 5432 | Change `WEB_PORT` or `API_PORT` in `.env` (and `NEXT_PUBLIC_API_URL` to match the api port), then `docker compose up --build`. If 5432 is used, stop the other PostgreSQL |
+| `port is already allocated` or the app does not open | Another program uses port 3000, 3001 or 5432 | Change `WEB_PORT`, `API_PORT` or `DB_PORT` in `.env` (and `NEXT_PUBLIC_API_URL` to match the api port), then `docker compose up --build`. A PostgreSQL already installed on your computer often uses 5432: set `DB_PORT=5433` (and use port 5433 in `DATABASE_URL` for Option B) |
 | `Cannot connect to the Docker daemon` | Docker Desktop is not running | Start Docker Desktop and wait until it says it is running |
 | The page opens but shows `Cannot reach the server` | The api is stopped, or the browser uses a wrong api address | Run `docker compose ps`; if the api is not healthy read `docker compose logs api`. Check that `NEXT_PUBLIC_API_URL` matches `API_PORT`, then `docker compose up --build` |
 | `docker compose up` stops after the api fails | A migration or the seed failed, and the api stops on purpose | Read the reason with `docker compose logs api`. For a broken old database run `docker compose down -v` and start again |
