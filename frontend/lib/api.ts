@@ -6,6 +6,7 @@ import type {
   LeadEditBody,
   LeadSource,
   LeadStatus,
+  PageMeta,
   SessionUser,
   StageStats,
   UserSummary,
@@ -61,12 +62,12 @@ export function endExpiredSession(): void {
   window.location.assign('/login');
 }
 
-/** Call the API and unwrap { success, data }. Throws ApiError with the API's message. */
-export async function request<T>(
+/** Call the API and keep { data, meta } (meta is set on paged lists). Throws ApiError with the API's message. */
+export async function requestPage<T>(
   path: string,
   options: { method?: string; body?: unknown; token?: string | null } = {},
   fetcher: FetchLike = fetch,
-): Promise<T> {
+): Promise<{ data: T; meta?: PageMeta }> {
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };
   if (options.token) headers.Authorization = `Bearer ${options.token}`;
 
@@ -84,6 +85,7 @@ export async function request<T>(
   let payload: {
     success?: boolean;
     data?: T;
+    meta?: PageMeta;
     error?: { statusCode?: number; message?: string | string[] };
   } = {};
   try {
@@ -101,7 +103,37 @@ export async function request<T>(
       : (raw ?? `Request failed (${response.status})`);
     throw new ApiError(payload.error?.statusCode ?? response.status, message);
   }
-  return payload.data as T;
+  return { data: payload.data as T, meta: payload.meta };
+}
+
+/** Call the API and unwrap { success, data }. */
+export async function request<T>(
+  path: string,
+  options: { method?: string; body?: unknown; token?: string | null } = {},
+  fetcher: FetchLike = fetch,
+): Promise<T> {
+  return (await requestPage<T>(path, options, fetcher)).data;
+}
+
+export interface LeadQuery {
+  search?: string;
+  status?: LeadStatus | '';
+  source?: LeadSource | '';
+  page?: number;
+  pageSize?: number;
+}
+
+export const MAX_PAGE_SIZE = 100;
+
+function leadsPath(query: LeadQuery): string {
+  const params = new URLSearchParams();
+  if (query.search) params.set('search', query.search);
+  if (query.status) params.set('status', query.status);
+  if (query.source) params.set('source', query.source);
+  if (query.page) params.set('page', String(query.page));
+  if (query.pageSize) params.set('pageSize', String(query.pageSize));
+  const text = params.toString();
+  return `/leads${text ? `?${text}` : ''}`;
 }
 
 export const api = {
@@ -111,8 +143,19 @@ export const api = {
       body: { email, password },
     }),
   users: (token: string) => request<UserSummary[]>('/users', { token }),
-  leads: (token: string, search?: string) =>
-    request<Lead[]>(`/leads${search ? `?search=${encodeURIComponent(search)}` : ''}`, { token }),
+  leadsPage: (token: string, query: LeadQuery = {}) =>
+    requestPage<Lead[]>(leadsPath(query), { token }),
+  /** Every lead, read page by page (the board needs them all). */
+  allLeads: async (token: string): Promise<Lead[]> => {
+    const all: Lead[] = [];
+    for (let page = 1; ; page += 1) {
+      const result = await requestPage<Lead[]>(leadsPath({ page, pageSize: MAX_PAGE_SIZE }), {
+        token,
+      });
+      all.push(...result.data);
+      if (page >= (result.meta?.totalPages ?? 1)) return all;
+    }
+  },
   lead: (token: string, id: string) => request<Lead>(`/leads/${id}`, { token }),
   createLead: (
     token: string,

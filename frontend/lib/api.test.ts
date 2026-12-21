@@ -171,8 +171,14 @@ describe('api helpers', () => {
     try {
       await api.login('a@b.test', 'pw');
       await api.users('t');
-      await api.leads('t');
-      await api.leads('t', 'rin a');
+      await api.leadsPage('t');
+      await api.leadsPage('t', {
+        search: 'rin a',
+        status: 'NEW',
+        source: 'PHONE',
+        page: 2,
+        pageSize: 5,
+      });
       await api.lead('t', 'id1');
       await api.createLead('t', {
         customerName: 'R',
@@ -193,7 +199,7 @@ describe('api helpers', () => {
       'POST /auth/login',
       'GET /users',
       'GET /leads',
-      'GET /leads?search=rin%20a',
+      'GET /leads?search=rin+a&status=NEW&source=PHONE&page=2&pageSize=5',
       'GET /leads/id1',
       'POST /leads',
       'PATCH /leads/id1/status',
@@ -203,5 +209,30 @@ describe('api helpers', () => {
       'GET /leads/id1/edits',
       'GET /dashboard/stats',
     ]);
+  });
+
+  it('allLeads reads every page until the last one', async () => {
+    const original = globalThis.fetch;
+    const urls: string[] = [];
+    globalThis.fetch = vi.fn().mockImplementation(async (url: string) => {
+      urls.push(url.replace(/^https?:\/\/[^/]+/, ''));
+      const page = Number(new URL(url).searchParams.get('page'));
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          success: true,
+          data: [{ id: 'lead' + page }],
+          meta: { page, pageSize: 100, total: 150, totalPages: 2 },
+        }),
+      };
+    }) as unknown as typeof fetch;
+    try {
+      const all = await api.allLeads('t');
+      expect(all.map((lead) => lead.id)).toEqual(['lead1', 'lead2']);
+      expect(urls).toEqual(['/leads?page=1&pageSize=100', '/leads?page=2&pageSize=100']);
+    } finally {
+      globalThis.fetch = original;
+    }
   });
 });

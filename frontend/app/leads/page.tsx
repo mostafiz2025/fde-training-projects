@@ -6,7 +6,9 @@ import Shell from '@/components/Shell';
 import StatusBadge from '@/components/StatusBadge';
 import { api } from '@/lib/api';
 import { formatBdt, formatDate, SOURCE_LABELS, STAGES, STATUS_LABELS } from '@/lib/leads';
-import type { Lead, LeadSource, LeadStatus } from '@/lib/types';
+import type { Lead, LeadSource, LeadStatus, PageMeta } from '@/lib/types';
+
+const PAGE_SIZE = 20;
 
 function LeadList({ token }: { token: string }) {
   const [search, setSearch] = useState('');
@@ -16,6 +18,8 @@ function LeadList({ token }: { token: string }) {
   const [status, setStatus] = useState<LeadStatus | ''>('');
   const [source, setSource] = useState<LeadSource | ''>('');
   const [attempt, setAttempt] = useState(0);
+  const [page, setPage] = useState(1);
+  const [meta, setMeta] = useState<PageMeta | null>(null);
 
   useEffect(() => {
     const initial = new URLSearchParams(window.location.search).get('search') ?? '';
@@ -26,14 +30,15 @@ function LeadList({ token }: { token: string }) {
   useEffect(() => {
     setError('');
     api
-      .leads(token, query)
-      .then(setLeads)
+      .leadsPage(token, { search: query, status, source, page, pageSize: PAGE_SIZE })
+      .then((result) => {
+        setLeads(result.data);
+        setMeta(result.meta ?? null);
+      })
       .catch((caught: Error) => setError(caught.message));
-  }, [token, query, attempt]);
+  }, [token, query, status, source, page, attempt]);
 
-  const shown = (leads ?? []).filter(
-    (lead) => (!status || lead.status === status) && (!source || lead.source === source),
-  );
+  const shown = leads ?? [];
 
   return (
     <>
@@ -42,6 +47,7 @@ function LeadList({ token }: { token: string }) {
         onSubmit={(event) => {
           event.preventDefault();
           setQuery(search.trim());
+          setPage(1);
         }}
       >
         <input
@@ -54,7 +60,10 @@ function LeadList({ token }: { token: string }) {
         <select
           aria-label="Filter by status"
           value={status}
-          onChange={(e) => setStatus(e.target.value as LeadStatus | '')}
+          onChange={(e) => {
+            setStatus(e.target.value as LeadStatus | '');
+            setPage(1);
+          }}
         >
           <option value="">All statuses</option>
           {STAGES.map((stage) => (
@@ -66,7 +75,10 @@ function LeadList({ token }: { token: string }) {
         <select
           aria-label="Filter by source"
           value={source}
-          onChange={(e) => setSource(e.target.value as LeadSource | '')}
+          onChange={(e) => {
+            setSource(e.target.value as LeadSource | '');
+            setPage(1);
+          }}
         >
           <option value="">All sources</option>
           {(Object.keys(SOURCE_LABELS) as LeadSource[]).map((key) => (
@@ -128,6 +140,29 @@ function LeadList({ token }: { token: string }) {
             </tbody>
           </table>
         </div>
+      ) : null}
+      {meta && meta.totalPages > 1 ? (
+        <nav className="pager" aria-label="Pages">
+          <button
+            type="button"
+            className="button button-ghost"
+            disabled={page <= 1}
+            onClick={() => setPage(page - 1)}
+          >
+            Previous
+          </button>
+          <span className="muted">
+            Page {meta.page} of {meta.totalPages} ({meta.total} leads)
+          </span>
+          <button
+            type="button"
+            className="button button-ghost"
+            disabled={page >= meta.totalPages}
+            onClick={() => setPage(page + 1)}
+          >
+            Next
+          </button>
+        </nav>
       ) : null}
     </>
   );

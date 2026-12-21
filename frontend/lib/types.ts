@@ -92,3 +92,10 @@ export interface ActivityEntry {
   changedAt: string;
   changedBy: { id: string; name: string };
 }
+
+export interface PageMeta {
+  page: number;
+  pageSize: number;
+  total: number;
+  totalPages: number;
+}

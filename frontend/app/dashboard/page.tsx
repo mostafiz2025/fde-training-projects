@@ -34,10 +34,10 @@ function Overview({ token, name }: { token: string; name: string }) {
 
   useEffect(() => {
     setError('');
-    Promise.all([api.stats(token), api.leads(token), api.activity(token)])
+    Promise.all([api.stats(token), api.leadsPage(token, { pageSize: 8 }), api.activity(token)])
       .then(([statRows, leadRows, activityRows]) => {
         setStats(statRows);
-        setLeads(leadRows);
+        setLeads(leadRows.data);
         setActivity(activityRows);
       })
       .catch((caught: Error) => setError(caught.message));

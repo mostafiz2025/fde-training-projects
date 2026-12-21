@@ -23,7 +23,7 @@ function Board({ token }: { token: string }) {
   const load = useCallback(() => {
     setError('');
     api
-      .leads(token)
+      .allLeads(token)
       .then(setLeads)
       .catch((caught: Error) => setError(caught.message));
   }, [token]);
