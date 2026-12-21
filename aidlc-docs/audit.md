@@ -22,6 +22,9 @@ Every entry is a real step from the git history or a real command run. Times are
 | 16 | Fresh clone check after these changes: `make install`, `make test` (135 + 23 tests pass) and `make lint` all passed | command output |
 | 17 | AI-DLC Inception phase finished: domain design, units generation, contract design and delivery planning ran with approval at each gate; Construction started and was stopped at the first Unit (functional design for u1-foundation) because time ran out | `aidlc/spaces/default/intents/261220-acme-blooms-crm/inception/` |
 
+| 18 | AI-DLC Construction ran for all five units (foundation, leads, dashboard, web, platform): functional design, NFR requirements, NFR design, infrastructure design and code generation, each with a separate reviewer and an approved unit checkpoint (`make test`). The passes checked the earlier code against new designs and found real gaps, fixed in commits: `/health` now queries the database, login email trimmed and no fallback signing secret, a rejected token returns to login, rejected requests are logged, Vitest alias path | `aidlc/spaces/default/intents/261220-acme-blooms-crm/construction/` |
+| 19 | Build and Test: fresh clone `make install`, `make test` (143 backend and 25 frontend tests pass), `make lint` and `make build` exit 0; live Compose checks at 506 leads (p95 at most 146 ms), cold start 24 s, seed run twice; 58 targets, 56 Met, 2 Unverified (no real browser run) | `construction/build-and-test/` |
+
 ## Decisions
 
 - NestJS 11 and Prisma 6 were pinned because NestJS 12 is ESM-only and broke Jest.

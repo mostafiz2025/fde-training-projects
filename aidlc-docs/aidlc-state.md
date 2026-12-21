@@ -2,7 +2,7 @@
 
 BMAD agent: Winston (System Architect) for design documents; Sofia (Product Owner) for stories.
 
-Last updated: 2026-12-20
+Last updated: 2026-12-21
 
 ## Project
 
@@ -16,15 +16,15 @@ Last updated: 2026-12-20
 | Stage | Status | Evidence |
 | --- | --- | --- |
 | Workspace scaffold, detection, state init | Done | `aidlc/` record |
-| Practices discovery | Started, paused (questions not answered) | `aidlc/spaces/default/intents/261220-acme-blooms-crm/inception/practices-discovery/` |
+| Practices discovery | Done (affirmed) | `aidlc/spaces/default/intents/261220-acme-blooms-crm/inception/practices-discovery/` |
 | Requirements (BRD, PRD, personas, SRS) | Done, written as BMAD agents | `inception/requirements/` |
 | User stories (epics, stories, QA checkpoints) | Done | `inception/requirements/` |
 | Domain design, architecture, ERD | Done | `inception/application-design/` |
 | Delivery planning | Done | `construction/execution-plan.md` |
-| Code generation | Done | `backend/`, `frontend/` |
-| Build and test | Done | `construction/build-and-test-summary.md` |
+| Construction: functional design, NFR requirements, NFR design, infrastructure design, code generation for u1 to u5 | Done, each reviewed, unit checkpoints approved | `aidlc/spaces/default/intents/261220-acme-blooms-crm/construction/` |
+| Build and test | Done, waiting for approval | `aidlc/spaces/default/intents/261220-acme-blooms-crm/construction/build-and-test/` |
 | CI pipeline, deployment, operation stages | Skipped for this project | Docker Compose is the run target |
 
 ## Honest note
 
-AI-DLC ran eight of its 14 stages with an approval at each gate: the whole Inception phase (practices discovery, requirements analysis, user stories, refined mockups, domain design, units generation, contract design, delivery planning). The six Construction stages (functional design to build and test) were not run because of the time limit; the design, plan, code and tests were produced earlier from the brief and the BMAD documents and are recorded in `audit.md`.
+AI-DLC ran all 14 stages with an approval at each gate. The code, tests, OpenAPI file and Docker setup were built earlier from the brief and the BMAD documents, before the Construction stages ran; those stages (per unit: functional design, NFR requirements, NFR design, infrastructure design, code generation) checked the existing code against new designs and fixed the gaps they found, they did not generate it. Build and Test ran on a fresh clone and on the local Compose stack. Two targets stay Unverified because no real browser was run. Details are in `SUBMISSION.md` and `audit.md`.
