@@ -45,7 +45,7 @@ See `README.md`. In short: `cp .env.example .env`, `docker compose up --build`; 
 - Frontend: 26 tests on the helpers in `lib/` (98.2% statements); ESLint, Stylelint and Prettier report nothing; `next build` succeeds.
 - Browser: 11 Playwright tests in `e2e/` run in a real Chrome against the Docker stack (login and roles, create lead, duplicate phone, bad phone, New to Proposal sent to Lost with a reason, closed lead has no actions, edit amount, pipeline columns, search by phone, 390 px phone layout).
 - `npm audit` shows no high or critical vulnerability in backend, frontend or e2e (npm `overrides` lift `effect`, `deepmerge-ts` and `postcss` above the vulnerable versions; Prisma 6 and Next 15 are kept). Moderate findings in dev tools remain.
-- `docs/openapi.yaml` lints with 0 errors and 0 warnings (Redocly).
+- `docs/openapi.yaml` lints with 0 errors in Redocly (recommended rules). Two advisory warnings remain: no licence is named, and `/health` has no 4xx response because it takes no input.
 - On the local Docker Compose stack with 506 leads loaded (then removed): every api action answered with a 95th percentile of at most 146 ms (limit 1 s); cold start to healthy took 24 s; the seed ran twice with no duplicates; stored passwords are bcrypt cost 10; an expired token is refused; the stack refuses to start without POSTGRES_PASSWORD or JWT_SECRET.
 - Build and Test target matrix: 58 targets, 58 Met (the small-screen layout and first-content targets were checked afterwards in Chrome), in `aidlc/spaces/default/intents/261220-acme-blooms-crm/construction/build-and-test/`.
 
