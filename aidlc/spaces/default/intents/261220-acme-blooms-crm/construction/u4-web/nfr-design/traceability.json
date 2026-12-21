@@ -1,0 +1,68 @@
+{
+  "stage": "nfr-design",
+  "unit": "u4-web",
+  "upstream_ids": [
+    "NFR-U4.1",
+    "NFR2.7",
+    "NFR-U4.2",
+    "NFR5.4",
+    "NFR10.3",
+    "NFR4.9",
+    "NFR9.1",
+    "NFR-U4.3",
+    "NFR-U4.4",
+    "NFR6.4"
+  ],
+  "coverage": [
+    {
+      "id": "NFR-U4.1",
+      "status": "OK",
+      "target": "performance-design: effect per screen, search on the server, filters in the browser"
+    },
+    {
+      "id": "NFR2.7",
+      "status": "OK",
+      "target": "security-design: role menu is a convenience, server enforces"
+    },
+    {
+      "id": "NFR-U4.2",
+      "status": "OK",
+      "target": "security-design: 401 ends the session, token in local storage, text not HTML"
+    },
+    {
+      "id": "NFR5.4",
+      "status": "OK",
+      "target": "security-design: API address from an environment variable"
+    },
+    {
+      "id": "NFR10.3",
+      "status": "OK",
+      "target": "security-design: amounts stay strings, one display helper"
+    },
+    {
+      "id": "NFR4.9",
+      "status": "OK",
+      "target": "reliability-design: error state with the server message, Retry counter"
+    },
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "reliability-design: 640 pixel media query and drawer"
+    },
+    {
+      "id": "NFR-U4.3",
+      "status": "OK",
+      "target": "scalability-design: no cache, no paging"
+    },
+    {
+      "id": "NFR-U4.4",
+      "status": "OK",
+      "target": "observability-design: no browser log, failures shown on screen"
+    },
+    {
+      "id": "NFR6.4",
+      "status": "OK",
+      "target": "logical-components: Next.js, React, Tailwind, Vitest on lib helpers"
+    }
+  ]
+}
