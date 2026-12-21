@@ -591,8 +591,6 @@ The placeholder secrets in `.env.example`, the demo password and the database po
 
 | Document | Path |
 | --- | --- |
-| Project brief | [`acme-blooms-crm-project-brief.md`](acme-blooms-crm-project-brief.md) |
-| UI and UX design | [`acme-blooms-crm-design.md`](acme-blooms-crm-design.md) |
 | API description | [`docs/openapi.yaml`](docs/openapi.yaml) |
 | Requirements and user stories | [`aidlc-docs/inception/requirements/`](aidlc-docs/inception/requirements/) |
 | Architecture and database diagram | [`aidlc-docs/inception/application-design/`](aidlc-docs/inception/application-design/) |
