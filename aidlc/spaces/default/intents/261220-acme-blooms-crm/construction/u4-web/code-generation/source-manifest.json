@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "stage": "code-generation",
+  "unit": "u4-web",
+  "writes": [
+    {
+      "path": "frontend/lib/api.ts"
+    },
+    {
+      "path": "frontend/lib/api.test.ts"
+    },
+    {
+      "path": "frontend/lib/leads.ts"
+    },
+    {
+      "path": "frontend/lib/leads.test.ts"
+    },
+    {
+      "path": "frontend/lib/types.ts"
+    },
+    {
+      "path": "frontend/components/Shell.tsx"
+    },
+    {
+      "path": "frontend/components/StatusBadge.tsx"
+    },
+    {
+      "path": "frontend/app/globals.css"
+    },
+    {
+      "path": "frontend/app/layout.tsx"
+    },
+    {
+      "path": "frontend/app/page.tsx"
+    },
+    {
+      "path": "frontend/app/login/page.tsx"
+    },
+    {
+      "path": "frontend/app/dashboard/page.tsx"
+    },
+    {
+      "path": "frontend/app/leads/page.tsx"
+    },
+    {
+      "path": "frontend/app/leads/new/page.tsx"
+    },
+    {
+      "path": "frontend/app/leads/[id]/page.tsx"
+    },
+    {
+      "path": "frontend/app/pipeline/page.tsx"
+    },
+    {
+      "path": "frontend/app/users/page.tsx"
+    },
+    {
+      "path": "frontend/Dockerfile"
+    },
+    {
+      "path": "frontend/package.json"
+    },
+    {
+      "path": "frontend/vitest.config.mts"
+    }
+  ]
+}

@@ -1,0 +1,500 @@
+{
+  "stage": "code-generation",
+  "unit": "u4-web",
+  "upstream_ids": [
+    "AC1.1.1",
+    "AC1.1.2",
+    "AC1.2.1",
+    "AC1.2.2",
+    "AC1.3.1",
+    "AC1.3.2",
+    "AC1.3.3",
+    "AC2.1.1",
+    "AC2.1.2",
+    "AC2.2.1",
+    "AC2.2.2",
+    "AC2.3.1",
+    "AC2.3.2",
+    "AC2.3.3",
+    "AC2.3.4",
+    "AC2.4.1",
+    "AC2.4.2",
+    "AC2.5.1",
+    "AC3.1.1",
+    "AC3.1.2",
+    "AC3.1.3",
+    "AC3.1.4",
+    "AC3.2.1",
+    "AC3.2.2",
+    "AC3.2.3",
+    "AC3.3.1",
+    "AC3.3.2",
+    "AC3.3.3",
+    "AC3.4.1",
+    "AC3.4.2",
+    "AC3.5.1",
+    "AC3.5.2",
+    "AC3.5.3",
+    "AC4.1.1",
+    "AC4.2.1",
+    "AC4.3.1",
+    "AC4.3.2",
+    "AC4.4.1",
+    "AC4.4.2",
+    "AC4.4.3",
+    "AC4.5.1",
+    "AC4.5.2",
+    "AC4.6.1",
+    "AC4.6.2",
+    "AC4.6.3",
+    "AC4.7.1",
+    "AC5.1.1",
+    "AC5.1.2",
+    "AC5.1.3",
+    "AC5.1.4",
+    "AC5.2.1",
+    "AC5.2.2",
+    "AC5.2.3",
+    "AC5.2.4",
+    "AC5.2.5",
+    "AC6.1.1",
+    "AC6.1.2",
+    "AC6.2.1",
+    "AC7.6.1",
+    "NFR-U4.1",
+    "NFR2.7",
+    "NFR-U4.2",
+    "NFR5.4",
+    "NFR10.3",
+    "NFR4.9",
+    "NFR9.1",
+    "NFR-U4.3",
+    "NFR-U4.4",
+    "NFR6.4",
+    "BR4.1",
+    "BR4.2",
+    "BR4.3",
+    "BR4.4",
+    "BR4.5",
+    "BR4.6",
+    "BR4.7",
+    "BR4.8",
+    "BR4.9",
+    "BR4.10",
+    "BR4.11",
+    "BR4.12",
+    "BR4.13"
+  ],
+  "coverage": [
+    {
+      "id": "AC1.1.1",
+      "status": "OK",
+      "target": "frontend/app/login/page.tsx"
+    },
+    {
+      "id": "AC1.1.2",
+      "status": "OK",
+      "target": "frontend/app/login/page.tsx"
+    },
+    {
+      "id": "AC1.2.1",
+      "status": "OK",
+      "target": "frontend/components/Shell.tsx"
+    },
+    {
+      "id": "AC1.2.2",
+      "status": "OK",
+      "target": "frontend/components/Shell.tsx"
+    },
+    {
+      "id": "AC1.3.1",
+      "status": "OK",
+      "target": "frontend/app/leads/[id]/page.tsx"
+    },
+    {
+      "id": "AC1.3.2",
+      "status": "OK",
+      "target": "frontend/app/leads/[id]/page.tsx"
+    },
+    {
+      "id": "AC1.3.3",
+      "status": "OK",
+      "target": "frontend/app/leads/[id]/page.tsx"
+    },
+    {
+      "id": "AC2.1.1",
+      "status": "OK",
+      "target": "frontend/app/leads/new/page.tsx"
+    },
+    {
+      "id": "AC2.1.2",
+      "status": "OK",
+      "target": "frontend/app/leads/new/page.tsx"
+    },
+    {
+      "id": "AC2.2.1",
+      "status": "OK",
+      "target": "frontend/app/leads/new/page.tsx"
+    },
+    {
+      "id": "AC2.2.2",
+      "status": "OK",
+      "target": "frontend/app/leads/new/page.tsx"
+    },
+    {
+      "id": "AC2.3.1",
+      "status": "OK",
+      "target": "frontend/app/leads/new/page.tsx"
+    },
+    {
+      "id": "AC2.3.2",
+      "status": "OK",
+      "target": "frontend/app/leads/new/page.tsx"
+    },
+    {
+      "id": "AC2.3.3",
+      "status": "OK",
+      "target": "frontend/app/leads/new/page.tsx"
+    },
+    {
+      "id": "AC2.3.4",
+      "status": "OK",
+      "target": "frontend/app/leads/new/page.tsx"
+    },
+    {
+      "id": "AC2.4.1",
+      "status": "OK",
+      "target": "frontend/app/leads/new/page.tsx"
+    },
+    {
+      "id": "AC2.4.2",
+      "status": "OK",
+      "target": "frontend/app/leads/new/page.tsx"
+    },
+    {
+      "id": "AC2.5.1",
+      "status": "OK",
+      "target": "frontend/app/leads/[id]/page.tsx"
+    },
+    {
+      "id": "AC3.1.1",
+      "status": "OK",
+      "target": "frontend/app/leads/[id]/page.tsx"
+    },
+    {
+      "id": "AC3.1.2",
+      "status": "OK",
+      "target": "frontend/app/leads/[id]/page.tsx"
+    },
+    {
+      "id": "AC3.1.3",
+      "status": "OK",
+      "target": "frontend/app/leads/[id]/page.tsx"
+    },
+    {
+      "id": "AC3.1.4",
+      "status": "OK",
+      "target": "frontend/app/leads/[id]/page.tsx"
+    },
+    {
+      "id": "AC3.2.1",
+      "status": "OK",
+      "target": "frontend/app/leads/new/page.tsx"
+    },
+    {
+      "id": "AC3.2.2",
+      "status": "OK",
+      "target": "frontend/app/leads/new/page.tsx"
+    },
+    {
+      "id": "AC3.2.3",
+      "status": "OK",
+      "target": "frontend/app/leads/new/page.tsx"
+    },
+    {
+      "id": "AC3.3.1",
+      "status": "OK",
+      "target": "frontend/app/leads/[id]/page.tsx"
+    },
+    {
+      "id": "AC3.3.2",
+      "status": "OK",
+      "target": "frontend/app/leads/[id]/page.tsx"
+    },
+    {
+      "id": "AC3.3.3",
+      "status": "OK",
+      "target": "frontend/app/leads/[id]/page.tsx"
+    },
+    {
+      "id": "AC3.4.1",
+      "status": "OK",
+      "target": "frontend/app/leads/[id]/page.tsx"
+    },
+    {
+      "id": "AC3.4.2",
+      "status": "OK",
+      "target": "frontend/app/leads/[id]/page.tsx"
+    },
+    {
+      "id": "AC3.5.1",
+      "status": "OK",
+      "target": "frontend/app/leads/[id]/page.tsx"
+    },
+    {
+      "id": "AC3.5.2",
+      "status": "OK",
+      "target": "frontend/app/leads/[id]/page.tsx"
+    },
+    {
+      "id": "AC3.5.3",
+      "status": "OK",
+      "target": "frontend/app/leads/[id]/page.tsx"
+    },
+    {
+      "id": "AC4.1.1",
+      "status": "OK",
+      "target": "frontend/lib/leads.ts"
+    },
+    {
+      "id": "AC4.2.1",
+      "status": "OK",
+      "target": "frontend/lib/leads.ts"
+    },
+    {
+      "id": "AC4.3.1",
+      "status": "OK",
+      "target": "frontend/lib/leads.ts"
+    },
+    {
+      "id": "AC4.3.2",
+      "status": "OK",
+      "target": "frontend/lib/leads.ts"
+    },
+    {
+      "id": "AC4.4.1",
+      "status": "OK",
+      "target": "frontend/lib/leads.ts"
+    },
+    {
+      "id": "AC4.4.2",
+      "status": "OK",
+      "target": "frontend/lib/leads.ts"
+    },
+    {
+      "id": "AC4.4.3",
+      "status": "OK",
+      "target": "frontend/lib/leads.ts"
+    },
+    {
+      "id": "AC4.5.1",
+      "status": "OK",
+      "target": "frontend/app/leads/[id]/page.tsx"
+    },
+    {
+      "id": "AC4.5.2",
+      "status": "OK",
+      "target": "frontend/app/leads/[id]/page.tsx"
+    },
+    {
+      "id": "AC4.6.1",
+      "status": "OK",
+      "target": "frontend/app/leads/[id]/page.tsx"
+    },
+    {
+      "id": "AC4.6.2",
+      "status": "OK",
+      "target": "frontend/app/leads/[id]/page.tsx"
+    },
+    {
+      "id": "AC4.6.3",
+      "status": "OK",
+      "target": "frontend/app/leads/[id]/page.tsx"
+    },
+    {
+      "id": "AC4.7.1",
+      "status": "OK",
+      "target": "frontend/app/leads/[id]/page.tsx"
+    },
+    {
+      "id": "AC5.1.1",
+      "status": "OK",
+      "target": "frontend/app/leads/page.tsx"
+    },
+    {
+      "id": "AC5.1.2",
+      "status": "OK",
+      "target": "frontend/app/leads/page.tsx"
+    },
+    {
+      "id": "AC5.1.3",
+      "status": "OK",
+      "target": "frontend/app/leads/page.tsx"
+    },
+    {
+      "id": "AC5.1.4",
+      "status": "OK",
+      "target": "frontend/app/leads/page.tsx"
+    },
+    {
+      "id": "AC5.2.1",
+      "status": "OK",
+      "target": "frontend/app/leads/[id]/page.tsx"
+    },
+    {
+      "id": "AC5.2.2",
+      "status": "OK",
+      "target": "frontend/app/leads/[id]/page.tsx"
+    },
+    {
+      "id": "AC5.2.3",
+      "status": "OK",
+      "target": "frontend/app/leads/[id]/page.tsx"
+    },
+    {
+      "id": "AC5.2.4",
+      "status": "OK",
+      "target": "frontend/app/leads/[id]/page.tsx"
+    },
+    {
+      "id": "AC5.2.5",
+      "status": "OK",
+      "target": "frontend/app/leads/[id]/page.tsx"
+    },
+    {
+      "id": "AC6.1.1",
+      "status": "OK",
+      "target": "frontend/app/dashboard/page.tsx"
+    },
+    {
+      "id": "AC6.1.2",
+      "status": "OK",
+      "target": "frontend/lib/leads.ts"
+    },
+    {
+      "id": "AC6.2.1",
+      "status": "OK",
+      "target": "frontend/app/dashboard/page.tsx"
+    },
+    {
+      "id": "AC7.6.1",
+      "status": "OK",
+      "target": "frontend/app/globals.css"
+    },
+    {
+      "id": "NFR-U4.1",
+      "status": "OK",
+      "target": "frontend/app/dashboard/page.tsx"
+    },
+    {
+      "id": "NFR2.7",
+      "status": "OK",
+      "target": "frontend/components/Shell.tsx"
+    },
+    {
+      "id": "NFR-U4.2",
+      "status": "OK",
+      "target": "frontend/lib/api.ts"
+    },
+    {
+      "id": "NFR5.4",
+      "status": "OK",
+      "target": "frontend/Dockerfile"
+    },
+    {
+      "id": "NFR10.3",
+      "status": "OK",
+      "target": "frontend/lib/leads.ts"
+    },
+    {
+      "id": "NFR4.9",
+      "status": "OK",
+      "target": "frontend/lib/api.ts"
+    },
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "frontend/app/globals.css"
+    },
+    {
+      "id": "NFR-U4.3",
+      "status": "OK",
+      "target": "frontend/app/leads/page.tsx"
+    },
+    {
+      "id": "NFR-U4.4",
+      "status": "OK",
+      "target": "frontend/lib/api.ts"
+    },
+    {
+      "id": "NFR6.4",
+      "status": "OK",
+      "target": "frontend/package.json"
+    },
+    {
+      "id": "BR4.1",
+      "status": "OK",
+      "target": "frontend/app/login/page.tsx"
+    },
+    {
+      "id": "BR4.2",
+      "status": "OK",
+      "target": "frontend/lib/api.ts"
+    },
+    {
+      "id": "BR4.3",
+      "status": "OK",
+      "target": "frontend/components/Shell.tsx"
+    },
+    {
+      "id": "BR4.4",
+      "status": "OK",
+      "target": "frontend/app/leads/page.tsx"
+    },
+    {
+      "id": "BR4.5",
+      "status": "OK",
+      "target": "frontend/app/leads/new/page.tsx"
+    },
+    {
+      "id": "BR4.6",
+      "status": "OK",
+      "target": "frontend/app/leads/[id]/page.tsx"
+    },
+    {
+      "id": "BR4.7",
+      "status": "OK",
+      "target": "frontend/app/leads/[id]/page.tsx"
+    },
+    {
+      "id": "BR4.8",
+      "status": "OK",
+      "target": "frontend/lib/leads.ts"
+    },
+    {
+      "id": "BR4.9",
+      "status": "OK",
+      "target": "frontend/app/dashboard/page.tsx"
+    },
+    {
+      "id": "BR4.10",
+      "status": "OK",
+      "target": "frontend/app/pipeline/page.tsx"
+    },
+    {
+      "id": "BR4.11",
+      "status": "OK",
+      "target": "frontend/app/dashboard/page.tsx"
+    },
+    {
+      "id": "BR4.12",
+      "status": "OK",
+      "target": "frontend/lib/leads.ts"
+    },
+    {
+      "id": "BR4.13",
+      "status": "OK",
+      "target": "frontend/app/globals.css"
+    }
+  ]
+}
