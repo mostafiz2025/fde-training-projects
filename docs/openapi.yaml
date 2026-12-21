@@ -2,23 +2,29 @@ openapi: 3.0.3
 info:
   title: Acme Blooms Leads & Pipeline CRM API
   version: 1.0.0
+  license:
+    name: UNLICENSED
+    url: https://github.com/mostafiz2025/fde-training-projects
   description: |
     Every response uses one shape. Success: `{ "success": true, "data": ... }`.
-    Failure: `{ "success": false, "error": { "statusCode": 400, "message": "..." } }`.
+    Failure: `{ "success": false, "error": { "statusCode": 422, "message": "..." (or a list of messages naming the bad fields) } }`.
     Money is a decimal string with two decimals. Phone numbers are stored as `+8801XXXXXXXXX`.
 servers:
-  - url: http://localhost:3001
+  - url: /
 security:
   - bearerAuth: []
 paths:
   /health:
     get:
+      operationId: getHealth
       summary: Health check
       security: []
       responses:
         '200': { description: API is up }
+        '503': { description: Database not reachable, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } } }
   /auth/login:
     post:
+      operationId: login
       summary: Log in and receive a JWT
       security: []
       requestBody:
@@ -27,11 +33,12 @@ paths:
           application/json:
             schema: { $ref: '#/components/schemas/LoginRequest' }
       responses:
-        '201': { description: Logged in, content: { application/json: { schema: { $ref: '#/components/schemas/LoginResponse' } } } }
-        '400': { $ref: '#/components/responses/Error' }
+        '200': { description: Logged in, content: { application/json: { schema: { $ref: '#/components/schemas/LoginResponse' } } } }
+        '422': { $ref: '#/components/responses/Error' }
         '401': { $ref: '#/components/responses/Error' }
   /users:
     get:
+      operationId: listUsers
       summary: List users (owner only), used to assign a lead to a salesperson
       responses:
         '200': { description: Users }
@@ -39,6 +46,7 @@ paths:
         '403': { $ref: '#/components/responses/Error' }
   /leads:
     post:
+      operationId: createLead
       summary: Create a lead (phone is normalised and must be unique)
       requestBody:
         required: true
@@ -47,21 +55,38 @@ paths:
             schema: { $ref: '#/components/schemas/CreateLead' }
       responses:
         '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/LeadResponse' } } } }
-        '400': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
         '401': { $ref: '#/components/responses/Error' }
         '409': { $ref: '#/components/responses/Error' }
     get:
+      operationId: listLeads
       summary: List leads, newest first (a salesperson sees only their own)
       parameters:
         - name: search
           in: query
           description: Part of the customer name or phone number
-          schema: { type: string }
+          schema: { type: string, maxLength: 100 }
+        - name: status
+          in: query
+          schema: { type: string, enum: [NEW, PROPOSAL_SENT, WON, LOST] }
+        - name: source
+          in: query
+          schema: { type: string, enum: [PHONE, FACEBOOK, WEBSITE] }
+        - name: page
+          in: query
+          description: Page number, starting at 1
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: pageSize
+          in: query
+          description: Leads per page
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
       responses:
-        '200': { description: Leads, content: { application/json: { schema: { $ref: '#/components/schemas/LeadListResponse' } } } }
+        '200': { description: One page of leads with paging meta, content: { application/json: { schema: { $ref: '#/components/schemas/LeadListResponse' } } } }
         '401': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
   /leads/{id}:
     get:
+      operationId: getLead
       summary: Get one lead (404 when a salesperson asks for someone else's lead)
       parameters: [{ $ref: '#/components/parameters/LeadId' }]
       responses:
@@ -69,6 +94,7 @@ paths:
         '401': { $ref: '#/components/responses/Error' }
         '404': { $ref: '#/components/responses/Error' }
     patch:
+      operationId: updateLead
       summary: Edit the details of an open lead (status is not accepted here)
       description: A salesperson edits their own leads; the owner edits any lead and may send assignedToId. The phone is normalised and checked for duplicates again. Won and Lost leads cannot be edited. One edit row is written for every field that really changed.
       parameters: [{ $ref: '#/components/parameters/LeadId' }]
@@ -79,13 +105,14 @@ paths:
             schema: { $ref: '#/components/schemas/UpdateLead' }
       responses:
         '200': { description: Updated lead, content: { application/json: { schema: { $ref: '#/components/schemas/LeadResponse' } } } }
-        '400': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
         '401': { $ref: '#/components/responses/Error' }
         '403': { $ref: '#/components/responses/Error' }
         '404': { $ref: '#/components/responses/Error' }
         '409': { $ref: '#/components/responses/Error' }
   /leads/{id}/edits:
     get:
+      operationId: listLeadEdits
       summary: Edit history of a lead, oldest first
       parameters: [{ $ref: '#/components/parameters/LeadId' }]
       responses:
@@ -94,6 +121,7 @@ paths:
         '404': { $ref: '#/components/responses/Error' }
   /leads/{id}/status:
     patch:
+      operationId: changeLeadStatus
       summary: Move a lead one step (NEW to PROPOSAL_SENT, then WON or LOST)
       description: LOST needs a reason. WON and LOST leads are closed. The change and its history row are saved in one transaction.
       parameters: [{ $ref: '#/components/parameters/LeadId' }]
@@ -104,12 +132,13 @@ paths:
             schema: { $ref: '#/components/schemas/UpdateStatus' }
       responses:
         '200': { description: Updated lead, content: { application/json: { schema: { $ref: '#/components/schemas/LeadResponse' } } } }
-        '400': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
         '401': { $ref: '#/components/responses/Error' }
         '404': { $ref: '#/components/responses/Error' }
         '409': { $ref: '#/components/responses/Error' }
   /leads/{id}/history:
     get:
+      operationId: listLeadHistory
       summary: Status history of a lead, oldest first
       parameters: [{ $ref: '#/components/parameters/LeadId' }]
       responses:
@@ -118,12 +147,14 @@ paths:
         '404': { $ref: '#/components/responses/Error' }
   /dashboard/stats:
     get:
+      operationId: getDashboardStats
       summary: Number of leads and total expected amount per status (salesperson sees own leads only)
       responses:
         '200': { description: One row per status, content: { application/json: { schema: { $ref: '#/components/schemas/StatsResponse' } } } }
         '401': { $ref: '#/components/responses/Error' }
   /dashboard/activity:
     get:
+      operationId: getDashboardActivity
       summary: The 10 latest status moves and field edits, newest first (salesperson sees own leads only)
       responses:
         '200': { description: 'Rows with kind STATUS or EDIT, leadId, customerName, field, oldValue, newValue, changedAt, changedBy' }
@@ -222,7 +253,7 @@ components:
         status: { type: string, enum: [NEW, PROPOSAL_SENT, WON, LOST] }
         lostReason: { type: string, nullable: true }
         assignedToId: { type: string, format: uuid }
-        statusChangedAt: { type: string, format: date-time, description: Last status move, or creation }
+        statusChangedAt: { type: string, format: date-time, description: 'Last status move, or creation' }
         isWaiting: { type: boolean, description: Open lead with no status change for 7 days or more }
         createdAt: { type: string, format: date-time }
         updatedAt: { type: string, format: date-time }
@@ -236,6 +267,13 @@ components:
       properties:
         success: { type: boolean }
         data: { type: array, items: { $ref: '#/components/schemas/Lead' } }
+        meta:
+          type: object
+          properties:
+            page: { type: integer }
+            pageSize: { type: integer }
+            total: { type: integer }
+            totalPages: { type: integer }
     StatsResponse:
       type: object
       properties:
