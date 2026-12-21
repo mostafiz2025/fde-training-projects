@@ -5,8 +5,7 @@
 | | |
 |---|---|
 | Name | BS2193 Md.Mostafizur Rahman |
-| Repo | https://github.com/mostafiz2025/fde-training-projects (public) |
-| Branch with the code | feature/crm-leads-pipeline (the main branch holds only an overview README) |
+| Repo | https://github.com/mostafiz2025/fde-training-projects/tree/feature/crm-leads-pipeline (public, code branch) |
 | Project | project-1 |
 | Track | code |
 | Stack | NestJS API in backend/, Next.js web in frontend/ |
