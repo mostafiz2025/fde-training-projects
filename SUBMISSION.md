@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Name | mostafiz2025 |
+| Name | BS2193 Md.Mostafizur Rahman |
 | Repo | https://github.com/mostafiz2025/fde-training-projects (public) |
 | Branch with the code | feature/crm-leads-pipeline (the main branch holds only an overview README) |
 | Project | project-1 |
@@ -14,7 +14,7 @@
 ## For the learner list
 
 ```yaml
-  - name: mostafiz2025
+  - name: BS2193 Md.Mostafizur Rahman
     repo: mostafiz2025/fde-training-projects
     project: project-1
     track: code
