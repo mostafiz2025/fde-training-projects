@@ -27,7 +27,9 @@
 - [Tech stack](#tech-stack)
 - [Architecture](#architecture)
 - [Prerequisites](#prerequisites)
-- [Quick start (Docker)](#quick-start-docker)
+- [Quick start](#quick-start)
+- [Run it in VS Code](#run-it-in-vs-code)
+- [Step by step guide (Docker)](#step-by-step-guide-docker)
 - [Demo data (seed)](#demo-data-seed)
 - [Configuration](#configuration)
 - [Run it by hand (for development)](#run-it-by-hand-for-development)
@@ -146,9 +148,98 @@ backend/src/
 
 ---
 
-## Quick start (Docker)
+## Quick start
 
-This needs no database or Node.js on your computer.
+```bash
+# 1. Clone and switch to the project branch
+git clone https://github.com/mostafiz2025/fde-training-projects
+cd fde-training-projects
+git checkout feature/crm-leads-pipeline
+
+# 2. Settings (the example values work for a local try)
+cp .env.example .env            # Windows PowerShell: Copy-Item .env.example .env
+
+# 3. Start database, api and web (migrations and demo data run by themselves)
+docker compose up --build
+```
+
+Open [http://localhost:3000](http://localhost:3000). No database or Node.js is needed on your computer for this; only Docker Desktop, running.
+
+### Local sign-in accounts
+
+Created by the demo data (seed) when the api starts. Password for all: **`Password@123`**
+
+| Email | Role |
+| --- | --- |
+| `owner@acmeblooms.test` | Owner (sees all leads and the Users page) |
+| `karim@acmeblooms.test` | Salesperson |
+| `sumi@acmeblooms.test` | Salesperson |
+
+### Local services
+
+| Service | Purpose | URL / port |
+| --- | --- | --- |
+| web | Next.js app | [http://localhost:3000](http://localhost:3000) |
+| api | NestJS REST api | [http://localhost:3001](http://localhost:3001) (health: `/health`) |
+| db | PostgreSQL 16 | `localhost:5432` (change with `DB_PORT` in `.env`) |
+
+> `docker compose down` keeps the data. `docker compose down -v` deletes it.
+> If 5432 is busy on your computer (another PostgreSQL), set `DB_PORT=5433` in `.env`.
+
+---
+
+## Run it in VS Code
+
+This is the easiest way to open the project, run it and see the output.
+
+**1. Install the tools.** [VS Code](https://code.visualstudio.com/), [Git](https://git-scm.com/), [Docker Desktop](https://www.docker.com/products/docker-desktop/) (start it and wait until it says it is running) and, only if you want to run the parts by hand, [Node.js 22](https://nodejs.org/).
+
+**2. Get the code into VS Code.**
+- Press `Ctrl+Shift+P`, type `Git: Clone`, paste `https://github.com/mostafiz2025/fde-training-projects`, choose a folder, then click **Open** when VS Code asks.
+- Or clone in a terminal (see Quick start) and use **File > Open Folder** to open the `fde-training-projects` folder.
+
+**3. Switch to the project branch.** Click the branch name at the bottom left of VS Code (it says `main`) and pick `origin/feature/crm-leads-pipeline`. Or in the terminal: `git checkout feature/crm-leads-pipeline`. The files `backend/`, `frontend/` and `docker-compose.yml` appear in the Explorer only on this branch.
+
+**4. Open a terminal inside VS Code.** Menu **Terminal > New Terminal** (or `` Ctrl+` ``). It opens in the project folder. Use **PowerShell** or **Git Bash** on Windows (the dropdown next to the `+` changes it).
+
+**5. Create the settings file, then start everything.** In that terminal:
+
+```bash
+cp .env.example .env            # PowerShell: Copy-Item .env.example .env
+docker compose up --build
+```
+
+Wait for `Nest application successfully started`. Then open [http://localhost:3000](http://localhost:3000) and log in with `owner@acmeblooms.test` and `Password@123`. (Hold `Ctrl` and click the link in the terminal to open it in your browser.)
+
+**6. Stop it.** Click in the terminal and press `Ctrl+C`, then run `docker compose down`.
+
+### Run and edit the code from VS Code (no Docker for the app)
+
+Use this to change the code and see it update. The database still runs in Docker.
+
+1. In the first terminal: `docker compose up -d db`
+2. Set the api settings in that terminal (see [Run it by hand](#run-it-by-hand-for-development) for the exact lines), then run:
+
+   ```bash
+   npm --prefix backend ci
+   npm --prefix frontend ci
+   npm --prefix backend run prisma:migrate
+   npm --prefix backend run prisma:seed
+   npm --prefix backend run start:dev
+   ```
+
+3. Click the **split terminal** icon (or `+`) to open a second terminal, then run `npm --prefix frontend run dev`.
+4. Open [http://localhost:3000](http://localhost:3000). The api runs in terminal 1 and the web app in terminal 2; `Ctrl+C` stops each one.
+
+**Useful VS Code extensions** (optional): ESLint, Prettier, Prisma, Docker. VS Code will not install anything by itself.
+
+**Check the tests from VS Code:** in a terminal run `npm --prefix backend test` and `npm --prefix frontend test` (or `make test` if you have make).
+
+---
+
+## Step by step guide (Docker)
+
+The same Docker start as the Quick start, with the reason and the check for every step.
 
 ### 1. Get the code
 
