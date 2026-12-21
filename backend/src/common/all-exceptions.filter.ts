@@ -28,6 +28,9 @@ export class AllExceptionsFilter implements ExceptionFilter {
         typeof body === 'string'
           ? body
           : ((body as { message?: string | string[] }).message ?? exception.message);
+      // Rule errors are expected, so they are logged as warnings with the code and the message only.
+      // The request body is never logged, so passwords and phone numbers stay out of the log.
+      this.logger.warn(`${statusCode} ${Array.isArray(message) ? message.join(', ') : message}`);
     } else {
       this.logger.error(exception instanceof Error ? exception.stack : String(exception));
     }
