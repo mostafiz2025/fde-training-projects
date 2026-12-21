@@ -6,6 +6,10 @@ Status: Draft for approval
 ## 1. Overview
 A three-part system started by one `docker compose up`: a Next.js web app, a NestJS REST API, and a PostgreSQL database. The web app only talks to the API; the API alone talks to the database through Prisma.
 
+![Architecture picture](architecture.png)
+
+The same diagram as text (Mermaid), so it can be edited:
+
 ```mermaid
 flowchart LR
   U[Owner / Salesperson<br/>browser] -->|HTTPS REST + JWT| W[Next.js web<br/>port 3000]

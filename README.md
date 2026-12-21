@@ -608,7 +608,7 @@ The placeholder secrets in `.env.example`, the demo password and the database po
 | --- | --- |
 | API description | [`docs/openapi.yaml`](docs/openapi.yaml) |
 | Requirements and user stories | [`aidlc-docs/inception/requirements/`](aidlc-docs/inception/requirements/) |
-| Architecture and database diagram | [`aidlc-docs/inception/application-design/`](aidlc-docs/inception/application-design/) (database picture: [`erd.png`](aidlc-docs/inception/application-design/erd.png)) |
+| Architecture and database diagram | [`aidlc-docs/inception/application-design/`](aidlc-docs/inception/application-design/) (pictures: [`architecture.png`](aidlc-docs/inception/application-design/architecture.png), [`erd.png`](aidlc-docs/inception/application-design/erd.png)) |
 | What was built and how it was checked | [`SUBMISSION.md`](SUBMISSION.md) |
 | AI-DLC record (every stage, reviews, test results) | [`aidlc/`](aidlc/) |
 
