@@ -580,7 +580,7 @@ The placeholder secrets in `.env.example`, the demo password and the database po
 
 ## Contributing
 
-1. Work on a short-lived `feature/<name>` branch; changes reach `main` through a pull request.
+1. Work on a short-lived `feature/short-name` branch; changes reach `main` through a pull request.
 2. Keep commits small with a type prefix: `feat:`, `fix:`, `docs:`, `test:`, `chore:`.
 3. Keep business rules in the backend services, and keep phone handling in the one shared function.
 4. Never commit secrets or a real `.env`.
