@@ -54,3 +54,13 @@ skills-lock.json
 e2e/node_modules/
 e2e/test-results/
 e2e/playwright-report/
+
+# Other AI tool folders (never committed)
+.cursor/
+.kiro/
+.codex/
+.agents/
+.windsurf/
+.gemini/
+.github/copilot-instructions.md
+.github/skills/
