@@ -33,6 +33,18 @@ docker compose up --build # or: make up
 - Web: http://localhost:3000 (change `WEB_PORT` in `.env` if the port is busy)
 - API: http://localhost:3001 (health check at `/health`)
 - The API applies the database migrations on start and, with `SEED_ON_START=true`, loads demo data.
+- If the migration or the seed fails, the API stops and the web never starts; read the cause with `make logs`.
+- `NEXT_PUBLIC_API_URL` is fixed when the web image is built. If you change it (or `API_PORT`) in `.env`, run `docker compose up --build` again.
+
+Check and stop:
+
+```bash
+docker compose ps    # shows db, api and web and whether each is healthy
+make logs            # follow the output of every service
+make down            # or: docker compose down  (add -v to delete the database volume too)
+```
+
+Local use only: the placeholder secrets in `.env.example`, the demo password and the database port 5432 (published on all interfaces of your machine) are for trying the project on your own computer. Change them before using the stack anywhere else. No service restarts by itself; if one stops, run `docker compose up` again.
 
 Demo users (password `Password@123`, set by `SEED_PASSWORD`):
 
@@ -54,7 +66,7 @@ make build     # build both apps
 make help      # list every target
 ```
 
-To run the API without Docker, start a database with `make db`, then `make migrate` and `make seed` with `DATABASE_URL` set (see `.env.example`).
+To run the API without Docker, start a database with `make db`, then `make migrate` and `make seed`. These two call npm directly and do not read `.env`, so set `DATABASE_URL` in your shell first (see `.env.example`).
 
 ## Where things are
 
