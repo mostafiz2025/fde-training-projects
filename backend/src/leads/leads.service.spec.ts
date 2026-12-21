@@ -1,5 +1,5 @@
 import {
-  BadRequestException,
+  UnprocessableEntityException,
   ConflictException,
   ForbiddenException,
   NotFoundException,
@@ -33,12 +33,15 @@ function makeLead(overrides: Record<string, unknown> = {}) {
   } as never;
 }
 
+const NEWEST_FIRST = [{ createdAt: 'desc' }, { id: 'desc' }];
+
 function setup() {
   const prisma = {
     user: { findUnique: jest.fn() },
     lead: {
       findUnique: jest.fn(),
       findMany: jest.fn().mockResolvedValue([]),
+      count: jest.fn().mockResolvedValue(0),
       create: jest.fn(),
       update: jest.fn(),
     },
@@ -107,25 +110,25 @@ describe('LeadsService.create', () => {
 
   it('owner_needs_a_salesperson: the owner must choose an assignee', async () => {
     const { service } = setup();
-    await expect(service.create(owner, dto())).rejects.toThrow(BadRequestException);
+    await expect(service.create(owner, dto())).rejects.toThrow(UnprocessableEntityException);
   });
 
   it('owner_cannot_assign_the_owner_or_a_missing_user', async () => {
     const { prisma, service } = setup();
     prisma.user.findUnique.mockResolvedValueOnce(null);
     await expect(service.create(owner, dto({ assignedToId: 'x' }))).rejects.toThrow(
-      BadRequestException,
+      UnprocessableEntityException,
     );
     prisma.user.findUnique.mockResolvedValueOnce({ id: 'owner', role: 'OWNER' });
     await expect(service.create(owner, dto({ assignedToId: 'owner' }))).rejects.toThrow(
-      BadRequestException,
+      UnprocessableEntityException,
     );
   });
 
   it('create_lead_invalid_phone: an invalid phone is refused with 400', async () => {
     const { prisma, service } = setup();
     await expect(service.create(karim, dto({ phone: 'abc123' }))).rejects.toThrow(
-      BadRequestException,
+      UnprocessableEntityException,
     );
     expect(prisma.lead.create).not.toHaveBeenCalled();
   });
@@ -191,7 +194,9 @@ describe('LeadsService visibility', () => {
     await service.list(sumi);
     expect(prisma.lead.findMany).toHaveBeenCalledWith({
       where: { assignedToId: 'sumi' },
-      orderBy: { createdAt: 'desc' },
+      orderBy: NEWEST_FIRST,
+      skip: 0,
+      take: 20,
     });
   });
 
@@ -200,7 +205,9 @@ describe('LeadsService visibility', () => {
     await service.list(owner);
     expect(prisma.lead.findMany).toHaveBeenCalledWith({
       where: {},
-      orderBy: { createdAt: 'desc' },
+      orderBy: NEWEST_FIRST,
+      skip: 0,
+      take: 20,
     });
   });
 
@@ -217,7 +224,7 @@ describe('LeadsService visibility', () => {
 describe('LeadsService.list search', () => {
   it('search_by_name: a text searches the customer name, case-insensitive', async () => {
     const { prisma, service } = setup();
-    await service.list(karim, ' rin ');
+    await service.list(karim, { search: ' rin ' });
     expect(prisma.lead.findMany.mock.calls[0][0].where).toEqual({
       assignedToId: 'karim',
       OR: [{ customerName: { contains: 'rin', mode: 'insensitive' } }],
@@ -228,7 +235,7 @@ describe('LeadsService.list search', () => {
     'search_by_phone_part: %s also searches the phone digits',
     async (text) => {
       const { prisma, service } = setup();
-      await service.list(karim, text);
+      await service.list(karim, { search: text });
       expect(prisma.lead.findMany.mock.calls[0][0].where.OR).toContainEqual({
         phone: { contains: '1711' },
       });
@@ -237,14 +244,45 @@ describe('LeadsService.list search', () => {
 
   it('search_sorted_newest_first: results are ordered by creation date descending', async () => {
     const { prisma, service } = setup();
-    await service.list(owner, 'x');
-    expect(prisma.lead.findMany.mock.calls[0][0].orderBy).toEqual({ createdAt: 'desc' });
+    await service.list(owner, { search: 'x' });
+    expect(prisma.lead.findMany.mock.calls[0][0].orderBy).toEqual(NEWEST_FIRST);
   });
 
   it('an empty search returns the whole visible list', async () => {
     const { prisma, service } = setup();
-    await service.list(owner, '   ');
+    await service.list(owner, { search: '   ' });
     expect(prisma.lead.findMany.mock.calls[0][0].where).toEqual({});
+  });
+});
+
+describe('LeadsService.list paging and filters', () => {
+  it('first_page_by_default: page 1 with 20 leads, and the meta says how many there are', async () => {
+    const { prisma, service } = setup();
+    prisma.lead.count.mockResolvedValue(45);
+    const result = await service.list(owner, {});
+    expect(prisma.lead.findMany.mock.calls[0][0]).toMatchObject({ skip: 0, take: 20 });
+    expect(result.meta).toEqual({ page: 1, pageSize: 20, total: 45, totalPages: 3 });
+  });
+
+  it('page_two_skips_the_first_page: page 2 of size 10 skips 10 leads', async () => {
+    const { prisma, service } = setup();
+    await service.list(owner, { page: 2, pageSize: 10 });
+    expect(prisma.lead.findMany.mock.calls[0][0]).toMatchObject({ skip: 10, take: 10 });
+  });
+
+  it('empty_list_has_one_page: no leads still answers page 1 of 1', async () => {
+    const { service } = setup();
+    const result = await service.list(owner, {});
+    expect(result.items).toEqual([]);
+    expect(result.meta.totalPages).toBe(1);
+  });
+
+  it('filter_by_status_and_source: both filters go to the database query and the count', async () => {
+    const { prisma, service } = setup();
+    await service.list(karim, { status: 'WON', source: 'PHONE' });
+    const where = { assignedToId: 'karim', status: 'WON', source: 'PHONE' };
+    expect(prisma.lead.findMany.mock.calls[0][0].where).toEqual(where);
+    expect(prisma.lead.count).toHaveBeenCalledWith({ where });
   });
 });
 
@@ -284,12 +322,12 @@ describe('LeadsService.changeStatus', () => {
   });
 
   it.each([undefined, '', '   '])(
-    'lost_without_reason_refused: reason %p is refused with 400 and nothing is written',
+    'lost_without_reason_refused: reason %p is refused with 422 and nothing is written',
     async (lostReason) => {
       const { prisma, service } = withLead('PROPOSAL_SENT');
       await expect(
         service.changeStatus(karim, 'lead-1', { status: 'LOST', lostReason }),
-      ).rejects.toThrow(BadRequestException);
+      ).rejects.toThrow(UnprocessableEntityException);
       expect(prisma.$transaction).not.toHaveBeenCalled();
     },
   );
@@ -298,11 +336,11 @@ describe('LeadsService.changeStatus', () => {
     ['NEW', 'WON'],
     ['NEW', 'LOST'],
     ['PROPOSAL_SENT', 'NEW'],
-  ])('%s to %s is refused with 400 and writes no history', async (from, to) => {
+  ])('%s to %s is refused with 409 and writes no history', async (from, to) => {
     const { prisma, history, service } = withLead(from);
     await expect(
       service.changeStatus(karim, 'lead-1', { status: to as never, lostReason: 'x' }),
-    ).rejects.toThrow(BadRequestException);
+    ).rejects.toThrow(ConflictException);
     expect(prisma.$transaction).not.toHaveBeenCalled();
     expect(history.entry).not.toHaveBeenCalled();
   });
@@ -412,7 +450,7 @@ describe('LeadsService.update', () => {
     const { prisma, service } = withOpenLead();
     prisma.user.findUnique.mockResolvedValue({ id: 'owner', role: 'OWNER' });
     await expect(service.update(owner, 'lead-1', { assignedToId: 'owner' })).rejects.toThrow(
-      BadRequestException,
+      UnprocessableEntityException,
     );
   });
 
@@ -429,7 +467,7 @@ describe('LeadsService.update', () => {
   it('edit_invalid_phone_refused: a bad phone is 400', async () => {
     const { service } = withOpenLead();
     await expect(service.update(karim, 'lead-1', { phone: 'abc123' })).rejects.toThrow(
-      BadRequestException,
+      UnprocessableEntityException,
     );
   });
 

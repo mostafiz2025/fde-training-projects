@@ -39,7 +39,7 @@ describe('controllers pass the logged-in user to the services', () => {
     const dto = { customerName: 'R' } as never;
 
     controller.create(user, dto);
-    controller.list(user, 'rin');
+    controller.list(user, { search: 'rin' });
     controller.findOne(user, 'id-1');
     controller.changeStatus(user, 'id-1', { status: 'WON' });
     controller.history(user, 'id-1');
@@ -47,7 +47,7 @@ describe('controllers pass the logged-in user to the services', () => {
     controller.edits(user, 'id-1');
 
     expect(service.create).toHaveBeenCalledWith(user, dto);
-    expect(service.list).toHaveBeenCalledWith(user, 'rin');
+    expect(service.list).toHaveBeenCalledWith(user, { search: 'rin' });
     expect(service.findOne).toHaveBeenCalledWith(user, 'id-1');
     expect(service.changeStatus).toHaveBeenCalledWith(user, 'id-1', { status: 'WON' });
     expect(service.historyOf).toHaveBeenCalledWith(user, 'id-1');

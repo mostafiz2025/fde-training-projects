@@ -1,16 +1,18 @@
 import {
-  BadRequestException,
   ConflictException,
   ForbiddenException,
   Injectable,
   NotFoundException,
+  UnprocessableEntityException,
 } from '@nestjs/common';
 import { Lead, Prisma, Role } from '@prisma/client';
 import { AuthUser } from '../common/auth.types';
 import { normalizePhone, phoneSearchPart } from '../common/phone';
 import { LeadHistoryService } from '../lead-history/lead-history.service';
 import { PrismaService } from '../prisma/prisma.service';
+import { Paged } from '../common/paged';
 import { CreateLeadDto } from './dto/create-lead.dto';
+import { DEFAULT_PAGE_SIZE, ListLeadsQuery } from './dto/list-leads.query';
 import { diffLead, LeadEdits } from '../lead-history/lead-changes';
 import { UpdateLeadDto } from './dto/update-lead.dto';
 import { UpdateStatusDto } from './dto/update-status.dto';
@@ -35,17 +37,17 @@ export class LeadsService {
   async create(user: AuthUser, dto: CreateLeadDto) {
     const phone = normalizePhone(dto.phone);
     if (!phone) {
-      throw new BadRequestException('phone is not a valid Bangladeshi mobile number');
+      throw new UnprocessableEntityException('phone is not a valid Bangladeshi mobile number');
     }
 
     let assignedToId = user.id;
     if (user.role === Role.OWNER) {
       if (!dto.assignedToId) {
-        throw new BadRequestException('assignedToId is required: choose a salesperson');
+        throw new UnprocessableEntityException('assignedToId is required: choose a salesperson');
       }
       const assignee = await this.prisma.user.findUnique({ where: { id: dto.assignedToId } });
       if (!assignee || assignee.role !== Role.SALESPERSON) {
-        throw new BadRequestException('assignedToId must be a salesperson');
+        throw new UnprocessableEntityException('assignedToId must be a salesperson');
       }
       assignedToId = assignee.id;
     }
@@ -75,23 +77,38 @@ export class LeadsService {
     }
   }
 
-  async list(user: AuthUser, search?: string) {
+  /** One page of leads, newest first. A salesperson only gets their own leads. */
+  async list(user: AuthUser, query: ListLeadsQuery = {}) {
     const where: Prisma.LeadWhereInput = {};
     if (user.role === Role.SALESPERSON) where.assignedToId = user.id;
+    if (query.status) where.status = query.status;
+    if (query.source) where.source = query.source;
 
-    const text = search?.trim();
+    const text = query.search?.trim();
     if (text) {
       const phonePart = phoneSearchPart(text);
       where.OR = [{ customerName: { contains: text, mode: 'insensitive' } }];
       if (phonePart) where.OR.push({ phone: { contains: phonePart } });
     }
 
-    const leads = await this.prisma.lead.findMany({
-      where,
-      orderBy: { createdAt: 'desc' },
-    });
+    const page = query.page ?? 1;
+    const pageSize = query.pageSize ?? DEFAULT_PAGE_SIZE;
+    const [total, leads] = await Promise.all([
+      this.prisma.lead.count({ where }),
+      this.prisma.lead.findMany({
+        where,
+        orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+        skip: (page - 1) * pageSize,
+        take: pageSize,
+      }),
+    ]);
     const now = new Date();
-    return leads.map((lead) => toLeadView(lead, now));
+    return Paged.of(
+      leads.map((lead) => toLeadView(lead, now)),
+      total,
+      page,
+      pageSize,
+    );
   }
 
   async findOne(user: AuthUser, id: string) {
@@ -105,11 +122,11 @@ export class LeadsService {
       throw new ConflictException('This lead is closed and cannot be changed');
     }
     if (!canMove(lead.status, dto.status)) {
-      throw new BadRequestException(`A lead cannot move from ${lead.status} to ${dto.status}`);
+      throw new ConflictException(`A lead cannot move from ${lead.status} to ${dto.status}`);
     }
     const reason = dto.lostReason?.trim();
     if (dto.status === 'LOST' && !reason) {
-      throw new BadRequestException('lostReason is required when a lead is Lost');
+      throw new UnprocessableEntityException('lostReason is required when a lead is Lost');
     }
 
     const [updated] = await this.prisma.$transaction([
@@ -146,7 +163,7 @@ export class LeadsService {
     if (dto.phone !== undefined) {
       const phone = normalizePhone(dto.phone);
       if (!phone) {
-        throw new BadRequestException('phone is not a valid Bangladeshi mobile number');
+        throw new UnprocessableEntityException('phone is not a valid Bangladeshi mobile number');
       }
       const other = await this.prisma.lead.findUnique({ where: { phone } });
       if (other && other.id !== id) {
@@ -158,7 +175,7 @@ export class LeadsService {
     if (dto.assignedToId !== undefined) {
       const assignee = await this.prisma.user.findUnique({ where: { id: dto.assignedToId } });
       if (!assignee || assignee.role !== Role.SALESPERSON) {
-        throw new BadRequestException('assignedToId must be a salesperson');
+        throw new UnprocessableEntityException('assignedToId must be a salesperson');
       }
       edits.assignedToId = assignee.id;
     }
