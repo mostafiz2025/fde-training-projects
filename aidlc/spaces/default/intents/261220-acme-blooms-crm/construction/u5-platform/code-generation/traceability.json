@@ -1,0 +1,86 @@
+{
+  "stage": "code-generation",
+  "unit": "u5-platform",
+  "upstream_ids": [
+    "NFR-U5.1",
+    "NFR5.5",
+    "NFR7.1",
+    "NFR-U5.2",
+    "NFR-U5.3",
+    "NFR-U5.4",
+    "NFR6.5",
+    "NFR8.1",
+    "AC7.1.1",
+    "AC7.2.1",
+    "AC7.3.1",
+    "AC7.3.2",
+    "AC7.4.1"
+  ],
+  "coverage": [
+    {
+      "id": "NFR-U5.1",
+      "status": "OK",
+      "target": "docker-compose.yml"
+    },
+    {
+      "id": "NFR5.5",
+      "status": "OK",
+      "target": "docker-compose.yml"
+    },
+    {
+      "id": "NFR7.1",
+      "status": "OK",
+      "target": "docker-compose.yml"
+    },
+    {
+      "id": "NFR-U5.2",
+      "status": "OK",
+      "target": "backend/prisma/seed.ts"
+    },
+    {
+      "id": "NFR-U5.3",
+      "status": "OK",
+      "target": "docker-compose.yml"
+    },
+    {
+      "id": "NFR-U5.4",
+      "status": "OK",
+      "target": "README.md"
+    },
+    {
+      "id": "NFR6.5",
+      "status": "OK",
+      "target": "Makefile"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "docs/openapi.yaml"
+    },
+    {
+      "id": "AC7.1.1",
+      "status": "OK",
+      "target": "docker-compose.yml"
+    },
+    {
+      "id": "AC7.2.1",
+      "status": "OK",
+      "target": "Makefile"
+    },
+    {
+      "id": "AC7.3.1",
+      "status": "OK",
+      "target": "backend/prisma/seed.ts"
+    },
+    {
+      "id": "AC7.3.2",
+      "status": "OK",
+      "target": ".env.example"
+    },
+    {
+      "id": "AC7.4.1",
+      "status": "OK",
+      "target": "docs/openapi.yaml"
+    }
+  ]
+}

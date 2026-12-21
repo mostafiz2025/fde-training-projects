@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "stage": "code-generation",
+  "unit": "u5-platform",
+  "writes": [
+    {
+      "path": "docker-compose.yml"
+    },
+    {
+      "path": "backend/Dockerfile"
+    },
+    {
+      "path": "frontend/Dockerfile"
+    },
+    {
+      "path": "backend/.dockerignore"
+    },
+    {
+      "path": "frontend/.dockerignore"
+    },
+    {
+      "path": "Makefile"
+    },
+    {
+      "path": ".env.example"
+    },
+    {
+      "path": "backend/prisma/seed.ts"
+    },
+    {
+      "path": "docs/openapi.yaml"
+    },
+    {
+      "path": "README.md"
+    }
+  ]
+}
