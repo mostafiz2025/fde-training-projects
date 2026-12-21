@@ -1,0 +1,68 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u4-web",
+  "upstream_ids": [
+    "NFR-U4.1",
+    "NFR2.7",
+    "NFR-U4.2",
+    "NFR5.4",
+    "NFR10.3",
+    "NFR4.9",
+    "NFR9.1",
+    "NFR-U4.3",
+    "NFR-U4.4",
+    "NFR6.4"
+  ],
+  "coverage": [
+    {
+      "id": "NFR-U4.1",
+      "status": "OK",
+      "target": "monitoring-design: timed by hand, 2 second target"
+    },
+    {
+      "id": "NFR2.7",
+      "status": "OK",
+      "target": "infrastructure-specification: the browser reaches only the api, which enforces roles"
+    },
+    {
+      "id": "NFR-U4.2",
+      "status": "OK",
+      "target": "infrastructure-specification: session in the browser, nothing stored by the unit"
+    },
+    {
+      "id": "NFR5.4",
+      "status": "OK",
+      "target": "infrastructure-specification: NEXT_PUBLIC_API_URL build argument, no secret"
+    },
+    {
+      "id": "NFR10.3",
+      "status": "OK",
+      "target": "infrastructure-specification: no storage, amounts come from the api"
+    },
+    {
+      "id": "NFR4.9",
+      "status": "OK",
+      "target": "infrastructure-specification: wrong WEB_ORIGIN or a stopped api shows Cannot reach the server"
+    },
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "cicd-pipeline: no automated check, stated as a known limit"
+    },
+    {
+      "id": "NFR-U4.3",
+      "status": "OK",
+      "target": "infrastructure-specification: one web container, no cache"
+    },
+    {
+      "id": "NFR-U4.4",
+      "status": "OK",
+      "target": "monitoring-design: no browser log, container log and screen messages"
+    },
+    {
+      "id": "NFR6.4",
+      "status": "OK",
+      "target": "cicd-pipeline: make lint and make test gates"
+    }
+  ]
+}
